@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/beer"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "closelook:empty": 1
+      },
+      "model": "closelook:item/beer_empty"
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "ceramic_vase",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        5.5,
+        0,
+        5.5
+      ],
+      "to": [
+        10.5,
+        5,
+        10.5
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            11,
+            10.5,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            5.5,
+            11,
+            10.5,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.5,
+            11,
+            10.5,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.5,
+            11,
+            10.5,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e7bec32f-e056-5fc4-93b9-7d1c27520c34"
+    },
+    {
+      "name": "gargalo",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        6.5,
+        5,
+        6.5
+      ],
+      "to": [
+        9.5,
+        7,
+        9.5
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            9,
+            9.5,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6.5,
+            9,
+            9.5,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.5,
+            9,
+            9.5,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6.5,
+            9,
+            9.5,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            9.5
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            9.5
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "809786e4-e808-5547-b0ed-83ec1785407a"
+    }
+  ],
+  "outliner": [
+    "e7bec32f-e056-5fc4-93b9-7d1c27520c34",
+    "809786e4-e808-5547-b0ed-83ec1785407a"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "tw_terracotta.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "tw_terracotta",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "19d93ee8-3e16-5313-94b5-01143781cc9b",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/tw_terracotta.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB9UlEQVR4nEWTCXLbMAxFP8FFspM0Sa/Tg/R6PWGn2WxL3DoPSlrOyJK5fDx8gOHXzx9zSaY5pTanHtesl1vVmkyX2jXGVAhS4Efy/8+noj6nPvamxOEUTcmCLzLJ6GPqoSRda9fDmvW+VW19yELQtXXfw7flaPrYmi5715jSKUWZpFsb+qhdrENX+9S3JSvFoDmnDh4pEYHJMacutSmGoCVHlTnVxvQoex++h0OnnP7RkoY9LNkjnHJ0RQ6Bm+2IDEE0okpve9PLddfbVjXwA4HX265zjh4pmWnN0SlY5OD7Xl24RNN9SW4oQS97czJbUnRT+HNXkpPcQyVpa91J9tZ9HjqCII5I9dQs6FrJlZyH3rfm2OcStabowgzeULC2teEEZp9VwCBIUHw84cnUn+vuEfmm1Bx4vVWRMvueTsVNTXsb4sk2HK/1eUSjPywox4PibsmeEof6Z8UgNLBRY/PXgnuACUHuxX3J7v6tdjeZJkOIvXYuyStQx3RzMBLTaJovOgZefZWTdEmPvcaEhaNMqPrCkrT17vlDyKAK0JAOZWbQvYmosNI8fKHOFBcJge/n5ei6MZUtuOBass6CXEpM3EBei67kFA7cYuZG/r5s3r4IE4yHCj2fi4salwbKqf99z4OhvLkBfhe8X7rj0yMYyrX/C91zcyJ5Uz++AAAAAElFTkSuQmCC"
+    },
+    {
+      "path": "",
+      "name": "tw_soil.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "tw_soil",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "6260baf7-74c4-55f2-ae41-213393fa6f9d",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/tw_soil.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB30lEQVR4nD2SC3LbMAxEF/xJTtLmED1CT9H7n6R1YkkkRXYeFAczGntIYrF4gP35/WtK0pKTxpz63Kte1yLNqdqHSo6ac/pdP6dyDDpaV05RJim1c/iDGIJiML0s2UXe1qJ2npqaMpkLSUOP2vS6ZPRlJiWSckqKZnocTSGYfr4s36JEjKbWT/VxOTjH9PsUgwIO9toVzNw6yv0c2mp3R2tOfodlYgxaO/3jPASZ//nYq1ehLwKRZ5iZ9431pST9uBXPIcJtSbqV5I+wDyzUgcrv0U7v9VbyBS0EbUd3+/etKqGCXQ54TN8IDsEge3t7nZfgl9g5hr+nxUAy5IFS0gWNdu6P6jwQbH044LV4PS05urvbkhVKip5AzzlGrw6wnIKfkUS/WGe8vGc/AL4xtaN1h0Lc9+rtAJOH7MBWm5YSfQ/gREvY15QXCpdSd1tva3Yht2bm1bEPGxIBnlJw8c/jcpMge7KmbWiVuRCVgPWxsZHZ731kZiox+jbCDXehj6Exho+IEbJl9AZxd8BSHf17J/4+Dl8mHKGbAAVpEqkKbawS15np/WVxF4jikIAJQj43ErCK6pP+c4H4xeVznXHJGckUSIzt36M6WT5scUbXTOgJdm/9Gmv+2lo4RdN/Uz5JBgJWgaYAAAAASUVORK5CYII="
+    }
+  ]
+}

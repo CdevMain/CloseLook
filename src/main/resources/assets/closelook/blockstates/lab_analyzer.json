@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,working=false": {
+      "model": "closelook:block/lab_analyzer"
+    },
+    "facing=north,working=true": {
+      "model": "closelook:block/lab_analyzer_working"
+    },
+    "facing=east,working=false": {
+      "model": "closelook:block/lab_analyzer",
+      "y": 90
+    },
+    "facing=east,working=true": {
+      "model": "closelook:block/lab_analyzer_working",
+      "y": 90
+    },
+    "facing=south,working=false": {
+      "model": "closelook:block/lab_analyzer",
+      "y": 180
+    },
+    "facing=south,working=true": {
+      "model": "closelook:block/lab_analyzer_working",
+      "y": 180
+    },
+    "facing=west,working=false": {
+      "model": "closelook:block/lab_analyzer",
+      "y": 270
+    },
+    "facing=west,working=true": {
+      "model": "closelook:block/lab_analyzer_working",
+      "y": 270
+    }
+  }
+}

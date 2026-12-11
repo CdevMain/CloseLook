@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "portable_recorder_lamp_play",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "luz",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        10.5,
+        5.0,
+        5
+      ],
+      "to": [
+        12,
+        5.6,
+        6.5
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      },
+      "type": "cube",
+      "uuid": "0fc5d095-42c6-5ae0-9237-213c34353d97"
+    }
+  ],
+  "outliner": [
+    "0fc5d095-42c6-5ae0-9237-213c34353d97"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "recorder_lamp_play.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "recorder_lamp_play",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "75905426-c49c-50a1-a394-fc2e81d12a6d",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/recorder_lamp_play.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB1UlEQVR4nEWTCXLbMAxFP0BSduI0OVXO0Xv3Em3a2o0lkug8SEk0w9FCgH+D7PXH94g+Vb8tmtuQpmTFJNYI9VtXe1m0va3iMpOseq7xr8tptuZShMaty09F433IJI33rva8ZCOHlIeaQL4UjesmX1zViifqXOfefOuKGXkIcBGh/muV3FRORdvbPdHrU0vgKsXefC7SDF5VHoqiR9JFBshQgi0gSKQ5RsjLY1N9XjRBpJ/FxlJy9euWUuY2E8jc9loddTGm5n0kgzkiC0C0iltSvbSUAuX2csqDqO1/N3k1VbTWRyiaYlvlJ9f28y6H4ozUW2j4vSYjAMx2P/q1y2n+jKhYmofjoNOcB+HDpQm2XOM+Ug56nZwpogGDyrl+6QOFVPpU/wO78lnHYXjnoKKdE4mQAvQRGwgwhDoS2Qcg1pHfYpuqGVexNMSeWjoMdYyNY+L8/OUHdz/VTEZrxljTGDZyDo6LFPKbIuWw5rrHZ37UuCkf0QhFIuI5G5mi0C4rByySMu+Z3KXtkVKEXn4M4sEYCmGGUR/Iadi5pOFp7se/wGZ+xJQZ6QFDgzf7rxeyVnI2OBT0ctBn4BxqGJamHEbxjAcZW472HllKpX4du9Q+9R8tfVL85rKLgAAAAABJRU5ErkJggg=="
+    },
+    {
+      "path": "",
+      "name": "recorder_trim.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "recorder_trim",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "5acc13b5-aae4-5b60-8811-a6b5626a8161",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/recorder_trim.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABBUlEQVR4nGWTaxKDMAiECeYg/uj9b6jpLOQTWpmJqcIuy6PjPD9rjGEc2VrxtPu+7TiOuOXjdne7ritiZ4HWc2QQ6p2YHiti3Q5ArDoJLEKydnAnnkjqTjOd9UgVCabM+gaJd/lYODap7l4WYOImgcqCgmyYAv1Vf1cb72YWrHJIXjklsaTrN7IhjL7ZrksKdGhmWo4OYiXKcmusk+wFSuulsRtkpdzAjc2Uwbkc76YKnKSopF/eM7lXKezApoiGUoISJdllU+x9VL2ULpXV/d1c0yamg93v8iETWI38X+/dAwXJUXX1cQHEAD5JNBLOb9dLEY3uQOK8xpOZKOFfEU0DyB/sC6TQIoUoR9wXAAAAAElFTkSuQmCC"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/character_sheet_blank"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "closelook:filled": 1
+      },
+      "model": "closelook:item/character_sheet_filled"
+    }
+  ]
+}

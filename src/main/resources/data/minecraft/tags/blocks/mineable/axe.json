@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    "closelook:investigation_desk",
+    "closelook:investigation_board",
+    "closelook:archive",
+    "closelook:oak_investigation_desk",
+    "closelook:spruce_investigation_desk",
+    "closelook:birch_investigation_desk",
+    "closelook:jungle_investigation_desk",
+    "closelook:acacia_investigation_desk",
+    "closelook:dark_oak_investigation_desk",
+    "closelook:mangrove_investigation_desk",
+    "closelook:cherry_investigation_desk",
+    "closelook:bamboo_investigation_desk",
+    "closelook:crimson_investigation_desk",
+    "closelook:warped_investigation_desk",
+    "closelook:oak_archive",
+    "closelook:spruce_archive",
+    "closelook:birch_archive",
+    "closelook:jungle_archive",
+    "closelook:acacia_archive",
+    "closelook:dark_oak_archive",
+    "closelook:mangrove_archive",
+    "closelook:cherry_archive",
+    "closelook:bamboo_archive",
+    "closelook:crimson_archive",
+    "closelook:warped_archive",
+    "closelook:investigation_board_1x2",
+    "closelook:investigation_board_2x4",
+    "closelook:wooden_swivel_chair"
+  ]
+}

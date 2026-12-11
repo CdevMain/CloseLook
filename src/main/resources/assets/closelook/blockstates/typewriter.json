@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,paper=false": {
+      "model": "closelook:block/typewriter"
+    },
+    "facing=north,paper=true": {
+      "model": "closelook:block/typewriter_paper"
+    },
+    "facing=east,paper=false": {
+      "model": "closelook:block/typewriter",
+      "y": 90
+    },
+    "facing=east,paper=true": {
+      "model": "closelook:block/typewriter_paper",
+      "y": 90
+    },
+    "facing=south,paper=false": {
+      "model": "closelook:block/typewriter",
+      "y": 180
+    },
+    "facing=south,paper=true": {
+      "model": "closelook:block/typewriter_paper",
+      "y": 180
+    },
+    "facing=west,paper=false": {
+      "model": "closelook:block/typewriter",
+      "y": 270
+    },
+    "facing=west,paper=true": {
+      "model": "closelook:block/typewriter_paper",
+      "y": 270
+    }
+  }
+}

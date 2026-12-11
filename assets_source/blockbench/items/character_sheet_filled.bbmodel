@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "character_sheet_filled",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "placa",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        0,
+        0,
+        7.5
+      ],
+      "to": [
+        16,
+        16,
+        8.5
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      },
+      "type": "cube",
+      "uuid": "1b6239df-fb92-5c7b-b7b6-58e3d5ef1de2"
+    }
+  ],
+  "outliner": [
+    "1b6239df-fb92-5c7b-b7b6-58e3d5ef1de2"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "character_sheet.png",
+      "folder": "item",
+      "namespace": "closelook",
+      "id": "character_sheet",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "bef3a69c-0a1f-5db3-8a6d-d1cc23361fda",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/item/character_sheet.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqUlEQVR4nGNgoBAwwhgVSR7/SdHYMW8HWC8LsmB+VQ2cffjcGwZbIxEw+2RWCYrmEzICcDYLusnrN+wA0yJyJmB2YIAHg/m0HlQD2lpwGwACx06cY2A4cY7BysIIzI9PKmKAgYXz+hiQAQsDEQBdE0EDrKA2wwBJLjgGcj4SAIUBSS7o7qjCqZgoA+KRnIsNEPTCQjzOHQIuuHvrKkmaMQzYsmY9yQZQDACjPjW5kJoCUAAAAABJRU5ErkJggg=="
+    }
+  ]
+}

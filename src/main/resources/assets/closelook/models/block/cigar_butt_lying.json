@@ -1,0 +1,149 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "tw_cigar": "closelook:block/tw_cigar",
+    "tw_ash": "closelook:block/tw_ash",
+    "particle": "closelook:block/tw_cigar"
+  },
+  "elements": [
+    {
+      "name": "bituca",
+      "from": [
+        7.6,
+        0,
+        7.6
+      ],
+      "to": [
+        8.4,
+        0.7,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            15.3,
+            8.4,
+            16.0
+          ],
+          "texture": "#tw_cigar"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            15.3,
+            8.4,
+            16.0
+          ],
+          "texture": "#tw_cigar"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            15.3,
+            8.4,
+            16.0
+          ],
+          "texture": "#tw_cigar"
+        },
+        "west": {
+          "uv": [
+            7.6,
+            15.3,
+            9.6,
+            16.0
+          ],
+          "texture": "#tw_cigar"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            9.6
+          ],
+          "texture": "#tw_cigar"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            6.4,
+            8.4,
+            8.4
+          ],
+          "texture": "#tw_cigar"
+        }
+      }
+    },
+    {
+      "name": "cinza",
+      "from": [
+        7.6,
+        0,
+        7.3
+      ],
+      "to": [
+        8.4,
+        0.7,
+        7.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            15.3,
+            8.4,
+            16.0
+          ],
+          "texture": "#tw_ash"
+        },
+        "east": {
+          "uv": [
+            8.4,
+            15.3,
+            8.7,
+            16.0
+          ],
+          "texture": "#tw_ash"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            15.3,
+            8.4,
+            16.0
+          ],
+          "texture": "#tw_ash"
+        },
+        "west": {
+          "uv": [
+            7.3,
+            15.3,
+            7.6,
+            16.0
+          ],
+          "texture": "#tw_ash"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            7.3,
+            8.4,
+            7.6
+          ],
+          "texture": "#tw_ash"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            8.4,
+            8.4,
+            8.7
+          ],
+          "texture": "#tw_ash"
+        }
+      }
+    }
+  ]
+}

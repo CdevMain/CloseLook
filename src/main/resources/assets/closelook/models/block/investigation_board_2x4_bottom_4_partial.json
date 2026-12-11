@@ -1,0 +1,368 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "board_cork": "closelook:block/board_cork",
+    "board_frame": "closelook:block/board_frame",
+    "board_back": "closelook:block/board_back",
+    "paper_note": "closelook:block/paper_note",
+    "board_pin": "closelook:block/board_pin",
+    "particle": "closelook:block/board_cork"
+  },
+  "elements": [
+    {
+      "name": "painel",
+      "from": [
+        0,
+        0,
+        14.5
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#board_cork"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#board_back"
+        },
+        "west": {
+          "uv": [
+            14.5,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            14.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.5
+          ],
+          "texture": "#board_frame"
+        }
+      }
+    },
+    {
+      "name": "moldura_dir",
+      "from": [
+        0,
+        0,
+        13.5
+      ],
+      "to": [
+        1.5,
+        16,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.5,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            0.0,
+            2.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            0.0,
+            14.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            13.5,
+            1.5,
+            14.5
+          ],
+          "texture": "#board_frame"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            1.5,
+            1.5,
+            2.5
+          ],
+          "texture": "#board_frame"
+        }
+      }
+    },
+    {
+      "name": "moldura_baixo",
+      "from": [
+        0,
+        0,
+        13.5
+      ],
+      "to": [
+        16,
+        1.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            14.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            14.5,
+            2.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            14.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            14.5,
+            14.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            13.5,
+            16.0,
+            14.5
+          ],
+          "texture": "#board_frame"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            1.5,
+            16.0,
+            2.5
+          ],
+          "texture": "#board_frame"
+        }
+      }
+    },
+    {
+      "name": "nota_a",
+      "from": [
+        6,
+        6,
+        14.3
+      ],
+      "to": [
+        11,
+        11,
+        14.45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paper_note"
+        },
+        "east": {
+          "uv": [
+            1.55,
+            5,
+            1.7,
+            10
+          ],
+          "texture": "#paper_note"
+        },
+        "south": {
+          "uv": [
+            6,
+            5,
+            11,
+            10
+          ],
+          "texture": "#paper_note"
+        },
+        "west": {
+          "uv": [
+            14.3,
+            5,
+            14.45,
+            10
+          ],
+          "texture": "#paper_note"
+        },
+        "up": {
+          "uv": [
+            6,
+            14.3,
+            11,
+            14.45
+          ],
+          "texture": "#paper_note"
+        },
+        "down": {
+          "uv": [
+            6,
+            1.55,
+            11,
+            1.7
+          ],
+          "texture": "#paper_note"
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          8.5,
+          8.5,
+          14.4
+        ]
+      }
+    },
+    {
+      "name": "pin_a",
+      "from": [
+        8,
+        10,
+        13.6
+      ],
+      "to": [
+        9,
+        11,
+        14.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            5,
+            8,
+            6
+          ],
+          "texture": "#board_pin"
+        },
+        "east": {
+          "uv": [
+            1.7,
+            5,
+            2.4,
+            6
+          ],
+          "texture": "#board_pin"
+        },
+        "south": {
+          "uv": [
+            8,
+            5,
+            9,
+            6
+          ],
+          "texture": "#board_pin"
+        },
+        "west": {
+          "uv": [
+            13.6,
+            5,
+            14.3,
+            6
+          ],
+          "texture": "#board_pin"
+        },
+        "up": {
+          "uv": [
+            8,
+            13.6,
+            9,
+            14.3
+          ],
+          "texture": "#board_pin"
+        },
+        "down": {
+          "uv": [
+            8,
+            1.7,
+            9,
+            2.4
+          ],
+          "texture": "#board_pin"
+        }
+      }
+    }
+  ]
+}

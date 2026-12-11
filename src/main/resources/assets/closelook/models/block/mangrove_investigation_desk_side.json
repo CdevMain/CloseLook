@@ -1,0 +1,585 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "desk_wood_side_mangrove": "closelook:block/desk_wood_side_mangrove",
+    "desk_wood_mangrove": "closelook:block/desk_wood_mangrove",
+    "desk_leather": "closelook:block/desk_leather",
+    "paper_document": "closelook:block/paper_document",
+    "paper_note": "closelook:block/paper_note",
+    "paper_photo": "closelook:block/paper_photo",
+    "particle": "closelook:block/desk_wood_mangrove"
+  },
+  "elements": [
+    {
+      "name": "tampo",
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#desk_wood_mangrove"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#desk_wood_mangrove"
+        }
+      }
+    },
+    {
+      "name": "couro",
+      "from": [
+        1,
+        16,
+        1.5
+      ],
+      "to": [
+        16,
+        16.1,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            15,
+            0.0
+          ],
+          "texture": "#desk_leather"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            0.0,
+            14.5,
+            0.0
+          ],
+          "texture": "#desk_leather"
+        },
+        "south": {
+          "uv": [
+            1,
+            0.0,
+            16.0,
+            0.0
+          ],
+          "texture": "#desk_leather"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            0.0,
+            14.5,
+            0.0
+          ],
+          "texture": "#desk_leather"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#desk_leather"
+        },
+        "down": {
+          "uv": [
+            1,
+            1.5,
+            16.0,
+            14.5
+          ],
+          "texture": "#desk_leather"
+        }
+      }
+    },
+    {
+      "name": "perna_frente",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        3,
+        13,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            3,
+            15,
+            16.0
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "east": {
+          "uv": [
+            13,
+            3,
+            15,
+            16.0
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "south": {
+          "uv": [
+            1,
+            3,
+            3,
+            16.0
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "west": {
+          "uv": [
+            1,
+            3,
+            3,
+            16.0
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            3,
+            3
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "down": {
+          "uv": [
+            1,
+            13,
+            3,
+            15
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        }
+      }
+    },
+    {
+      "name": "perna_tras",
+      "from": [
+        1,
+        0,
+        13
+      ],
+      "to": [
+        3,
+        13,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            3,
+            15,
+            16.0
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "east": {
+          "uv": [
+            1,
+            3,
+            3,
+            16.0
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "south": {
+          "uv": [
+            1,
+            3,
+            3,
+            16.0
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "west": {
+          "uv": [
+            13,
+            3,
+            15,
+            16.0
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "up": {
+          "uv": [
+            1,
+            13,
+            3,
+            15
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            3,
+            3
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        }
+      }
+    },
+    {
+      "name": "painel_fundo",
+      "from": [
+        3,
+        5,
+        13.5
+      ],
+      "to": [
+        16,
+        12,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            4,
+            13,
+            11
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4,
+            2.5,
+            11
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            16.0,
+            11
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            4,
+            14.5,
+            11
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "up": {
+          "uv": [
+            3,
+            13.5,
+            16.0,
+            14.5
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        },
+        "down": {
+          "uv": [
+            3,
+            1.5,
+            16.0,
+            2.5
+          ],
+          "texture": "#desk_wood_side_mangrove"
+        }
+      }
+    },
+    {
+      "name": "documento",
+      "from": [
+        3,
+        16.1,
+        3
+      ],
+      "to": [
+        10,
+        16.2,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0.0,
+            13,
+            0.0
+          ],
+          "texture": "#paper_document"
+        },
+        "east": {
+          "uv": [
+            4,
+            0.0,
+            13,
+            0.0
+          ],
+          "texture": "#paper_document"
+        },
+        "south": {
+          "uv": [
+            3,
+            0.0,
+            10,
+            0.0
+          ],
+          "texture": "#paper_document"
+        },
+        "west": {
+          "uv": [
+            3,
+            0.0,
+            12,
+            0.0
+          ],
+          "texture": "#paper_document"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paper_document"
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            10,
+            13
+          ],
+          "texture": "#paper_document"
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 22.5,
+        "origin": [
+          6.5,
+          16.15,
+          7.5
+        ]
+      }
+    },
+    {
+      "name": "nota",
+      "from": [
+        9,
+        16.2,
+        8
+      ],
+      "to": [
+        13,
+        16.3,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0.0,
+            7,
+            0.0
+          ],
+          "texture": "#paper_note"
+        },
+        "east": {
+          "uv": [
+            4,
+            0.0,
+            8,
+            0.0
+          ],
+          "texture": "#paper_note"
+        },
+        "south": {
+          "uv": [
+            9,
+            0.0,
+            13,
+            0.0
+          ],
+          "texture": "#paper_note"
+        },
+        "west": {
+          "uv": [
+            8,
+            0.0,
+            12,
+            0.0
+          ],
+          "texture": "#paper_note"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paper_note"
+        },
+        "down": {
+          "uv": [
+            9,
+            4,
+            13,
+            8
+          ],
+          "texture": "#paper_note"
+        }
+      }
+    },
+    {
+      "name": "foto",
+      "from": [
+        10,
+        16.1,
+        2.5
+      ],
+      "to": [
+        14,
+        16.2,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0.0,
+            6,
+            0.0
+          ],
+          "texture": "#paper_photo"
+        },
+        "east": {
+          "uv": [
+            9.5,
+            0.0,
+            13.5,
+            0.0
+          ],
+          "texture": "#paper_photo"
+        },
+        "south": {
+          "uv": [
+            10,
+            0.0,
+            14,
+            0.0
+          ],
+          "texture": "#paper_photo"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            0.0,
+            6.5,
+            0.0
+          ],
+          "texture": "#paper_photo"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paper_photo"
+        },
+        "down": {
+          "uv": [
+            10,
+            9.5,
+            14,
+            13.5
+          ],
+          "texture": "#paper_photo"
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": -22.5,
+        "origin": [
+          12,
+          16.15,
+          4.5
+        ]
+      }
+    }
+  ]
+}

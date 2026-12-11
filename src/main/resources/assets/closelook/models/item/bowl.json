@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/bowl"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "closelook:liquid": 0.5
+      },
+      "model": "closelook:item/bowl_dirty"
+    },
+    {
+      "predicate": {
+        "closelook:liquid": 1
+      },
+      "model": "closelook:item/bowl_filled"
+    }
+  ]
+}

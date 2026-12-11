@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "hanging=false,lit=false,waterlogged=false": {
+      "model": "closelook:block/vintage_lamp"
+    },
+    "hanging=false,lit=false,waterlogged=true": {
+      "model": "closelook:block/vintage_lamp"
+    },
+    "hanging=false,lit=true,waterlogged=false": {
+      "model": "closelook:block/vintage_lamp_lit"
+    },
+    "hanging=false,lit=true,waterlogged=true": {
+      "model": "closelook:block/vintage_lamp_lit"
+    },
+    "hanging=true,lit=false,waterlogged=false": {
+      "model": "closelook:block/vintage_lamp_hanging"
+    },
+    "hanging=true,lit=false,waterlogged=true": {
+      "model": "closelook:block/vintage_lamp_hanging"
+    },
+    "hanging=true,lit=true,waterlogged=false": {
+      "model": "closelook:block/vintage_lamp_hanging_lit"
+    },
+    "hanging=true,lit=true,waterlogged=true": {
+      "model": "closelook:block/vintage_lamp_hanging_lit"
+    }
+  }
+}

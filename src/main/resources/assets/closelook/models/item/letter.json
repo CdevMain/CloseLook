@@ -1,0 +1,119 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/letter",
+    "layer1": "closelook:item/letter_none",
+    "layer2": "closelook:item/letter_none",
+    "layer3": "closelook:item/letter_none"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "closelook:letter": 0.03125
+      },
+      "model": "closelook:item/letter/letter_plain_none_none"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.0625
+      },
+      "model": "closelook:item/letter/letter_plain_none_stamp"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.09375
+      },
+      "model": "closelook:item/letter/letter_plain_seal_none"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.125
+      },
+      "model": "closelook:item/letter/letter_plain_seal_stamp"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.15625
+      },
+      "model": "closelook:item/letter/letter_plain_seal_broken_none"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.1875
+      },
+      "model": "closelook:item/letter/letter_plain_seal_broken_stamp"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.21875
+      },
+      "model": "closelook:item/letter/letter_heart_none_none"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.25
+      },
+      "model": "closelook:item/letter/letter_heart_none_stamp"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.28125
+      },
+      "model": "closelook:item/letter/letter_heart_seal_none"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.3125
+      },
+      "model": "closelook:item/letter/letter_heart_seal_stamp"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.34375
+      },
+      "model": "closelook:item/letter/letter_heart_seal_broken_none"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.375
+      },
+      "model": "closelook:item/letter/letter_heart_seal_broken_stamp"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.40625
+      },
+      "model": "closelook:item/letter/letter_fire_none_none"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.4375
+      },
+      "model": "closelook:item/letter/letter_fire_none_stamp"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.46875
+      },
+      "model": "closelook:item/letter/letter_fire_seal_none"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.5
+      },
+      "model": "closelook:item/letter/letter_fire_seal_stamp"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.53125
+      },
+      "model": "closelook:item/letter/letter_fire_seal_broken_none"
+    },
+    {
+      "predicate": {
+        "closelook:letter": 0.5625
+      },
+      "model": "closelook:item/letter/letter_fire_seal_broken_stamp"
+    }
+  ]
+}

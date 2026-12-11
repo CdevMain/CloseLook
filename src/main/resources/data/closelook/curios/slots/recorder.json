@@ -1,0 +1,8 @@
+{
+  "size": 1,
+  "order": 160,
+  "icon": "closelook:slot/recorder",
+  "add_cosmetic": false,
+  "use_native_gui": true,
+  "render_toggle": false
+}

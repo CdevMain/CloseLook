@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["SWS", "PRP", "SWS"],
+  "key": {
+    "S": { "item": "minecraft:stick" },
+    "W": { "tag": "minecraft:planks" },
+    "P": { "item": "minecraft:paper" },
+    "R": { "item": "minecraft:string" }
+  },
+  "result": { "item": "closelook:investigation_board" }
+}

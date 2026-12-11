@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/test_tube",
+    "layer1": "closelook:item/test_tube_liquid"
+  }
+}

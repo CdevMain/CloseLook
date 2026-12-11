@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "portable_recorder_lamp_off",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "luz",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        10.5,
+        5.0,
+        5
+      ],
+      "to": [
+        12,
+        5.6,
+        6.5
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      },
+      "type": "cube",
+      "uuid": "35352dad-a213-529f-8b0d-bd1bf8641702"
+    }
+  ],
+  "outliner": [
+    "35352dad-a213-529f-8b0d-bd1bf8641702"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "recorder_lamp_off.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "recorder_lamp_off",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "2e5291c0-4766-59dc-a053-ccc9f1369286",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/recorder_lamp_off.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABGklEQVR4nHWTDa4CMQiEofYdwHgl738hdXmZkW8lJm7SlJ8Cw8Dm/XatiIhLZkg4qiIjIqVXxcqMp+4I+/UuWpZtY3yV8zjAcifCn52cQOlOvNqhwHfut/OvEfHY9kzrFNvSj1GVew/Yj65qdEPXO79Jwaw621Dlx2iH6kJJUtDItwwz8yRPwRCqszsxXGDjW/QEu5AFN7T0Cfl8QrHjxxR0axJHt8iI4QdetgRll0PwmQCy+2T2HSgNxIvq9Ebm+YEO9kHDmGMGVcOm5+9dUMGzOlPYPQWdyYcXZaA4t3S0tahsssYmKtG0zVa45d+u3MSJXYJ8mnXZvv8NJTHBgsKySCYIne3zVvY+EOw251Jwz4k46ZjA7Fsx/4+u4Y8vefG3AAAAAElFTkSuQmCC"
+    },
+    {
+      "path": "",
+      "name": "recorder_trim.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "recorder_trim",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "5acc13b5-aae4-5b60-8811-a6b5626a8161",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/recorder_trim.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABBUlEQVR4nGWTaxKDMAiECeYg/uj9b6jpLOQTWpmJqcIuy6PjPD9rjGEc2VrxtPu+7TiOuOXjdne7ritiZ4HWc2QQ6p2YHiti3Q5ArDoJLEKydnAnnkjqTjOd9UgVCabM+gaJd/lYODap7l4WYOImgcqCgmyYAv1Vf1cb72YWrHJIXjklsaTrN7IhjL7ZrksKdGhmWo4OYiXKcmusk+wFSuulsRtkpdzAjc2Uwbkc76YKnKSopF/eM7lXKezApoiGUoISJdllU+x9VL2ULpXV/d1c0yamg93v8iETWI38X+/dAwXJUXX1cQHEAD5JNBLOb9dLEY3uQOK8xpOZKOFfEU0DyB/sC6TQIoUoR9wXAAAAAElFTkSuQmCC"
+    }
+  ]
+}

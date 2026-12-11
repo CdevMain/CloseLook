@@ -1,0 +1,545 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "whisky_bottle",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "vidro",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        6.1,
+        0,
+        6.1
+      ],
+      "to": [
+        9.9,
+        6.5,
+        9.9
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.1,
+            9.5,
+            9.9,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6.1,
+            9.5,
+            9.9,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.1,
+            9.5,
+            9.9,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6.1,
+            9.5,
+            9.9,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6.1,
+            6.1,
+            9.9,
+            9.9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.1,
+            6.1,
+            9.9,
+            9.9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8c1b56bc-10d7-5df5-8440-8b0321674447"
+    },
+    {
+      "name": "rotulo",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        6.05,
+        1.95,
+        6.05
+      ],
+      "to": [
+        9.950000000000001,
+        4.68,
+        9.950000000000001
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.05,
+            11.32,
+            9.95,
+            14.05
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            6.05,
+            11.32,
+            9.95,
+            14.05
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            6.05,
+            11.32,
+            9.95,
+            14.05
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            6.05,
+            11.32,
+            9.95,
+            14.05
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            6.05,
+            6.05,
+            9.95,
+            9.95
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            6.05,
+            6.05,
+            9.95,
+            9.95
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "b641b56c-5bf6-5493-ba2f-e9c0dc3f8700"
+    },
+    {
+      "name": "ombro",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        6.385,
+        6.5,
+        6.385
+      ],
+      "to": [
+        9.615,
+        7.3,
+        9.615
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.385,
+            8.7,
+            9.615,
+            9.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6.385,
+            8.7,
+            9.615,
+            9.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.385,
+            8.7,
+            9.615,
+            9.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6.385,
+            8.7,
+            9.615,
+            9.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6.385,
+            6.385,
+            9.615,
+            9.615
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.385,
+            6.385,
+            9.615,
+            9.615
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b36cc14e-e078-5ea2-b6af-46f26b7d02eb"
+    },
+    {
+      "name": "gargalo",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.25,
+        7.3,
+        7.25
+      ],
+      "to": [
+        8.75,
+        10.3,
+        8.75
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.25,
+            5.7,
+            8.75,
+            8.7
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7.25,
+            5.7,
+            8.75,
+            8.7
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.25,
+            5.7,
+            8.75,
+            8.7
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7.25,
+            5.7,
+            8.75,
+            8.7
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.25,
+            7.25,
+            8.75,
+            8.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.25,
+            7.25,
+            8.75,
+            8.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e2065752-a57b-5336-9e29-7deed73ef17c"
+    },
+    {
+      "name": "tampa",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.15,
+        10.3,
+        7.15
+      ],
+      "to": [
+        8.85,
+        11.1,
+        8.85
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.15,
+            4.9,
+            8.85,
+            5.7
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            7.15,
+            4.9,
+            8.85,
+            5.7
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            7.15,
+            4.9,
+            8.85,
+            5.7
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            7.15,
+            4.9,
+            8.85,
+            5.7
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            7.15,
+            7.15,
+            8.85,
+            8.85
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            7.15,
+            7.15,
+            8.85,
+            8.85
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "b6debd3b-9372-5d70-ab2a-9c51e86e4ff8"
+    }
+  ],
+  "outliner": [
+    "8c1b56bc-10d7-5df5-8440-8b0321674447",
+    "b641b56c-5bf6-5493-ba2f-e9c0dc3f8700",
+    "b36cc14e-e078-5ea2-b6af-46f26b7d02eb",
+    "e2065752-a57b-5336-9e29-7deed73ef17c",
+    "b6debd3b-9372-5d70-ab2a-9c51e86e4ff8"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "bottle_glass_whisky.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "bottle_glass_whisky",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "6bd3e355-b053-5dde-b3fc-32e993b39e32",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/bottle_glass_whisky.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAALklEQVR4nGN89uZdlKSwoM3zt++PMJABmMjRNGoAKmBioBAwjRrAMGoAA+UGAADxSAc6tJbqFwAAAABJRU5ErkJggg=="
+    },
+    {
+      "path": "",
+      "name": "bottle_label_whisky.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "bottle_label_whisky",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "41d48471-104e-5752-b7f1-4f1889a8e908",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/bottle_label_whisky.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmElEQVR4nK1TWw7AIAhDwzX0/rdkwYSlq7BHsv4IiFiKtjGGtdbEYWbitq+BzI9ch0YAkzGGvtu8r1iNqyP44HmZiOzZH6BzzrR/ZlO1pxzEw5WNLfatJyrGevBEOm+E0kydWcTaOVBRrd6GPvWO4rLAi4EVt2TaZPp0DjKy8V7akT8fUkabmaDvWBrcjQmTM40uU2C8+WQHibmaKITg0boAAAAASUVORK5CYII="
+    },
+    {
+      "path": "",
+      "name": "bottle_cap_whisky.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "bottle_cap_whisky",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "4a935bc7-1ee3-5270-8a20-428815ad3512",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/bottle_cap_whisky.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABXUlEQVR4nG2TTXbDMAiEEVJv0HXWvf/1aom+bwDbizovDhE/Mwxo/Hy+45yw6cNOhPkYFmb6vc4xK3sMswi+IT+vNd0ce85MImDzqmd0spkBUnkqokP5DTuDQCGBB3QYKRgQd9nL3b7mVCX8C/fex9yhmW00crOKAYNsB3/To6BDLfuLx0nRc1SQwsS0LrKLGf6lPioIehRpMVs4NFKFkTYfj1Cbi+QuAup7EgReZwuJg9aIRDihxRqtPtWmW+z8D9q1hZBjK9UBgAWSiMFV4qBy6wHiPW8E3KHiPcbUoca4WIYanajWo1G3Bk5LqU3Sr0EMsxU9z9ICSBVMwGcj7+kNm+XHXn1Iv7SR6DkmLdJLQBiOSuxRL5k4+RSJt3haLGmSRXoPOnZpWUrkviyMB9qlzE3/0ek58N+9/93Cvp1JPYW8Ba6p1aYmvV7Ve6k2V7yUrMvV+hCsy3bC/gDHSwh+BFWOzgAAAABJRU5ErkJggg=="
+    }
+  ]
+}

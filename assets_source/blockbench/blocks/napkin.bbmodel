@@ -1,0 +1,230 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "napkin",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "guardanapo",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        4.5,
+        0,
+        4.5
+      ],
+      "to": [
+        11.5,
+        0.4,
+        11.5
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            15.6,
+            11.5,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4.5,
+            15.6,
+            11.5,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.5,
+            15.6,
+            11.5,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.5,
+            15.6,
+            11.5,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5b56223b-200e-504b-8a5f-668aafaff0a9"
+    },
+    {
+      "name": "dobra",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        4.5,
+        0.4,
+        4.5
+      ],
+      "to": [
+        11.5,
+        0.7,
+        8
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            15.3,
+            11.5,
+            15.6
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            15.3,
+            11.5,
+            15.6
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.5,
+            15.3,
+            11.5,
+            15.6
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.5,
+            15.3,
+            8,
+            15.6
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.5,
+            8,
+            11.5,
+            11.5
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "77c2e09a-3205-5fae-afff-49a637fbabc8"
+    }
+  ],
+  "outliner": [
+    "5b56223b-200e-504b-8a5f-668aafaff0a9",
+    "77c2e09a-3205-5fae-afff-49a637fbabc8"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "tw_cloth.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "tw_cloth",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "9d3d2890-99d9-5f09-9a0e-40efadad9c77",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/tw_cloth.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABh0lEQVR4nE3SiarCMBAF0KTWfcH//0dxr9Va+zgDAy8Q2mTuMkvqOI7T5XIp8/m8WJvNpkzTVD6fT3m/3+VwOMTX3TiOgRuGIc5izfV6LbPZrDRNU1arVYj0fR8gAEI2Ytu2ZblchtButyv3+73U2+02uUT4fr+l1hrq7jgTzVi6LxaLiP9+v9JyRnIQ4ALMRTncYfb7fQgTkfHj8Qhe7bpuQsgakQhl6kAIWaa0LeXJpkFKAeDn8xlCwHa6ZuOyF8qDb7lQX6/X4QjUdV2U5A5YU4HdE5chU/1pNQPx9XpFgIAvgcyKq2yyP/6ZijfRiFpjLALEuCgFIMvj7s4iBMu0nk6nCTkVLR3OriMCWzktotvtNvpS+76PKXAFyIfiXyn50BB986UycddII8cl6KxmZ80Dlk0+c2XYxqiJdRiGidL/54rMOUfpLifkLLOcTJtquQSUcDweg6QHWRqiuv+PvpEWUtbIReB8PodzjjTfgX4lLl6imgHTCVgAKCdAxFnckk02+Q8frX8MRBo5MgAAAABJRU5ErkJggg=="
+    }
+  ]
+}

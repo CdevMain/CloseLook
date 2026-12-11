@@ -1,0 +1,659 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "chair_chrome": "closelook:block/chair_chrome",
+    "chair_black_plastic": "closelook:block/chair_black_plastic",
+    "particle": "closelook:block/chair_fabric"
+  },
+  "elements": [
+    {
+      "name": "coluna",
+      "from": [
+        7,
+        1.5,
+        7
+      ],
+      "to": [
+        9,
+        7.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            8.5,
+            9,
+            14.5
+          ],
+          "texture": "#chair_chrome"
+        },
+        "east": {
+          "uv": [
+            7,
+            8.5,
+            9,
+            14.5
+          ],
+          "texture": "#chair_chrome"
+        },
+        "south": {
+          "uv": [
+            7,
+            8.5,
+            9,
+            14.5
+          ],
+          "texture": "#chair_chrome"
+        },
+        "west": {
+          "uv": [
+            7,
+            8.5,
+            9,
+            14.5
+          ],
+          "texture": "#chair_chrome"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#chair_chrome"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#chair_chrome"
+        }
+      }
+    },
+    {
+      "name": "cubo",
+      "from": [
+        6.5,
+        1,
+        6.5
+      ],
+      "to": [
+        9.5,
+        2.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            13.5,
+            9.5,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            13.5,
+            9.5,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            13.5,
+            9.5,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            13.5,
+            9.5,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            9.5
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            9.5
+          ],
+          "texture": "#chair_black_plastic"
+        }
+      }
+    },
+    {
+      "name": "perna_0",
+      "from": [
+        1.5,
+        1,
+        7.25
+      ],
+      "to": [
+        14.5,
+        2,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            14,
+            14.5,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "east": {
+          "uv": [
+            7.25,
+            14,
+            8.75,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            14,
+            14.5,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "west": {
+          "uv": [
+            7.25,
+            14,
+            8.75,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.25,
+            14.5,
+            8.75
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.25,
+            14.5,
+            8.75
+          ],
+          "texture": "#chair_black_plastic"
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 0,
+        "origin": [
+          8,
+          1.5,
+          8
+        ]
+      }
+    },
+    {
+      "name": "perna_1",
+      "from": [
+        1.5,
+        1,
+        7.25
+      ],
+      "to": [
+        14.5,
+        2,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            14,
+            14.5,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "east": {
+          "uv": [
+            7.25,
+            14,
+            8.75,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            14,
+            14.5,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "west": {
+          "uv": [
+            7.25,
+            14,
+            8.75,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.25,
+            14.5,
+            8.75
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.25,
+            14.5,
+            8.75
+          ],
+          "texture": "#chair_black_plastic"
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          1.5,
+          8
+        ]
+      }
+    },
+    {
+      "name": "perna_2",
+      "from": [
+        1.5,
+        1,
+        7.25
+      ],
+      "to": [
+        14.5,
+        2,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            14,
+            14.5,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "east": {
+          "uv": [
+            7.25,
+            14,
+            8.75,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            14,
+            14.5,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "west": {
+          "uv": [
+            7.25,
+            14,
+            8.75,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.25,
+            14.5,
+            8.75
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.25,
+            14.5,
+            8.75
+          ],
+          "texture": "#chair_black_plastic"
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": -45,
+        "origin": [
+          8,
+          1.5,
+          8
+        ]
+      }
+    },
+    {
+      "name": "rodizio_1.5_7.5",
+      "from": [
+        1.0,
+        0,
+        7.0
+      ],
+      "to": [
+        2.5,
+        1,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            15,
+            15.0,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            15,
+            9.0,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "south": {
+          "uv": [
+            1.0,
+            15,
+            2.5,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "west": {
+          "uv": [
+            7.0,
+            15,
+            8.5,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "up": {
+          "uv": [
+            1.0,
+            7.0,
+            2.5,
+            8.5
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "down": {
+          "uv": [
+            1.0,
+            7.5,
+            2.5,
+            9.0
+          ],
+          "texture": "#chair_black_plastic"
+        }
+      }
+    },
+    {
+      "name": "rodizio_14_7.5",
+      "from": [
+        13.5,
+        0,
+        7.0
+      ],
+      "to": [
+        15,
+        1,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            15,
+            2.5,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            15,
+            9.0,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "south": {
+          "uv": [
+            13.5,
+            15,
+            15,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "west": {
+          "uv": [
+            7.0,
+            15,
+            8.5,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "up": {
+          "uv": [
+            13.5,
+            7.0,
+            15,
+            8.5
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "down": {
+          "uv": [
+            13.5,
+            7.5,
+            15,
+            9.0
+          ],
+          "texture": "#chair_black_plastic"
+        }
+      }
+    },
+    {
+      "name": "rodizio_7.5_1.5",
+      "from": [
+        7.0,
+        0,
+        1.0
+      ],
+      "to": [
+        8.5,
+        1,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            15,
+            9.0,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "east": {
+          "uv": [
+            13.5,
+            15,
+            15.0,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            15,
+            8.5,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            15,
+            2.5,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "up": {
+          "uv": [
+            7.0,
+            1.0,
+            8.5,
+            2.5
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "down": {
+          "uv": [
+            7.0,
+            13.5,
+            8.5,
+            15.0
+          ],
+          "texture": "#chair_black_plastic"
+        }
+      }
+    },
+    {
+      "name": "rodizio_7.5_14",
+      "from": [
+        7.0,
+        0,
+        13.5
+      ],
+      "to": [
+        8.5,
+        1,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            15,
+            9.0,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "east": {
+          "uv": [
+            1,
+            15,
+            2.5,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            15,
+            8.5,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            15,
+            15,
+            16.0
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "up": {
+          "uv": [
+            7.0,
+            13.5,
+            8.5,
+            15
+          ],
+          "texture": "#chair_black_plastic"
+        },
+        "down": {
+          "uv": [
+            7.0,
+            1,
+            8.5,
+            2.5
+          ],
+          "texture": "#chair_black_plastic"
+        }
+      }
+    }
+  ]
+}

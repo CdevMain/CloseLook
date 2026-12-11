@@ -1,0 +1,564 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "cup_ceramic": "closelook:block/cup_ceramic",
+    "cup_ceramic_shade": "closelook:block/cup_ceramic_shade",
+    "particle": "closelook:block/cup_ceramic"
+  },
+  "elements": [
+    {
+      "name": "fundo",
+      "from": [
+        6.2,
+        0,
+        6.2
+      ],
+      "to": [
+        9.8,
+        0.6,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.2,
+            15.4,
+            9.8,
+            16.0
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "east": {
+          "uv": [
+            6.2,
+            15.4,
+            9.8,
+            16.0
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "south": {
+          "uv": [
+            6.2,
+            15.4,
+            9.8,
+            16.0
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "west": {
+          "uv": [
+            6.2,
+            15.4,
+            9.8,
+            16.0
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "up": {
+          "uv": [
+            6.2,
+            6.2,
+            9.8,
+            9.8
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "down": {
+          "uv": [
+            6.2,
+            6.2,
+            9.8,
+            9.8
+          ],
+          "texture": "#cup_ceramic"
+        }
+      }
+    },
+    {
+      "name": "parede_n",
+      "from": [
+        6.2,
+        0.6,
+        6.2
+      ],
+      "to": [
+        9.8,
+        4.5,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.2,
+            11.5,
+            9.8,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "east": {
+          "uv": [
+            9.5,
+            11.5,
+            9.8,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "south": {
+          "uv": [
+            6.2,
+            11.5,
+            9.8,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "west": {
+          "uv": [
+            6.2,
+            11.5,
+            6.5,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "up": {
+          "uv": [
+            6.2,
+            6.2,
+            9.8,
+            6.5
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "down": {
+          "uv": [
+            6.2,
+            9.5,
+            9.8,
+            9.8
+          ],
+          "texture": "#cup_ceramic"
+        }
+      }
+    },
+    {
+      "name": "parede_s",
+      "from": [
+        6.2,
+        0.6,
+        9.5
+      ],
+      "to": [
+        9.8,
+        4.5,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.2,
+            11.5,
+            9.8,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "east": {
+          "uv": [
+            6.2,
+            11.5,
+            6.5,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "south": {
+          "uv": [
+            6.2,
+            11.5,
+            9.8,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "west": {
+          "uv": [
+            9.5,
+            11.5,
+            9.8,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "up": {
+          "uv": [
+            6.2,
+            9.5,
+            9.8,
+            9.8
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "down": {
+          "uv": [
+            6.2,
+            6.2,
+            9.8,
+            6.5
+          ],
+          "texture": "#cup_ceramic"
+        }
+      }
+    },
+    {
+      "name": "parede_o",
+      "from": [
+        6.2,
+        0.6,
+        6.5
+      ],
+      "to": [
+        6.5,
+        4.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.5,
+            11.5,
+            9.8,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            11.5,
+            9.5,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "south": {
+          "uv": [
+            6.2,
+            11.5,
+            6.5,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            11.5,
+            9.5,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "up": {
+          "uv": [
+            6.2,
+            6.5,
+            6.5,
+            9.5
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "down": {
+          "uv": [
+            6.2,
+            6.5,
+            6.5,
+            9.5
+          ],
+          "texture": "#cup_ceramic"
+        }
+      }
+    },
+    {
+      "name": "parede_l",
+      "from": [
+        9.5,
+        0.6,
+        6.5
+      ],
+      "to": [
+        9.8,
+        4.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.2,
+            11.5,
+            6.5,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            11.5,
+            9.5,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "south": {
+          "uv": [
+            9.5,
+            11.5,
+            9.8,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            11.5,
+            9.5,
+            15.4
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "up": {
+          "uv": [
+            9.5,
+            6.5,
+            9.8,
+            9.5
+          ],
+          "texture": "#cup_ceramic"
+        },
+        "down": {
+          "uv": [
+            9.5,
+            6.5,
+            9.8,
+            9.5
+          ],
+          "texture": "#cup_ceramic"
+        }
+      }
+    },
+    {
+      "name": "asa_topo",
+      "from": [
+        9.8,
+        3.2,
+        7.6
+      ],
+      "to": [
+        11,
+        3.7,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            12.3,
+            6.2,
+            12.8
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            12.3,
+            8.4,
+            12.8
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "south": {
+          "uv": [
+            9.8,
+            12.3,
+            11,
+            12.8
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "west": {
+          "uv": [
+            7.6,
+            12.3,
+            8.4,
+            12.8
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "up": {
+          "uv": [
+            9.8,
+            7.6,
+            11,
+            8.4
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "down": {
+          "uv": [
+            9.8,
+            7.6,
+            11,
+            8.4
+          ],
+          "texture": "#cup_ceramic_shade"
+        }
+      }
+    },
+    {
+      "name": "asa_lado",
+      "from": [
+        10.5,
+        1.2,
+        7.6
+      ],
+      "to": [
+        11,
+        3.2,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            12.8,
+            5.5,
+            14.8
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            12.8,
+            8.4,
+            14.8
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            12.8,
+            11,
+            14.8
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "west": {
+          "uv": [
+            7.6,
+            12.8,
+            8.4,
+            14.8
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            7.6,
+            11,
+            8.4
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            7.6,
+            11,
+            8.4
+          ],
+          "texture": "#cup_ceramic_shade"
+        }
+      }
+    },
+    {
+      "name": "asa_base",
+      "from": [
+        9.8,
+        1.0,
+        7.6
+      ],
+      "to": [
+        11,
+        1.5,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            14.5,
+            6.2,
+            15.0
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            14.5,
+            8.4,
+            15.0
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "south": {
+          "uv": [
+            9.8,
+            14.5,
+            11,
+            15.0
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "west": {
+          "uv": [
+            7.6,
+            14.5,
+            8.4,
+            15.0
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "up": {
+          "uv": [
+            9.8,
+            7.6,
+            11,
+            8.4
+          ],
+          "texture": "#cup_ceramic_shade"
+        },
+        "down": {
+          "uv": [
+            9.8,
+            7.6,
+            11,
+            8.4
+          ],
+          "texture": "#cup_ceramic_shade"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

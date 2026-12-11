@@ -1,0 +1,160 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "tw_cloth": "closelook:block/tw_cloth",
+    "particle": "closelook:block/tw_cloth"
+  },
+  "elements": [
+    {
+      "name": "guardanapo",
+      "from": [
+        4.5,
+        0,
+        4.5
+      ],
+      "to": [
+        11.5,
+        0.4,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            15.6,
+            11.5,
+            16.0
+          ],
+          "texture": "#tw_cloth",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            4.5,
+            15.6,
+            11.5,
+            16.0
+          ],
+          "texture": "#tw_cloth",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            4.5,
+            15.6,
+            11.5,
+            16.0
+          ],
+          "texture": "#tw_cloth",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            4.5,
+            15.6,
+            11.5,
+            16.0
+          ],
+          "texture": "#tw_cloth",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#tw_cloth",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#tw_cloth",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "dobra",
+      "from": [
+        4.5,
+        0.4,
+        4.5
+      ],
+      "to": [
+        11.5,
+        0.7,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            15.3,
+            11.5,
+            15.6
+          ],
+          "texture": "#tw_cloth",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            8,
+            15.3,
+            11.5,
+            15.6
+          ],
+          "texture": "#tw_cloth",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            4.5,
+            15.3,
+            11.5,
+            15.6
+          ],
+          "texture": "#tw_cloth",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            4.5,
+            15.3,
+            8,
+            15.6
+          ],
+          "texture": "#tw_cloth",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            8
+          ],
+          "texture": "#tw_cloth",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            4.5,
+            8,
+            11.5,
+            11.5
+          ],
+          "texture": "#tw_cloth",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

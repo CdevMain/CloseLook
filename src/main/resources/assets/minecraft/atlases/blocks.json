@@ -1,0 +1,5 @@
+{
+  "sources": [
+    { "type": "single", "resource": "closelook:slot/recorder" }
+  ]
+}

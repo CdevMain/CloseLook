@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "cigar_butt_lying",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "bituca",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.6,
+        0,
+        7.6
+      ],
+      "to": [
+        8.4,
+        0.7,
+        9.6
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            15.3,
+            8.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6.4,
+            15.3,
+            8.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.6,
+            15.3,
+            8.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7.6,
+            15.3,
+            9.6,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            9.6
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.6,
+            6.4,
+            8.4,
+            8.4
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "6d47bbb8-d8ad-591d-bc4b-1d92dc6daafe"
+    },
+    {
+      "name": "cinza",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.6,
+        0,
+        7.3
+      ],
+      "to": [
+        8.4,
+        0.7,
+        7.6
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            15.3,
+            8.4,
+            16.0
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            8.4,
+            15.3,
+            8.7,
+            16.0
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            7.6,
+            15.3,
+            8.4,
+            16.0
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            7.3,
+            15.3,
+            7.6,
+            16.0
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            7.6,
+            7.3,
+            8.4,
+            7.6
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            7.6,
+            8.4,
+            8.4,
+            8.7
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "f85ffed4-ffc5-5bb4-9827-37c78d7b9380"
+    }
+  ],
+  "outliner": [
+    "6d47bbb8-d8ad-591d-bc4b-1d92dc6daafe",
+    "f85ffed4-ffc5-5bb4-9827-37c78d7b9380"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "tw_cigar.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "tw_cigar",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "a73f2f96-3b49-5f04-910a-dd29912b6152",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/tw_cigar.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB0ElEQVR4nKWT3XHcMAyEF/yRTndxznlLAykkRbiFFJc0lsc4Z59EkQQyC54mBVgzGmoogtj9AMiP79/s+ZyxVYWaYZkizIDXe8XnJeO2VeQoCDLevSu6Gq5LxutakQTAe2lQA6KIB8KAL5cJrStOOWKrHSkAEgXnKaJUxZ/7jmVKCCEIVIFPc4IIMKeAFMUvHdmDK2ECZubKczEIalckHqB0yp5zdJkG80u7qn9vu+LySLA3RWmKJUePS9wMENxKxZwOuQIqSzHgXpqvpXW3U9uwte4dE9W+vHzFR57woWgA6dfP3+6FvsjhlIOzuK3VJRIWLZDNujc0NQdOq7UbggGYUsTzeXJIfAiKtElZHpssG78ZfNua8zJCLLV76f6u1S952yoaSwBDitEhMgkbh+tKyFHQzXA5PfqAREcHmkt+OiWvPy09LdmrwgA2maqBmpjIGYAdmMSDuw47o3TiDI4WZvmcugwm10dJEw8xE2XHEJDj6DIy4LuW6kEEy8BDwRETIv2oonVzqQTFgeEc8FAKwfdpk9X6D9ncZuAepbO73krzn8zgnUjval46DtHRqXMe8+KWhrdxs98ogut5gLvvzUtLNUd2DhYv7Z1TAvwDHCUoKk82djUAAAAASUVORK5CYII="
+    },
+    {
+      "path": "",
+      "name": "tw_ash.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "tw_ash",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "8b5f358c-89cf-55a4-8095-41b8b7475cf1",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/tw_ash.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABrklEQVR4nDWTAY7rIAxEjUMCSXO6r6+9/yGWtkkDrN6kWKKl2B6PPW74+f+vX9dlIQRb19Ver5dh27bZ8/m0aZp0juOwbVvNLBjxy7JY792cj33frXflWUpJCa1VizEK+KpV36W87DhOJb7fb8W7u5sZIA89fj4fJV5XtfM8rdZqyzzb4/GwaXJzDwIY4N5at1qblVJEC0CAWmu60xaggJHAgSVvWPzSECKPoANEIBVphd/M4J7R246jWEqLCnnOi4ZCMoE5pW/1oIGFAEhTDO0AysHmebYIfaozOBBhgINEVIDu6BcAwPADSFtOZQI5JN8BUZQ1JHclopQS3MUWELWfUtIFBlRC/1KeCuAOKD6SeeOO5IDknM2Z/qDEgYG0vy77LUWBfEvOZRFTGLbexTLyeFsQEIHsFHcOm0nV2m6pYUWRNWcViqMn1hREnFAjiWSkGwM8vzITJ9BaLeIclUZVHBhA3PFRqH/lJGe06nzAgGHSznBgUMbnfg94sMVYbQFAh6pDNgKHXNDXcuUk6hhyUgxW+KKkQvt9VwCOwWCs9l35shgnvbNwtMdf/w9pXFVA2P/APQAAAABJRU5ErkJggg=="
+    }
+  ]
+}

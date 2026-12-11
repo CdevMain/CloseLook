@@ -1,0 +1,288 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "archive_body_mangrove": "closelook:block/archive_body_mangrove",
+    "archive_top_mangrove": "closelook:block/archive_top_mangrove",
+    "archive_drawer_mangrove": "closelook:block/archive_drawer_mangrove",
+    "particle": "closelook:block/archive_body_mangrove"
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "from": [
+        1,
+        0,
+        1.5
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0.0,
+            15,
+            16.0
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "east": {
+          "uv": [
+            1,
+            0.0,
+            14.5,
+            16.0
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "south": {
+          "uv": [
+            1,
+            0.0,
+            15,
+            16.0
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            0.0,
+            15,
+            16.0
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "up": {
+          "uv": [
+            1,
+            1.5,
+            15,
+            15
+          ],
+          "texture": "#archive_top_mangrove"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            14.5
+          ],
+          "texture": "#archive_top_mangrove"
+        }
+      }
+    },
+    {
+      "name": "gaveta_1",
+      "from": [
+        1.5,
+        0.4,
+        0.8
+      ],
+      "to": [
+        14.5,
+        5.13,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#archive_drawer_mangrove"
+        },
+        "east": {
+          "uv": [
+            14.5,
+            10.87,
+            15.2,
+            15.6
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            10.87,
+            14.5,
+            15.6
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "west": {
+          "uv": [
+            0.8,
+            10.87,
+            1.5,
+            15.6
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            0.8,
+            14.5,
+            1.5
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            14.5,
+            14.5,
+            15.2
+          ],
+          "texture": "#archive_body_mangrove"
+        }
+      }
+    },
+    {
+      "name": "gaveta_2",
+      "from": [
+        1.5,
+        5.73,
+        0.8
+      ],
+      "to": [
+        14.5,
+        10.47,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#archive_drawer_mangrove"
+        },
+        "east": {
+          "uv": [
+            14.5,
+            5.53,
+            15.2,
+            10.27
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            5.53,
+            14.5,
+            10.27
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "west": {
+          "uv": [
+            0.8,
+            5.53,
+            1.5,
+            10.27
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            0.8,
+            14.5,
+            1.5
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            14.5,
+            14.5,
+            15.2
+          ],
+          "texture": "#archive_body_mangrove"
+        }
+      }
+    },
+    {
+      "name": "gaveta_3",
+      "from": [
+        1.5,
+        11.07,
+        0.8
+      ],
+      "to": [
+        14.5,
+        15.8,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#archive_drawer_mangrove"
+        },
+        "east": {
+          "uv": [
+            14.5,
+            0.2,
+            15.2,
+            4.93
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            0.2,
+            14.5,
+            4.93
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "west": {
+          "uv": [
+            0.8,
+            0.2,
+            1.5,
+            4.93
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            0.8,
+            14.5,
+            1.5
+          ],
+          "texture": "#archive_body_mangrove"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            14.5,
+            14.5,
+            15.2
+          ],
+          "texture": "#archive_body_mangrove"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "tw_ceramic": "closelook:block/tw_ceramic",
+    "tw_ceramic_rim": "closelook:block/tw_ceramic_rim",
+    "particle": "closelook:block/tw_ceramic"
+  },
+  "elements": [
+    {
+      "name": "prato",
+      "from": [
+        4.5,
+        0,
+        4.5
+      ],
+      "to": [
+        11.5,
+        0.5,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            15.5,
+            11.5,
+            16.0
+          ],
+          "texture": "#tw_ceramic"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            15.5,
+            11.5,
+            16.0
+          ],
+          "texture": "#tw_ceramic"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            15.5,
+            11.5,
+            16.0
+          ],
+          "texture": "#tw_ceramic"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            15.5,
+            11.5,
+            16.0
+          ],
+          "texture": "#tw_ceramic"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#tw_ceramic"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#tw_ceramic"
+        }
+      }
+    },
+    {
+      "name": "borda_n",
+      "from": [
+        3.5,
+        0.2,
+        3.5
+      ],
+      "to": [
+        12.5,
+        0.9,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            15.1,
+            12.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "east": {
+          "uv": [
+            11.5,
+            15.1,
+            12.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            15.1,
+            12.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            15.1,
+            4.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            4.5
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            11.5,
+            12.5,
+            12.5
+          ],
+          "texture": "#tw_ceramic_rim"
+        }
+      }
+    },
+    {
+      "name": "borda_s",
+      "from": [
+        3.5,
+        0.2,
+        11.5
+      ],
+      "to": [
+        12.5,
+        0.9,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            15.1,
+            12.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            15.1,
+            4.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            15.1,
+            12.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            15.1,
+            12.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            11.5,
+            12.5,
+            12.5
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            4.5
+          ],
+          "texture": "#tw_ceramic_rim"
+        }
+      }
+    },
+    {
+      "name": "borda_o",
+      "from": [
+        3.5,
+        0.2,
+        4.5
+      ],
+      "to": [
+        4.5,
+        0.9,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.5,
+            15.1,
+            12.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            15.1,
+            11.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            15.1,
+            4.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            15.1,
+            11.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            4.5,
+            4.5,
+            11.5
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            4.5,
+            4.5,
+            11.5
+          ],
+          "texture": "#tw_ceramic_rim"
+        }
+      }
+    },
+    {
+      "name": "borda_l",
+      "from": [
+        11.5,
+        0.2,
+        4.5
+      ],
+      "to": [
+        12.5,
+        0.9,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            15.1,
+            4.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            15.1,
+            11.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "south": {
+          "uv": [
+            11.5,
+            15.1,
+            12.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            15.1,
+            11.5,
+            15.8
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "up": {
+          "uv": [
+            11.5,
+            4.5,
+            12.5,
+            11.5
+          ],
+          "texture": "#tw_ceramic_rim"
+        },
+        "down": {
+          "uv": [
+            11.5,
+            4.5,
+            12.5,
+            11.5
+          ],
+          "texture": "#tw_ceramic_rim"
+        }
+      }
+    }
+  ]
+}

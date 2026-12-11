@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/bowl",
+    "layer1": "closelook:item/bowl_residue"
+  }
+}

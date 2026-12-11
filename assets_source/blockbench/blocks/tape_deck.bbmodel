@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "tape_deck",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        1,
+        0,
+        3
+      ],
+      "to": [
+        15,
+        7,
+        13
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            3,
+            9,
+            13,
+            16.0
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            1,
+            9,
+            15,
+            16.0
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            3,
+            9,
+            13,
+            16.0
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            1,
+            3,
+            15,
+            13
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "e00fae9a-2d7b-51c0-a85d-18c2c5666a62"
+    },
+    {
+      "name": "pes",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        1.5,
+        0,
+        3.5
+      ],
+      "to": [
+        14.5,
+        0.5,
+        12.5
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            15.5,
+            14.5,
+            16.0
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            3.5,
+            15.5,
+            12.5,
+            16.0
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            1.5,
+            15.5,
+            14.5,
+            16.0
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            3.5,
+            15.5,
+            12.5,
+            16.0
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            1.5,
+            3.5,
+            14.5,
+            12.5
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            1.5,
+            3.5,
+            14.5,
+            12.5
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "73894d23-2e61-5657-b027-0954d790db44"
+    }
+  ],
+  "outliner": [
+    "e00fae9a-2d7b-51c0-a85d-18c2c5666a62",
+    "73894d23-2e61-5657-b027-0954d790db44"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "tape_deck_front.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "tape_deck_front",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "e294d685-8624-51f0-a27b-fbcccea78b07",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/tape_deck_front.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABaklEQVR4nIVTS04DMQx1Es8eCZZIVO0l2i6ARYU4Aqv2EkhwBbjGSBVHQKiXafdwgRln0LPHU0aEEinK59kvz5+ExeKmCyGQD+wxu67TM1bMGJPe5yx6LyJUVRVFd3YAxm3bUM55IIwxAtGJM5xx1zQNMTb2mrPDIQ1EKfFAxlwR3sPLTs5gmc1mVBr7/V4Jp9NJET8cDsTOttt9jMDV6q6PPf6JQxl7skoDBqdwkEc32L2/DYDv1cAVFHBVGPoqrO4fjvL6/c+ylfB/QxAx51MhsEtEUkoGXsISjgqF+fxaOxG1h1w44JxSorZtteYoNc6eVGZWZ5GG+Ni2nRqZY0Mvn+iB43g6vxryAnuR1kLIOdNmsxkZb7fbX2LhtF6vR3d1XVNYLm81ix6vrR29fo0VPJ5d9ipZyVwJI3YAkGQx2j94vphoKCFEDSuI9NKtMtYjiaL9MvQCEsdq7Ib2eQyzatjPRBJNqdA3tabdtMxRLGsAAAAASUVORK5CYII="
+    },
+    {
+      "path": "",
+      "name": "tape_deck_body.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "tape_deck_body",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "41842265-0f64-5659-b031-871ae2c955e4",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/tape_deck_body.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABXklEQVR4nF2TUW7EIAxEjWPaI+3X3v9OJUD1PPEmraUIBZixPWPa6/XerZkdR9icp0V029vMbNtay9yP3Hd32zqw4zjsPM9cPSIS0JrnBwgAl7mw1sy1tSaAu805jaSZYK1lvZN158c/KxfHGJkRQkAE55C5R65BiQUGVKUCEjHVUcn+kIh0ZNtOrzDBXBnUa7MxfrJU7atn7koTtJlqgVJhK4KK3r9TLOlxn/f+ldqwHzBSKmx7k93+CMh5aVOhdq8K7Iq6ABkgAlcILv+PBLurAhgFQkwAsvMmlhu1X4LTVqh0DUiRoHj9MydSX6ASXG4ti6d9KK8qVrLXJEaoJQTV4MnSxMW1Qb/nSakMyT0bEAIEUE48k3q1gOK8AzyubACwuFTnDv+axEvgUpVNKsA+ALjBILEqq0Tl/OlcPF+ZQCPXem2s7nfGp41ZQfXznMgSSC70dKVsrQdW1v8CCMxIq1zZQD4AAAAASUVORK5CYII="
+    },
+    {
+      "path": "",
+      "name": "tape_deck_top.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "tape_deck_top",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "a820f041-933b-5c54-b377-b07990009862",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/tape_deck_top.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABUElEQVR4nJVT243DMAyjFWWA4gp0kX51/2UOHSGxfaAYJvk9AQ4i60WJcnu/P7P3jtYa5pyYc6C1qH+AR/fLsmCMjojlpg8kFQbzRASABfu+Q9Lqm5llZ6EKysS+b2CNpBMz37PSmcKE/mfwuq4YY5YPkVTyJnsZmUQocLRyVVXwKB8liCoYCp/ofT9bUQI58lhnMgbRh/fUk/1mrqV4mKqEM4BCP6NwoULQWsO2bdWTB0kQdKYYBe/FEplB+TJpXJDuVArufYik1u2YZtrSML/fX/xHns9XFU1BBx6Pn4KtmeTZN1Fc3EvXgHsNPzh998R/D43IfG86Hey2WTxEkWB5ObwPHhgDuBfu2/aaQRyLY6iuek/i1Y4QEiM4fBiobTNtRmE2TKvplI8SFAuGRiPP9Tq1whTtiuxEZNrTgd55HvVMeHyZx6vLPNebiOzzB1TvPvJ4i1ioAAAAAElFTkSuQmCC"
+    },
+    {
+      "path": "",
+      "name": "recorder_trim.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "recorder_trim",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "5acc13b5-aae4-5b60-8811-a6b5626a8161",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/recorder_trim.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABBUlEQVR4nGWTaxKDMAiECeYg/uj9b6jpLOQTWpmJqcIuy6PjPD9rjGEc2VrxtPu+7TiOuOXjdne7ritiZ4HWc2QQ6p2YHiti3Q5ArDoJLEKydnAnnkjqTjOd9UgVCabM+gaJd/lYODap7l4WYOImgcqCgmyYAv1Vf1cb72YWrHJIXjklsaTrN7IhjL7ZrksKdGhmWo4OYiXKcmusk+wFSuulsRtkpdzAjc2Uwbkc76YKnKSopF/eM7lXKezApoiGUoISJdllU+x9VL2ULpXV/d1c0yamg93v8iETWI38X+/dAwXJUXX1cQHEAD5JNBLOb9dLEY3uQOK8xpOZKOFfEU0DyB/sC6TQIoUoR9wXAAAAAElFTkSuQmCC"
+    }
+  ]
+}

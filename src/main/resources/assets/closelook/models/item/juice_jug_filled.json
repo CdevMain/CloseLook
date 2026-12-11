@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/juice_jug",
+    "layer1": "closelook:item/juice_jug_liquid"
+  }
+}

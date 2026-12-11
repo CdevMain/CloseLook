@@ -1,0 +1,358 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "bottle_glass_beer": "closelook:block/bottle_glass_beer",
+    "bottle_label_beer": "closelook:block/bottle_label_beer",
+    "bottle_cap_beer": "closelook:block/bottle_cap_beer",
+    "particle": "closelook:block/bottle_glass_beer"
+  },
+  "elements": [
+    {
+      "name": "vidro",
+      "from": [
+        6.9,
+        0,
+        6.9
+      ],
+      "to": [
+        9.1,
+        6.0,
+        9.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.9,
+            10.0,
+            9.1,
+            16.0
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "east": {
+          "uv": [
+            6.9,
+            10.0,
+            9.1,
+            16.0
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "south": {
+          "uv": [
+            6.9,
+            10.0,
+            9.1,
+            16.0
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "west": {
+          "uv": [
+            6.9,
+            10.0,
+            9.1,
+            16.0
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "up": {
+          "uv": [
+            6.9,
+            6.9,
+            9.1,
+            9.1
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "down": {
+          "uv": [
+            6.9,
+            6.9,
+            9.1,
+            9.1
+          ],
+          "texture": "#bottle_glass_beer"
+        }
+      }
+    },
+    {
+      "name": "rotulo",
+      "from": [
+        6.8500000000000005,
+        1.7999999999999998,
+        6.8500000000000005
+      ],
+      "to": [
+        9.15,
+        4.32,
+        9.15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.85,
+            11.68,
+            9.15,
+            14.2
+          ],
+          "texture": "#bottle_label_beer"
+        },
+        "east": {
+          "uv": [
+            6.85,
+            11.68,
+            9.15,
+            14.2
+          ],
+          "texture": "#bottle_label_beer"
+        },
+        "south": {
+          "uv": [
+            6.85,
+            11.68,
+            9.15,
+            14.2
+          ],
+          "texture": "#bottle_label_beer"
+        },
+        "west": {
+          "uv": [
+            6.85,
+            11.68,
+            9.15,
+            14.2
+          ],
+          "texture": "#bottle_label_beer"
+        },
+        "up": {
+          "uv": [
+            6.85,
+            6.85,
+            9.15,
+            9.15
+          ],
+          "texture": "#bottle_label_beer"
+        },
+        "down": {
+          "uv": [
+            6.85,
+            6.85,
+            9.15,
+            9.15
+          ],
+          "texture": "#bottle_label_beer"
+        }
+      }
+    },
+    {
+      "name": "ombro",
+      "from": [
+        7.285,
+        6.0,
+        7.285
+      ],
+      "to": [
+        8.715,
+        6.8,
+        8.715
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.285,
+            9.2,
+            8.715,
+            10.0
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "east": {
+          "uv": [
+            7.285,
+            9.2,
+            8.715,
+            10.0
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "south": {
+          "uv": [
+            7.285,
+            9.2,
+            8.715,
+            10.0
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "west": {
+          "uv": [
+            7.285,
+            9.2,
+            8.715,
+            10.0
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "up": {
+          "uv": [
+            7.285,
+            7.285,
+            8.715,
+            8.715
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "down": {
+          "uv": [
+            7.285,
+            7.285,
+            8.715,
+            8.715
+          ],
+          "texture": "#bottle_glass_beer"
+        }
+      }
+    },
+    {
+      "name": "gargalo",
+      "from": [
+        7.45,
+        6.8,
+        7.45
+      ],
+      "to": [
+        8.55,
+        9.0,
+        8.55
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.45,
+            7.0,
+            8.55,
+            9.2
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "east": {
+          "uv": [
+            7.45,
+            7.0,
+            8.55,
+            9.2
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "south": {
+          "uv": [
+            7.45,
+            7.0,
+            8.55,
+            9.2
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "west": {
+          "uv": [
+            7.45,
+            7.0,
+            8.55,
+            9.2
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "up": {
+          "uv": [
+            7.45,
+            7.45,
+            8.55,
+            8.55
+          ],
+          "texture": "#bottle_glass_beer"
+        },
+        "down": {
+          "uv": [
+            7.45,
+            7.45,
+            8.55,
+            8.55
+          ],
+          "texture": "#bottle_glass_beer"
+        }
+      }
+    },
+    {
+      "name": "tampa",
+      "from": [
+        7.3500000000000005,
+        9.0,
+        7.3500000000000005
+      ],
+      "to": [
+        8.65,
+        9.8,
+        8.65
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.35,
+            6.2,
+            8.65,
+            7.0
+          ],
+          "texture": "#bottle_cap_beer"
+        },
+        "east": {
+          "uv": [
+            7.35,
+            6.2,
+            8.65,
+            7.0
+          ],
+          "texture": "#bottle_cap_beer"
+        },
+        "south": {
+          "uv": [
+            7.35,
+            6.2,
+            8.65,
+            7.0
+          ],
+          "texture": "#bottle_cap_beer"
+        },
+        "west": {
+          "uv": [
+            7.35,
+            6.2,
+            8.65,
+            7.0
+          ],
+          "texture": "#bottle_cap_beer"
+        },
+        "up": {
+          "uv": [
+            7.35,
+            7.35,
+            8.65,
+            8.65
+          ],
+          "texture": "#bottle_cap_beer"
+        },
+        "down": {
+          "uv": [
+            7.35,
+            7.35,
+            8.65,
+            8.65
+          ],
+          "texture": "#bottle_cap_beer"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

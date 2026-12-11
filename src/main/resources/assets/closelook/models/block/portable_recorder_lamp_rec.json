@@ -1,0 +1,70 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "recorder_lamp_rec": "closelook:block/recorder_lamp_rec",
+    "particle": "closelook:block/recorder_trim"
+  },
+  "elements": [
+    {
+      "name": "luz",
+      "from": [
+        10.5,
+        5.0,
+        5
+      ],
+      "to": [
+        12,
+        5.6,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#recorder_lamp_rec"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#recorder_lamp_rec"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#recorder_lamp_rec"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#recorder_lamp_rec"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#recorder_lamp_rec"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/ceramic_vase",
+    "layer1": "closelook:item/ceramic_vase_flower"
+  }
+}

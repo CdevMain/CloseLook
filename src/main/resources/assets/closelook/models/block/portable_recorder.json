@@ -1,0 +1,459 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "recorder_body": "closelook:block/recorder_body",
+    "recorder_trim": "closelook:block/recorder_trim",
+    "recorder_grille": "closelook:block/recorder_grille",
+    "recorder_btn_rewind": "closelook:block/recorder_btn_rewind",
+    "recorder_btn_play": "closelook:block/recorder_btn_play",
+    "recorder_btn_stop": "closelook:block/recorder_btn_stop",
+    "recorder_btn_record": "closelook:block/recorder_btn_record",
+    "particle": "closelook:block/recorder_body"
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        5.0,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            11.0,
+            13,
+            16.0
+          ],
+          "texture": "#recorder_body",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            11.0,
+            12,
+            16.0
+          ],
+          "texture": "#recorder_body",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            11.0,
+            13,
+            16.0
+          ],
+          "texture": "#recorder_body",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            11.0,
+            12,
+            16.0
+          ],
+          "texture": "#recorder_body",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            13,
+            12
+          ],
+          "texture": "#recorder_body",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            13,
+            12
+          ],
+          "texture": "#recorder_trim"
+        }
+      }
+    },
+    {
+      "name": "faixa",
+      "from": [
+        2.9,
+        0,
+        3.9
+      ],
+      "to": [
+        13.1,
+        0.6,
+        12.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.9,
+            15.4,
+            13.1,
+            16.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "east": {
+          "uv": [
+            3.9,
+            15.4,
+            12.1,
+            16.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "south": {
+          "uv": [
+            2.9,
+            15.4,
+            13.1,
+            16.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "west": {
+          "uv": [
+            3.9,
+            15.4,
+            12.1,
+            16.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "up": {
+          "uv": [
+            2.9,
+            3.9,
+            13.1,
+            12.1
+          ],
+          "texture": "#recorder_trim"
+        },
+        "down": {
+          "uv": [
+            2.9,
+            3.9,
+            13.1,
+            12.1
+          ],
+          "texture": "#recorder_trim"
+        }
+      }
+    },
+    {
+      "name": "grade",
+      "from": [
+        3.5,
+        5.0,
+        5
+      ],
+      "to": [
+        8,
+        5.05,
+        7.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#recorder_grille"
+        }
+      }
+    },
+    {
+      "name": "botao_rewind",
+      "from": [
+        10.5,
+        5.0,
+        8.5
+      ],
+      "to": [
+        12.5,
+        6.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            10.0,
+            5.5,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "east": {
+          "uv": [
+            5.0,
+            10.0,
+            7.5,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            10.0,
+            12.5,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            10.0,
+            11.0,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#recorder_btn_rewind"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.0,
+            12.5,
+            7.5
+          ],
+          "texture": "#recorder_trim"
+        }
+      }
+    },
+    {
+      "name": "botao_play",
+      "from": [
+        8.25,
+        5.0,
+        8.5
+      ],
+      "to": [
+        10.25,
+        6.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.75,
+            10.0,
+            7.75,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "east": {
+          "uv": [
+            5.0,
+            10.0,
+            7.5,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "south": {
+          "uv": [
+            8.25,
+            10.0,
+            10.25,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            10.0,
+            11.0,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#recorder_btn_play"
+        },
+        "down": {
+          "uv": [
+            8.25,
+            5.0,
+            10.25,
+            7.5
+          ],
+          "texture": "#recorder_trim"
+        }
+      }
+    },
+    {
+      "name": "botao_stop",
+      "from": [
+        6.0,
+        5.0,
+        8.5
+      ],
+      "to": [
+        8.0,
+        6.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            10.0,
+            10.0,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "east": {
+          "uv": [
+            5.0,
+            10.0,
+            7.5,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "south": {
+          "uv": [
+            6.0,
+            10.0,
+            8.0,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            10.0,
+            11.0,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#recorder_btn_stop"
+        },
+        "down": {
+          "uv": [
+            6.0,
+            5.0,
+            8.0,
+            7.5
+          ],
+          "texture": "#recorder_trim"
+        }
+      }
+    },
+    {
+      "name": "botao_record",
+      "from": [
+        3.5,
+        5.0,
+        8.5
+      ],
+      "to": [
+        5.75,
+        6.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.25,
+            10.0,
+            12.5,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "east": {
+          "uv": [
+            5.0,
+            10.0,
+            7.5,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            10.0,
+            5.75,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            10.0,
+            11.0,
+            11.0
+          ],
+          "texture": "#recorder_trim"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#recorder_btn_record"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            5.0,
+            5.75,
+            7.5
+          ],
+          "texture": "#recorder_trim"
+        }
+      }
+    }
+  ]
+}

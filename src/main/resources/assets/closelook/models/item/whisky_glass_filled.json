@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/whisky_glass",
+    "layer1": "closelook:item/whisky_glass_liquid"
+  }
+}

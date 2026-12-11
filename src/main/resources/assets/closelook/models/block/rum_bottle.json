@@ -1,0 +1,358 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "bottle_glass_rum": "closelook:block/bottle_glass_rum",
+    "bottle_label_rum": "closelook:block/bottle_label_rum",
+    "bottle_cap_rum": "closelook:block/bottle_cap_rum",
+    "particle": "closelook:block/bottle_glass_rum"
+  },
+  "elements": [
+    {
+      "name": "vidro",
+      "from": [
+        6.2,
+        0,
+        6.2
+      ],
+      "to": [
+        9.8,
+        7.0,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.2,
+            9.0,
+            9.8,
+            16.0
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "east": {
+          "uv": [
+            6.2,
+            9.0,
+            9.8,
+            16.0
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "south": {
+          "uv": [
+            6.2,
+            9.0,
+            9.8,
+            16.0
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "west": {
+          "uv": [
+            6.2,
+            9.0,
+            9.8,
+            16.0
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "up": {
+          "uv": [
+            6.2,
+            6.2,
+            9.8,
+            9.8
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "down": {
+          "uv": [
+            6.2,
+            6.2,
+            9.8,
+            9.8
+          ],
+          "texture": "#bottle_glass_rum"
+        }
+      }
+    },
+    {
+      "name": "rotulo",
+      "from": [
+        6.15,
+        2.1,
+        6.15
+      ],
+      "to": [
+        9.850000000000001,
+        5.04,
+        9.850000000000001
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.15,
+            10.96,
+            9.85,
+            13.9
+          ],
+          "texture": "#bottle_label_rum"
+        },
+        "east": {
+          "uv": [
+            6.15,
+            10.96,
+            9.85,
+            13.9
+          ],
+          "texture": "#bottle_label_rum"
+        },
+        "south": {
+          "uv": [
+            6.15,
+            10.96,
+            9.85,
+            13.9
+          ],
+          "texture": "#bottle_label_rum"
+        },
+        "west": {
+          "uv": [
+            6.15,
+            10.96,
+            9.85,
+            13.9
+          ],
+          "texture": "#bottle_label_rum"
+        },
+        "up": {
+          "uv": [
+            6.15,
+            6.15,
+            9.85,
+            9.85
+          ],
+          "texture": "#bottle_label_rum"
+        },
+        "down": {
+          "uv": [
+            6.15,
+            6.15,
+            9.85,
+            9.85
+          ],
+          "texture": "#bottle_label_rum"
+        }
+      }
+    },
+    {
+      "name": "ombro",
+      "from": [
+        6.83,
+        7.0,
+        6.83
+      ],
+      "to": [
+        9.17,
+        7.8,
+        9.17
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.83,
+            8.2,
+            9.17,
+            9.0
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "east": {
+          "uv": [
+            6.83,
+            8.2,
+            9.17,
+            9.0
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "south": {
+          "uv": [
+            6.83,
+            8.2,
+            9.17,
+            9.0
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "west": {
+          "uv": [
+            6.83,
+            8.2,
+            9.17,
+            9.0
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "up": {
+          "uv": [
+            6.83,
+            6.83,
+            9.17,
+            9.17
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "down": {
+          "uv": [
+            6.83,
+            6.83,
+            9.17,
+            9.17
+          ],
+          "texture": "#bottle_glass_rum"
+        }
+      }
+    },
+    {
+      "name": "gargalo",
+      "from": [
+        7.45,
+        7.8,
+        7.45
+      ],
+      "to": [
+        8.55,
+        10.8,
+        8.55
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.45,
+            5.2,
+            8.55,
+            8.2
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "east": {
+          "uv": [
+            7.45,
+            5.2,
+            8.55,
+            8.2
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "south": {
+          "uv": [
+            7.45,
+            5.2,
+            8.55,
+            8.2
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "west": {
+          "uv": [
+            7.45,
+            5.2,
+            8.55,
+            8.2
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "up": {
+          "uv": [
+            7.45,
+            7.45,
+            8.55,
+            8.55
+          ],
+          "texture": "#bottle_glass_rum"
+        },
+        "down": {
+          "uv": [
+            7.45,
+            7.45,
+            8.55,
+            8.55
+          ],
+          "texture": "#bottle_glass_rum"
+        }
+      }
+    },
+    {
+      "name": "tampa",
+      "from": [
+        7.3500000000000005,
+        10.8,
+        7.3500000000000005
+      ],
+      "to": [
+        8.65,
+        11.6,
+        8.65
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.35,
+            4.4,
+            8.65,
+            5.2
+          ],
+          "texture": "#bottle_cap_rum"
+        },
+        "east": {
+          "uv": [
+            7.35,
+            4.4,
+            8.65,
+            5.2
+          ],
+          "texture": "#bottle_cap_rum"
+        },
+        "south": {
+          "uv": [
+            7.35,
+            4.4,
+            8.65,
+            5.2
+          ],
+          "texture": "#bottle_cap_rum"
+        },
+        "west": {
+          "uv": [
+            7.35,
+            4.4,
+            8.65,
+            5.2
+          ],
+          "texture": "#bottle_cap_rum"
+        },
+        "up": {
+          "uv": [
+            7.35,
+            7.35,
+            8.65,
+            8.65
+          ],
+          "texture": "#bottle_cap_rum"
+        },
+        "down": {
+          "uv": [
+            7.35,
+            7.35,
+            8.65,
+            8.65
+          ],
+          "texture": "#bottle_cap_rum"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "closelook_archive",
+  "pattern": [
+    "III",
+    "FCF",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:crimson_planks"
+    },
+    "F": {
+      "item": "closelook:archive_folder"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "item": "closelook:crimson_archive"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "tw_terracotta": "closelook:block/tw_terracotta",
+    "tw_soil": "closelook:block/tw_soil",
+    "particle": "closelook:block/tw_terracotta"
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "from": [
+        5.5,
+        0,
+        5.5
+      ],
+      "to": [
+        10.5,
+        5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            11,
+            10.5,
+            16.0
+          ],
+          "texture": "#tw_terracotta"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            11,
+            10.5,
+            16.0
+          ],
+          "texture": "#tw_terracotta"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            11,
+            10.5,
+            16.0
+          ],
+          "texture": "#tw_terracotta"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            11,
+            10.5,
+            16.0
+          ],
+          "texture": "#tw_terracotta"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#tw_terracotta"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#tw_terracotta"
+        }
+      }
+    },
+    {
+      "name": "gargalo",
+      "from": [
+        6.5,
+        5,
+        6.5
+      ],
+      "to": [
+        9.5,
+        7,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            9,
+            9.5,
+            11
+          ],
+          "texture": "#tw_terracotta"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            9,
+            9.5,
+            11
+          ],
+          "texture": "#tw_terracotta"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            9,
+            9.5,
+            11
+          ],
+          "texture": "#tw_terracotta"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            9,
+            9.5,
+            11
+          ],
+          "texture": "#tw_terracotta"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            9.5
+          ],
+          "texture": "#tw_soil"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            9.5
+          ],
+          "texture": "#tw_terracotta"
+        }
+      }
+    }
+  ]
+}

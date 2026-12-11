@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "T T",
+    " T "
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:white_terracotta"
+    }
+  },
+  "result": {
+    "item": "closelook:bowl",
+    "count": 2
+  }
+}

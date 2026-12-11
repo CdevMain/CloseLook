@@ -1,0 +1,498 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "lab_metal_dark": "closelook:block/lab_metal_dark",
+    "lab_metal": "closelook:block/lab_metal",
+    "lab_screen_off": "closelook:block/lab_screen_off",
+    "lab_glass": "closelook:block/lab_glass",
+    "lab_liquid": "closelook:block/lab_liquid",
+    "particle": "closelook:block/lab_metal"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        3,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            13,
+            15,
+            16.0
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "east": {
+          "uv": [
+            2,
+            13,
+            14,
+            16.0
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "south": {
+          "uv": [
+            1,
+            13,
+            15,
+            16.0
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "west": {
+          "uv": [
+            2,
+            13,
+            14,
+            16.0
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ],
+          "texture": "#lab_metal_dark"
+        }
+      }
+    },
+    {
+      "name": "corpo",
+      "from": [
+        2,
+        3,
+        3
+      ],
+      "to": [
+        14,
+        9,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            7,
+            14,
+            13
+          ],
+          "texture": "#lab_metal"
+        },
+        "east": {
+          "uv": [
+            3,
+            7,
+            13,
+            13
+          ],
+          "texture": "#lab_metal"
+        },
+        "south": {
+          "uv": [
+            2,
+            7,
+            14,
+            13
+          ],
+          "texture": "#lab_metal"
+        },
+        "west": {
+          "uv": [
+            3,
+            7,
+            13,
+            13
+          ],
+          "texture": "#lab_metal"
+        },
+        "up": {
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "texture": "#lab_metal"
+        },
+        "down": {
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "texture": "#lab_metal"
+        }
+      }
+    },
+    {
+      "name": "tela",
+      "from": [
+        3,
+        4.5,
+        2.6
+      ],
+      "to": [
+        9,
+        8,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            8,
+            13,
+            11.5
+          ],
+          "texture": "#lab_screen_off"
+        },
+        "east": {
+          "uv": [
+            13,
+            8,
+            13.4,
+            11.5
+          ],
+          "texture": "#lab_screen_off"
+        },
+        "south": {
+          "uv": [
+            3,
+            8,
+            9,
+            11.5
+          ],
+          "texture": "#lab_screen_off"
+        },
+        "west": {
+          "uv": [
+            2.6,
+            8,
+            3,
+            11.5
+          ],
+          "texture": "#lab_screen_off"
+        },
+        "up": {
+          "uv": [
+            3,
+            2.6,
+            9,
+            3
+          ],
+          "texture": "#lab_screen_off"
+        },
+        "down": {
+          "uv": [
+            3,
+            13,
+            9,
+            13.4
+          ],
+          "texture": "#lab_screen_off"
+        }
+      }
+    },
+    {
+      "name": "porta_amostra",
+      "from": [
+        10,
+        4.5,
+        2.6
+      ],
+      "to": [
+        13,
+        6,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            10,
+            6,
+            11.5
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "east": {
+          "uv": [
+            13,
+            10,
+            13.4,
+            11.5
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "south": {
+          "uv": [
+            10,
+            10,
+            13,
+            11.5
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "west": {
+          "uv": [
+            2.6,
+            10,
+            3,
+            11.5
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "up": {
+          "uv": [
+            10,
+            2.6,
+            13,
+            3
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "down": {
+          "uv": [
+            10,
+            13,
+            13,
+            13.4
+          ],
+          "texture": "#lab_metal_dark"
+        }
+      }
+    },
+    {
+      "name": "tampa",
+      "from": [
+        2,
+        9,
+        3
+      ],
+      "to": [
+        14,
+        10,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            6,
+            14,
+            7
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "east": {
+          "uv": [
+            3,
+            6,
+            13,
+            7
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "south": {
+          "uv": [
+            2,
+            6,
+            14,
+            7
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "west": {
+          "uv": [
+            3,
+            6,
+            13,
+            7
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "up": {
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "texture": "#lab_metal_dark"
+        },
+        "down": {
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "texture": "#lab_metal_dark"
+        }
+      }
+    },
+    {
+      "name": "cupula",
+      "from": [
+        5,
+        10,
+        5
+      ],
+      "to": [
+        11,
+        13,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            3,
+            11,
+            6
+          ],
+          "texture": "#lab_glass"
+        },
+        "east": {
+          "uv": [
+            5,
+            3,
+            11,
+            6
+          ],
+          "texture": "#lab_glass"
+        },
+        "south": {
+          "uv": [
+            5,
+            3,
+            11,
+            6
+          ],
+          "texture": "#lab_glass"
+        },
+        "west": {
+          "uv": [
+            5,
+            3,
+            11,
+            6
+          ],
+          "texture": "#lab_glass"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#lab_glass"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#lab_glass"
+        }
+      }
+    },
+    {
+      "name": "tubo",
+      "from": [
+        7.5,
+        10,
+        7.5
+      ],
+      "to": [
+        8.5,
+        12.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            3.5,
+            8.5,
+            6
+          ],
+          "texture": "#lab_liquid"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            3.5,
+            8.5,
+            6
+          ],
+          "texture": "#lab_liquid"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            3.5,
+            8.5,
+            6
+          ],
+          "texture": "#lab_liquid"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            3.5,
+            8.5,
+            6
+          ],
+          "texture": "#lab_liquid"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ],
+          "texture": "#lab_liquid"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ],
+          "texture": "#lab_liquid"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

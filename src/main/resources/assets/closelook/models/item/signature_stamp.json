@@ -1,0 +1,478 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "stamp_rubber": "closelook:item/stamp_rubber",
+    "stamp_handle": "closelook:item/stamp_handle",
+    "stamp_brass": "closelook:item/stamp_brass",
+    "particle": "closelook:item/stamp_handle"
+  },
+  "elements": [
+    {
+      "name": "borracha",
+      "from": [
+        1,
+        0,
+        6.5
+      ],
+      "to": [
+        15,
+        1,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            15,
+            15,
+            16.0
+          ],
+          "texture": "#stamp_rubber"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            15,
+            9.5,
+            16.0
+          ],
+          "texture": "#stamp_rubber"
+        },
+        "south": {
+          "uv": [
+            1,
+            15,
+            15,
+            16.0
+          ],
+          "texture": "#stamp_rubber"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            15,
+            9.5,
+            16.0
+          ],
+          "texture": "#stamp_rubber"
+        },
+        "up": {
+          "uv": [
+            1,
+            6.5,
+            15,
+            9.5
+          ],
+          "texture": "#stamp_rubber"
+        },
+        "down": {
+          "uv": [
+            1,
+            6.5,
+            15,
+            9.5
+          ],
+          "texture": "#stamp_rubber"
+        }
+      }
+    },
+    {
+      "name": "base",
+      "from": [
+        0.5,
+        1,
+        6
+      ],
+      "to": [
+        15.5,
+        2.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            13.5,
+            15.5,
+            15
+          ],
+          "texture": "#stamp_handle"
+        },
+        "east": {
+          "uv": [
+            6,
+            13.5,
+            10,
+            15
+          ],
+          "texture": "#stamp_handle"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            13.5,
+            15.5,
+            15
+          ],
+          "texture": "#stamp_handle"
+        },
+        "west": {
+          "uv": [
+            6,
+            13.5,
+            10,
+            15
+          ],
+          "texture": "#stamp_handle"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            6,
+            15.5,
+            10
+          ],
+          "texture": "#stamp_handle"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            6,
+            15.5,
+            10
+          ],
+          "texture": "#stamp_handle"
+        }
+      }
+    },
+    {
+      "name": "anel",
+      "from": [
+        6.5,
+        2.5,
+        7
+      ],
+      "to": [
+        9.5,
+        3.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            12.5,
+            9.5,
+            13.5
+          ],
+          "texture": "#stamp_brass"
+        },
+        "east": {
+          "uv": [
+            7,
+            12.5,
+            9,
+            13.5
+          ],
+          "texture": "#stamp_brass"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            12.5,
+            9.5,
+            13.5
+          ],
+          "texture": "#stamp_brass"
+        },
+        "west": {
+          "uv": [
+            7,
+            12.5,
+            9,
+            13.5
+          ],
+          "texture": "#stamp_brass"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            7,
+            9.5,
+            9
+          ],
+          "texture": "#stamp_brass"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            7,
+            9.5,
+            9
+          ],
+          "texture": "#stamp_brass"
+        }
+      }
+    },
+    {
+      "name": "cabo",
+      "from": [
+        7,
+        3.5,
+        7.25
+      ],
+      "to": [
+        9,
+        8.5,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            7.5,
+            9,
+            12.5
+          ],
+          "texture": "#stamp_handle"
+        },
+        "east": {
+          "uv": [
+            7.25,
+            7.5,
+            8.75,
+            12.5
+          ],
+          "texture": "#stamp_handle"
+        },
+        "south": {
+          "uv": [
+            7,
+            7.5,
+            9,
+            12.5
+          ],
+          "texture": "#stamp_handle"
+        },
+        "west": {
+          "uv": [
+            7.25,
+            7.5,
+            8.75,
+            12.5
+          ],
+          "texture": "#stamp_handle"
+        },
+        "up": {
+          "uv": [
+            7,
+            7.25,
+            9,
+            8.75
+          ],
+          "texture": "#stamp_handle"
+        },
+        "down": {
+          "uv": [
+            7,
+            7.25,
+            9,
+            8.75
+          ],
+          "texture": "#stamp_handle"
+        }
+      }
+    },
+    {
+      "name": "pomo",
+      "from": [
+        5.5,
+        8.5,
+        6.75
+      ],
+      "to": [
+        10.5,
+        10.5,
+        9.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            7.5
+          ],
+          "texture": "#stamp_handle"
+        },
+        "east": {
+          "uv": [
+            6.75,
+            5.5,
+            9.25,
+            7.5
+          ],
+          "texture": "#stamp_handle"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            7.5
+          ],
+          "texture": "#stamp_handle"
+        },
+        "west": {
+          "uv": [
+            6.75,
+            5.5,
+            9.25,
+            7.5
+          ],
+          "texture": "#stamp_handle"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            6.75,
+            10.5,
+            9.25
+          ],
+          "texture": "#stamp_handle"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            6.75,
+            10.5,
+            9.25
+          ],
+          "texture": "#stamp_handle"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

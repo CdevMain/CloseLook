@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/cutlery"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "closelook:liquid": 0.5
+      },
+      "model": "closelook:item/cutlery_dirty"
+    }
+  ]
+}

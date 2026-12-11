@@ -1,0 +1,358 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "bottle_glass_whisky": "closelook:block/bottle_glass_whisky",
+    "bottle_label_whisky": "closelook:block/bottle_label_whisky",
+    "bottle_cap_whisky": "closelook:block/bottle_cap_whisky",
+    "particle": "closelook:block/bottle_glass_whisky"
+  },
+  "elements": [
+    {
+      "name": "vidro",
+      "from": [
+        6.1,
+        0,
+        6.1
+      ],
+      "to": [
+        9.9,
+        6.5,
+        9.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.1,
+            9.5,
+            9.9,
+            16.0
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "east": {
+          "uv": [
+            6.1,
+            9.5,
+            9.9,
+            16.0
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "south": {
+          "uv": [
+            6.1,
+            9.5,
+            9.9,
+            16.0
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "west": {
+          "uv": [
+            6.1,
+            9.5,
+            9.9,
+            16.0
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "up": {
+          "uv": [
+            6.1,
+            6.1,
+            9.9,
+            9.9
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "down": {
+          "uv": [
+            6.1,
+            6.1,
+            9.9,
+            9.9
+          ],
+          "texture": "#bottle_glass_whisky"
+        }
+      }
+    },
+    {
+      "name": "rotulo",
+      "from": [
+        6.05,
+        1.95,
+        6.05
+      ],
+      "to": [
+        9.950000000000001,
+        4.68,
+        9.950000000000001
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.05,
+            11.32,
+            9.95,
+            14.05
+          ],
+          "texture": "#bottle_label_whisky"
+        },
+        "east": {
+          "uv": [
+            6.05,
+            11.32,
+            9.95,
+            14.05
+          ],
+          "texture": "#bottle_label_whisky"
+        },
+        "south": {
+          "uv": [
+            6.05,
+            11.32,
+            9.95,
+            14.05
+          ],
+          "texture": "#bottle_label_whisky"
+        },
+        "west": {
+          "uv": [
+            6.05,
+            11.32,
+            9.95,
+            14.05
+          ],
+          "texture": "#bottle_label_whisky"
+        },
+        "up": {
+          "uv": [
+            6.05,
+            6.05,
+            9.95,
+            9.95
+          ],
+          "texture": "#bottle_label_whisky"
+        },
+        "down": {
+          "uv": [
+            6.05,
+            6.05,
+            9.95,
+            9.95
+          ],
+          "texture": "#bottle_label_whisky"
+        }
+      }
+    },
+    {
+      "name": "ombro",
+      "from": [
+        6.385,
+        6.5,
+        6.385
+      ],
+      "to": [
+        9.615,
+        7.3,
+        9.615
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.385,
+            8.7,
+            9.615,
+            9.5
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "east": {
+          "uv": [
+            6.385,
+            8.7,
+            9.615,
+            9.5
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "south": {
+          "uv": [
+            6.385,
+            8.7,
+            9.615,
+            9.5
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "west": {
+          "uv": [
+            6.385,
+            8.7,
+            9.615,
+            9.5
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "up": {
+          "uv": [
+            6.385,
+            6.385,
+            9.615,
+            9.615
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "down": {
+          "uv": [
+            6.385,
+            6.385,
+            9.615,
+            9.615
+          ],
+          "texture": "#bottle_glass_whisky"
+        }
+      }
+    },
+    {
+      "name": "gargalo",
+      "from": [
+        7.25,
+        7.3,
+        7.25
+      ],
+      "to": [
+        8.75,
+        10.3,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.25,
+            5.7,
+            8.75,
+            8.7
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "east": {
+          "uv": [
+            7.25,
+            5.7,
+            8.75,
+            8.7
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "south": {
+          "uv": [
+            7.25,
+            5.7,
+            8.75,
+            8.7
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "west": {
+          "uv": [
+            7.25,
+            5.7,
+            8.75,
+            8.7
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "up": {
+          "uv": [
+            7.25,
+            7.25,
+            8.75,
+            8.75
+          ],
+          "texture": "#bottle_glass_whisky"
+        },
+        "down": {
+          "uv": [
+            7.25,
+            7.25,
+            8.75,
+            8.75
+          ],
+          "texture": "#bottle_glass_whisky"
+        }
+      }
+    },
+    {
+      "name": "tampa",
+      "from": [
+        7.15,
+        10.3,
+        7.15
+      ],
+      "to": [
+        8.85,
+        11.1,
+        8.85
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.15,
+            4.9,
+            8.85,
+            5.7
+          ],
+          "texture": "#bottle_cap_whisky"
+        },
+        "east": {
+          "uv": [
+            7.15,
+            4.9,
+            8.85,
+            5.7
+          ],
+          "texture": "#bottle_cap_whisky"
+        },
+        "south": {
+          "uv": [
+            7.15,
+            4.9,
+            8.85,
+            5.7
+          ],
+          "texture": "#bottle_cap_whisky"
+        },
+        "west": {
+          "uv": [
+            7.15,
+            4.9,
+            8.85,
+            5.7
+          ],
+          "texture": "#bottle_cap_whisky"
+        },
+        "up": {
+          "uv": [
+            7.15,
+            7.15,
+            8.85,
+            8.85
+          ],
+          "texture": "#bottle_cap_whisky"
+        },
+        "down": {
+          "uv": [
+            7.15,
+            7.15,
+            8.85,
+            8.85
+          ],
+          "texture": "#bottle_cap_whisky"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

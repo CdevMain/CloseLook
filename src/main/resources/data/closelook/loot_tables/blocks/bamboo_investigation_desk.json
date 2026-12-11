@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "closelook:bamboo_investigation_desk"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "closelook:bamboo_investigation_desk",
+          "properties": {
+            "part": "main"
+          }
+        }
+      ]
+    }
+  ]
+}

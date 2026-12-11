@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/mug",
+    "layer1": "closelook:item/mug_residue"
+  }
+}

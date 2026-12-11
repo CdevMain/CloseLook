@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/cassette_shell",
+    "layer1": "closelook:item/cassette_reel"
+  }
+}

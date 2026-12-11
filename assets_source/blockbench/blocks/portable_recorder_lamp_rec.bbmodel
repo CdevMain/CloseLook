@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "portable_recorder_lamp_rec",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "luz",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        10.5,
+        5.0,
+        5
+      ],
+      "to": [
+        12,
+        5.6,
+        6.5
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      },
+      "type": "cube",
+      "uuid": "11a4f320-c5ea-578b-a78f-eacc553472ab"
+    }
+  ],
+  "outliner": [
+    "11a4f320-c5ea-578b-a78f-eacc553472ab"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "recorder_lamp_rec.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "recorder_lamp_rec",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "d27ef83a-b89f-5d00-a396-e603840c612f",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/recorder_lamp_rec.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABiUlEQVR4nF2TW5LjIAxFr4QdZyXzPftfWZwYqesISLuapAwGSfchbK////Jwl8z07qFHY05tJrmbrmBtOiN0NFdG6syUy7QTc5A8R0qKSPEjmY3NXa+ZTOFLksnUDEzT1jPVjODUwW5Kh1kVcjNlhJ6tFYBbVsGBllTS9oWXvnQXmyvH+xVReyWl9y+DJpM3H/qoRu0PlaVitbRvboocZ+w9mg/WsDp7FFXQGfsqOAdor2nu7i4AoR+ZOouxcLMc0at3PRN6Vmj7RCu9Up0XiJHFLG08SO4TFVOHUamzUyQr+BNDVoHdhtOKT0QFPaFYASDigQSmuQnmSx70ASpjE6qz5xziB2v2yywCx78eABDzjhTqNhhwgOb7pSpKE2W9vusGjvFwmKecRJD/aoPmfdC+4cxvq2ncVonOjeMClymlr7krlqRpC/fhPg68QSt9RsoKXkZC+Xst14xcoMtn08aM+8tVDmjoPu8HUqrwbDErvgzWTssJfvPB3AwkAJ3srGTQbBZbzJD5A+I/7sv3wxfyAAAAAElFTkSuQmCC"
+    },
+    {
+      "path": "",
+      "name": "recorder_trim.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "recorder_trim",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "5acc13b5-aae4-5b60-8811-a6b5626a8161",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/recorder_trim.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABBUlEQVR4nGWTaxKDMAiECeYg/uj9b6jpLOQTWpmJqcIuy6PjPD9rjGEc2VrxtPu+7TiOuOXjdne7ritiZ4HWc2QQ6p2YHiti3Q5ArDoJLEKydnAnnkjqTjOd9UgVCabM+gaJd/lYODap7l4WYOImgcqCgmyYAv1Vf1cb72YWrHJIXjklsaTrN7IhjL7ZrksKdGhmWo4OYiXKcmusk+wFSuulsRtkpdzAjc2Uwbkc76YKnKSopF/eM7lXKezApoiGUoISJdllU+x9VL2ULpXV/d1c0yamg93v8iETWI38X+/dAwXJUXX1cQHEAD5JNBLOb9dLEY3uQOK8xpOZKOFfEU0DyB/sC6TQIoUoR9wXAAAAAElFTkSuQmCC"
+    }
+  ]
+}

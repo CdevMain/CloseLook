@@ -1,0 +1,425 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "tw_box_wood": "closelook:block/tw_box_wood",
+    "tw_box_inner": "closelook:block/tw_box_inner",
+    "particle": "closelook:block/tw_box_wood"
+  },
+  "elements": [
+    {
+      "name": "fundo",
+      "from": [
+        4,
+        0,
+        5
+      ],
+      "to": [
+        12,
+        0.6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            15.4,
+            12,
+            16.0
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "east": {
+          "uv": [
+            5,
+            15.4,
+            11,
+            16.0
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "south": {
+          "uv": [
+            4,
+            15.4,
+            12,
+            16.0
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "west": {
+          "uv": [
+            5,
+            15.4,
+            11,
+            16.0
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "up": {
+          "uv": [
+            4,
+            5,
+            12,
+            11
+          ],
+          "texture": "#tw_box_inner"
+        },
+        "down": {
+          "uv": [
+            4,
+            5,
+            12,
+            11
+          ],
+          "texture": "#tw_box_wood"
+        }
+      }
+    },
+    {
+      "name": "lado_n",
+      "from": [
+        4,
+        0.6,
+        5
+      ],
+      "to": [
+        12,
+        2.6,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            13.4,
+            12,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            13.4,
+            11,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "south": {
+          "uv": [
+            4,
+            13.4,
+            12,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "west": {
+          "uv": [
+            5,
+            13.4,
+            5.5,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "up": {
+          "uv": [
+            4,
+            5,
+            12,
+            5.5
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "down": {
+          "uv": [
+            4,
+            10.5,
+            12,
+            11
+          ],
+          "texture": "#tw_box_wood"
+        }
+      }
+    },
+    {
+      "name": "lado_s",
+      "from": [
+        4,
+        0.6,
+        10.5
+      ],
+      "to": [
+        12,
+        2.6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            13.4,
+            12,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "east": {
+          "uv": [
+            5,
+            13.4,
+            5.5,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "south": {
+          "uv": [
+            4,
+            13.4,
+            12,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            13.4,
+            11,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "up": {
+          "uv": [
+            4,
+            10.5,
+            12,
+            11
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "down": {
+          "uv": [
+            4,
+            5,
+            12,
+            5.5
+          ],
+          "texture": "#tw_box_wood"
+        }
+      }
+    },
+    {
+      "name": "lado_o",
+      "from": [
+        4,
+        0.6,
+        5.5
+      ],
+      "to": [
+        4.5,
+        2.6,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.5,
+            13.4,
+            12,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            13.4,
+            10.5,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "south": {
+          "uv": [
+            4,
+            13.4,
+            4.5,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            13.4,
+            10.5,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "up": {
+          "uv": [
+            4,
+            5.5,
+            4.5,
+            10.5
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "down": {
+          "uv": [
+            4,
+            5.5,
+            4.5,
+            10.5
+          ],
+          "texture": "#tw_box_wood"
+        }
+      }
+    },
+    {
+      "name": "lado_l",
+      "from": [
+        11.5,
+        0.6,
+        5.5
+      ],
+      "to": [
+        12,
+        2.6,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            13.4,
+            4.5,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            13.4,
+            10.5,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "south": {
+          "uv": [
+            11.5,
+            13.4,
+            12,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            13.4,
+            10.5,
+            15.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "up": {
+          "uv": [
+            11.5,
+            5.5,
+            12,
+            10.5
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "down": {
+          "uv": [
+            11.5,
+            5.5,
+            12,
+            10.5
+          ],
+          "texture": "#tw_box_wood"
+        }
+      }
+    },
+    {
+      "name": "tampa",
+      "from": [
+        4,
+        2.6,
+        10.5
+      ],
+      "to": [
+        12,
+        8.6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7.4,
+            12,
+            13.4
+          ],
+          "texture": "#tw_box_inner"
+        },
+        "east": {
+          "uv": [
+            5,
+            7.4,
+            5.5,
+            13.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "south": {
+          "uv": [
+            4,
+            7.4,
+            12,
+            13.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            7.4,
+            11,
+            13.4
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "up": {
+          "uv": [
+            4,
+            10.5,
+            12,
+            11
+          ],
+          "texture": "#tw_box_wood"
+        },
+        "down": {
+          "uv": [
+            4,
+            5,
+            12,
+            5.5
+          ],
+          "texture": "#tw_box_wood"
+        }
+      }
+    }
+  ]
+}

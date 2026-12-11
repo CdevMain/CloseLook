@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "closelook:metal_archive",
+    "closelook:portable_recorder",
+    "closelook:tape_deck",
+    "closelook:office_swivel_chair",
+    "closelook:leather_swivel_chair",
+    "closelook:lab_analyzer",
+    "closelook:typewriter"
+  ]
+}

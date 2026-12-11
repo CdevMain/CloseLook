@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/test_tube"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "closelook:liquid": 1
+      },
+      "model": "closelook:item/test_tube_filled"
+    }
+  ]
+}

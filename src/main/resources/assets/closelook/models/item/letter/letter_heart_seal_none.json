@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/letter",
+    "layer1": "closelook:item/letter_heart",
+    "layer2": "closelook:item/letter_seal",
+    "layer3": "closelook:item/letter_none"
+  }
+}

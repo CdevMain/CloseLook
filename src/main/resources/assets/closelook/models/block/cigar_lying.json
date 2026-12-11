@@ -1,0 +1,149 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "tw_cigar": "closelook:block/tw_cigar",
+    "tw_cigar_tip": "closelook:block/tw_cigar_tip",
+    "particle": "closelook:block/tw_cigar"
+  },
+  "elements": [
+    {
+      "name": "charuto",
+      "from": [
+        7.6,
+        0,
+        5.5
+      ],
+      "to": [
+        8.4,
+        0.8,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": "#tw_cigar"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            15.2,
+            10.5,
+            16.0
+          ],
+          "texture": "#tw_cigar"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": "#tw_cigar"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            15.2,
+            10.5,
+            16.0
+          ],
+          "texture": "#tw_cigar"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            5.5,
+            8.4,
+            10.5
+          ],
+          "texture": "#tw_cigar"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            5.5,
+            8.4,
+            10.5
+          ],
+          "texture": "#tw_cigar"
+        }
+      }
+    },
+    {
+      "name": "ponta",
+      "from": [
+        7.6,
+        0,
+        5.2
+      ],
+      "to": [
+        8.4,
+        0.8,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": "#tw_cigar_tip"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            15.2,
+            10.8,
+            16.0
+          ],
+          "texture": "#tw_cigar_tip"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": "#tw_cigar_tip"
+        },
+        "west": {
+          "uv": [
+            5.2,
+            15.2,
+            5.5,
+            16.0
+          ],
+          "texture": "#tw_cigar_tip"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            5.2,
+            8.4,
+            5.5
+          ],
+          "texture": "#tw_cigar_tip"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            10.5,
+            8.4,
+            10.8
+          ],
+          "texture": "#tw_cigar_tip"
+        }
+      }
+    }
+  ]
+}

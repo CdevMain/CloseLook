@@ -1,0 +1,956 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "board_cork": "closelook:block/board_cork",
+    "board_frame": "closelook:block/board_frame",
+    "board_back": "closelook:block/board_back",
+    "paper_document": "closelook:block/paper_document",
+    "board_pin": "closelook:block/board_pin",
+    "paper_note": "closelook:block/paper_note",
+    "particle": "closelook:block/board_cork"
+  },
+  "elements": [
+    {
+      "name": "painel",
+      "from": [
+        0,
+        0,
+        14.5
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#board_cork"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#board_back"
+        },
+        "west": {
+          "uv": [
+            14.5,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            14.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.5
+          ],
+          "texture": "#board_frame"
+        }
+      }
+    },
+    {
+      "name": "moldura_esq",
+      "from": [
+        14.5,
+        0,
+        13.5
+      ],
+      "to": [
+        16,
+        16,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            0.0,
+            2.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "south": {
+          "uv": [
+            14.5,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            0.0,
+            14.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "up": {
+          "uv": [
+            14.5,
+            13.5,
+            16.0,
+            14.5
+          ],
+          "texture": "#board_frame"
+        },
+        "down": {
+          "uv": [
+            14.5,
+            1.5,
+            16.0,
+            2.5
+          ],
+          "texture": "#board_frame"
+        }
+      }
+    },
+    {
+      "name": "moldura_baixo",
+      "from": [
+        0,
+        0,
+        13.5
+      ],
+      "to": [
+        16,
+        1.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            14.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            14.5,
+            2.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            14.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            14.5,
+            14.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            13.5,
+            16.0,
+            14.5
+          ],
+          "texture": "#board_frame"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            1.5,
+            16.0,
+            2.5
+          ],
+          "texture": "#board_frame"
+        }
+      }
+    },
+    {
+      "name": "moldura_cima",
+      "from": [
+        0,
+        14.5,
+        13.5
+      ],
+      "to": [
+        16,
+        16,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.5
+          ],
+          "texture": "#board_frame"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            0.0,
+            2.5,
+            1.5
+          ],
+          "texture": "#board_frame"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.5
+          ],
+          "texture": "#board_frame"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            0.0,
+            14.5,
+            1.5
+          ],
+          "texture": "#board_frame"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            13.5,
+            16.0,
+            14.5
+          ],
+          "texture": "#board_frame"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            1.5,
+            16.0,
+            2.5
+          ],
+          "texture": "#board_frame"
+        }
+      }
+    },
+    {
+      "name": "doc_a",
+      "from": [
+        4,
+        4,
+        14.3
+      ],
+      "to": [
+        11,
+        13,
+        14.45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paper_document"
+        },
+        "east": {
+          "uv": [
+            1.55,
+            3,
+            1.7,
+            12
+          ],
+          "texture": "#paper_document"
+        },
+        "south": {
+          "uv": [
+            4,
+            3,
+            11,
+            12
+          ],
+          "texture": "#paper_document"
+        },
+        "west": {
+          "uv": [
+            14.3,
+            3,
+            14.45,
+            12
+          ],
+          "texture": "#paper_document"
+        },
+        "up": {
+          "uv": [
+            4,
+            14.3,
+            11,
+            14.45
+          ],
+          "texture": "#paper_document"
+        },
+        "down": {
+          "uv": [
+            4,
+            1.55,
+            11,
+            1.7
+          ],
+          "texture": "#paper_document"
+        }
+      }
+    },
+    {
+      "name": "pin_a",
+      "from": [
+        7,
+        12,
+        13.6
+      ],
+      "to": [
+        8,
+        13,
+        14.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            3,
+            9,
+            4
+          ],
+          "texture": "#board_pin"
+        },
+        "east": {
+          "uv": [
+            1.7,
+            3,
+            2.4,
+            4
+          ],
+          "texture": "#board_pin"
+        },
+        "south": {
+          "uv": [
+            7,
+            3,
+            8,
+            4
+          ],
+          "texture": "#board_pin"
+        },
+        "west": {
+          "uv": [
+            13.6,
+            3,
+            14.3,
+            4
+          ],
+          "texture": "#board_pin"
+        },
+        "up": {
+          "uv": [
+            7,
+            13.6,
+            8,
+            14.3
+          ],
+          "texture": "#board_pin"
+        },
+        "down": {
+          "uv": [
+            7,
+            1.7,
+            8,
+            2.4
+          ],
+          "texture": "#board_pin"
+        }
+      }
+    },
+    {
+      "name": "painel",
+      "from": [
+        -16,
+        0,
+        14.5
+      ],
+      "to": [
+        0,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#board_cork"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#board_back"
+        },
+        "west": {
+          "uv": [
+            14.5,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            14.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.5
+          ],
+          "texture": "#board_frame"
+        }
+      }
+    },
+    {
+      "name": "moldura_dir",
+      "from": [
+        -16,
+        0,
+        13.5
+      ],
+      "to": [
+        -14.5,
+        16,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.5,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            0.0,
+            2.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            0.0,
+            14.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            13.5,
+            1.5,
+            14.5
+          ],
+          "texture": "#board_frame"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            1.5,
+            1.5,
+            2.5
+          ],
+          "texture": "#board_frame"
+        }
+      }
+    },
+    {
+      "name": "moldura_baixo",
+      "from": [
+        -16,
+        0,
+        13.5
+      ],
+      "to": [
+        0,
+        1.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            14.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            14.5,
+            2.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            14.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            14.5,
+            14.5,
+            16.0
+          ],
+          "texture": "#board_frame"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            13.5,
+            16.0,
+            14.5
+          ],
+          "texture": "#board_frame"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            1.5,
+            16.0,
+            2.5
+          ],
+          "texture": "#board_frame"
+        }
+      }
+    },
+    {
+      "name": "moldura_cima",
+      "from": [
+        -16,
+        14.5,
+        13.5
+      ],
+      "to": [
+        0,
+        16,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.5
+          ],
+          "texture": "#board_frame"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            0.0,
+            2.5,
+            1.5
+          ],
+          "texture": "#board_frame"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1.5
+          ],
+          "texture": "#board_frame"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            0.0,
+            14.5,
+            1.5
+          ],
+          "texture": "#board_frame"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            13.5,
+            16.0,
+            14.5
+          ],
+          "texture": "#board_frame"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            1.5,
+            16.0,
+            2.5
+          ],
+          "texture": "#board_frame"
+        }
+      }
+    },
+    {
+      "name": "nota_a",
+      "from": [
+        -10,
+        6,
+        14.3
+      ],
+      "to": [
+        -5,
+        11,
+        14.45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paper_note"
+        },
+        "east": {
+          "uv": [
+            1.55,
+            5,
+            1.7,
+            10
+          ],
+          "texture": "#paper_note"
+        },
+        "south": {
+          "uv": [
+            6,
+            5,
+            11,
+            10
+          ],
+          "texture": "#paper_note"
+        },
+        "west": {
+          "uv": [
+            14.3,
+            5,
+            14.45,
+            10
+          ],
+          "texture": "#paper_note"
+        },
+        "up": {
+          "uv": [
+            6,
+            14.3,
+            11,
+            14.45
+          ],
+          "texture": "#paper_note"
+        },
+        "down": {
+          "uv": [
+            6,
+            1.55,
+            11,
+            1.7
+          ],
+          "texture": "#paper_note"
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          -7.5,
+          8.5,
+          14.4
+        ]
+      }
+    },
+    {
+      "name": "pin_a",
+      "from": [
+        -8,
+        10,
+        13.6
+      ],
+      "to": [
+        -7,
+        11,
+        14.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            5,
+            8,
+            6
+          ],
+          "texture": "#board_pin"
+        },
+        "east": {
+          "uv": [
+            1.7,
+            5,
+            2.4,
+            6
+          ],
+          "texture": "#board_pin"
+        },
+        "south": {
+          "uv": [
+            8,
+            5,
+            9,
+            6
+          ],
+          "texture": "#board_pin"
+        },
+        "west": {
+          "uv": [
+            13.6,
+            5,
+            14.3,
+            6
+          ],
+          "texture": "#board_pin"
+        },
+        "up": {
+          "uv": [
+            8,
+            13.6,
+            9,
+            14.3
+          ],
+          "texture": "#board_pin"
+        },
+        "down": {
+          "uv": [
+            8,
+            1.7,
+            9,
+            2.4
+          ],
+          "texture": "#board_pin"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        -3.6,
+        -0.0,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.18,
+        0.18,
+        0.18
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        -3.6,
+        -0.0,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.22,
+        0.22,
+        0.22
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        160,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.22,
+        0.22,
+        0.22
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        200,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.22,
+        0.22,
+        0.22
+      ]
+    }
+  }
+}

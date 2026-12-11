@@ -1,0 +1,34 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "recorder_window_empty": "closelook:block/recorder_window_empty",
+    "particle": "closelook:block/recorder_trim"
+  },
+  "elements": [
+    {
+      "name": "janela",
+      "from": [
+        4.5,
+        1,
+        3.85
+      ],
+      "to": [
+        11.5,
+        4,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#recorder_window_empty"
+        }
+      }
+    }
+  ]
+}

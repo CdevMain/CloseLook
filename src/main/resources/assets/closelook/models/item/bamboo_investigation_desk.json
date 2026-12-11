@@ -1,0 +1,1123 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "desk_wood_side_bamboo": "closelook:block/desk_wood_side_bamboo",
+    "desk_wood_bamboo": "closelook:block/desk_wood_bamboo",
+    "desk_leather": "closelook:block/desk_leather",
+    "desk_drawer_bamboo": "closelook:block/desk_drawer_bamboo",
+    "folder_kraft": "closelook:block/folder_kraft",
+    "paper_document": "closelook:block/paper_document",
+    "paper_note": "closelook:block/paper_note",
+    "paper_photo": "closelook:block/paper_photo",
+    "particle": "closelook:block/desk_wood_bamboo"
+  },
+  "elements": [
+    {
+      "name": "tampo",
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#desk_wood_bamboo"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#desk_wood_bamboo"
+        }
+      }
+    },
+    {
+      "name": "couro",
+      "from": [
+        0,
+        16,
+        1.5
+      ],
+      "to": [
+        15,
+        16.1,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0.0,
+            16.0,
+            0.0
+          ],
+          "texture": "#desk_leather"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            0.0,
+            14.5,
+            0.0
+          ],
+          "texture": "#desk_leather"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            15,
+            0.0
+          ],
+          "texture": "#desk_leather"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            0.0,
+            14.5,
+            0.0
+          ],
+          "texture": "#desk_leather"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#desk_leather"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            1.5,
+            15,
+            14.5
+          ],
+          "texture": "#desk_leather"
+        }
+      }
+    },
+    {
+      "name": "gaveteiro",
+      "from": [
+        2,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        13,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#desk_drawer_bamboo"
+        },
+        "east": {
+          "uv": [
+            1,
+            3,
+            15,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "south": {
+          "uv": [
+            2,
+            3,
+            15,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "west": {
+          "uv": [
+            1,
+            3,
+            15,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            15,
+            15
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "down": {
+          "uv": [
+            2,
+            1,
+            15,
+            15
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        }
+      }
+    },
+    {
+      "name": "rodape",
+      "from": [
+        1.5,
+        0,
+        0.5
+      ],
+      "to": [
+        15.5,
+        1,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            15,
+            14.5,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            15,
+            15.5,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            15,
+            15.5,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            15,
+            15.5,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            0.5,
+            15.5,
+            15.5
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            0.5,
+            15.5,
+            15.5
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        }
+      }
+    },
+    {
+      "name": "pasta",
+      "from": [
+        5,
+        16.1,
+        4
+      ],
+      "to": [
+        12,
+        16.7,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0.0,
+            11,
+            0.0
+          ],
+          "texture": "#folder_kraft"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            0.0,
+            12,
+            0.0
+          ],
+          "texture": "#folder_kraft"
+        },
+        "south": {
+          "uv": [
+            5,
+            0.0,
+            12,
+            0.0
+          ],
+          "texture": "#folder_kraft"
+        },
+        "west": {
+          "uv": [
+            4,
+            0.0,
+            11.5,
+            0.0
+          ],
+          "texture": "#folder_kraft"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#folder_kraft"
+        },
+        "down": {
+          "uv": [
+            5,
+            4.5,
+            12,
+            12
+          ],
+          "texture": "#folder_kraft"
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": -22.5,
+        "origin": [
+          8.5,
+          16.4,
+          7.75
+        ]
+      }
+    },
+    {
+      "name": "folha_pasta",
+      "from": [
+        5.5,
+        16.7,
+        4.5
+      ],
+      "to": [
+        11,
+        16.8,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            0.0,
+            10.5,
+            0.0
+          ],
+          "texture": "#paper_document"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            0.0,
+            11.5,
+            0.0
+          ],
+          "texture": "#paper_document"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            0.0,
+            11,
+            0.0
+          ],
+          "texture": "#paper_document"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            0.0,
+            10.5,
+            0.0
+          ],
+          "texture": "#paper_document"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paper_document"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            5.5,
+            11,
+            11.5
+          ],
+          "texture": "#paper_document"
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": -22.5,
+        "origin": [
+          8.5,
+          16.4,
+          7.75
+        ]
+      }
+    },
+    {
+      "name": "tampo",
+      "from": [
+        -16,
+        13,
+        0
+      ],
+      "to": [
+        0,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            3
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#desk_wood_bamboo"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#desk_wood_bamboo"
+        }
+      }
+    },
+    {
+      "name": "couro",
+      "from": [
+        -15,
+        16,
+        1.5
+      ],
+      "to": [
+        0,
+        16.1,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            15,
+            0.0
+          ],
+          "texture": "#desk_leather"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            0.0,
+            14.5,
+            0.0
+          ],
+          "texture": "#desk_leather"
+        },
+        "south": {
+          "uv": [
+            1,
+            0.0,
+            16.0,
+            0.0
+          ],
+          "texture": "#desk_leather"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            0.0,
+            14.5,
+            0.0
+          ],
+          "texture": "#desk_leather"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#desk_leather"
+        },
+        "down": {
+          "uv": [
+            1,
+            1.5,
+            16.0,
+            14.5
+          ],
+          "texture": "#desk_leather"
+        }
+      }
+    },
+    {
+      "name": "perna_frente",
+      "from": [
+        -15,
+        0,
+        1
+      ],
+      "to": [
+        -13,
+        13,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            3,
+            15,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "east": {
+          "uv": [
+            13,
+            3,
+            15,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "south": {
+          "uv": [
+            1,
+            3,
+            3,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "west": {
+          "uv": [
+            1,
+            3,
+            3,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            3,
+            3
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "down": {
+          "uv": [
+            1,
+            13,
+            3,
+            15
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        }
+      }
+    },
+    {
+      "name": "perna_tras",
+      "from": [
+        -15,
+        0,
+        13
+      ],
+      "to": [
+        -13,
+        13,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            3,
+            15,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "east": {
+          "uv": [
+            1,
+            3,
+            3,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "south": {
+          "uv": [
+            1,
+            3,
+            3,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "west": {
+          "uv": [
+            13,
+            3,
+            15,
+            16.0
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "up": {
+          "uv": [
+            1,
+            13,
+            3,
+            15
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            3,
+            3
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        }
+      }
+    },
+    {
+      "name": "painel_fundo",
+      "from": [
+        -13,
+        5,
+        13.5
+      ],
+      "to": [
+        0,
+        12,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            4,
+            13,
+            11
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4,
+            2.5,
+            11
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            16.0,
+            11
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            4,
+            14.5,
+            11
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "up": {
+          "uv": [
+            3,
+            13.5,
+            16.0,
+            14.5
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        },
+        "down": {
+          "uv": [
+            3,
+            1.5,
+            16.0,
+            2.5
+          ],
+          "texture": "#desk_wood_side_bamboo"
+        }
+      }
+    },
+    {
+      "name": "documento",
+      "from": [
+        -13,
+        16.1,
+        3
+      ],
+      "to": [
+        -6,
+        16.2,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0.0,
+            13,
+            0.0
+          ],
+          "texture": "#paper_document"
+        },
+        "east": {
+          "uv": [
+            4,
+            0.0,
+            13,
+            0.0
+          ],
+          "texture": "#paper_document"
+        },
+        "south": {
+          "uv": [
+            3,
+            0.0,
+            10,
+            0.0
+          ],
+          "texture": "#paper_document"
+        },
+        "west": {
+          "uv": [
+            3,
+            0.0,
+            12,
+            0.0
+          ],
+          "texture": "#paper_document"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paper_document"
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            10,
+            13
+          ],
+          "texture": "#paper_document"
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 22.5,
+        "origin": [
+          -9.5,
+          16.15,
+          7.5
+        ]
+      }
+    },
+    {
+      "name": "nota",
+      "from": [
+        -7,
+        16.2,
+        8
+      ],
+      "to": [
+        -3,
+        16.3,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0.0,
+            7,
+            0.0
+          ],
+          "texture": "#paper_note"
+        },
+        "east": {
+          "uv": [
+            4,
+            0.0,
+            8,
+            0.0
+          ],
+          "texture": "#paper_note"
+        },
+        "south": {
+          "uv": [
+            9,
+            0.0,
+            13,
+            0.0
+          ],
+          "texture": "#paper_note"
+        },
+        "west": {
+          "uv": [
+            8,
+            0.0,
+            12,
+            0.0
+          ],
+          "texture": "#paper_note"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paper_note"
+        },
+        "down": {
+          "uv": [
+            9,
+            4,
+            13,
+            8
+          ],
+          "texture": "#paper_note"
+        }
+      }
+    },
+    {
+      "name": "foto",
+      "from": [
+        -6,
+        16.1,
+        2.5
+      ],
+      "to": [
+        -2,
+        16.2,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0.0,
+            6,
+            0.0
+          ],
+          "texture": "#paper_photo"
+        },
+        "east": {
+          "uv": [
+            9.5,
+            0.0,
+            13.5,
+            0.0
+          ],
+          "texture": "#paper_photo"
+        },
+        "south": {
+          "uv": [
+            10,
+            0.0,
+            14,
+            0.0
+          ],
+          "texture": "#paper_photo"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            0.0,
+            6.5,
+            0.0
+          ],
+          "texture": "#paper_photo"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paper_photo"
+        },
+        "down": {
+          "uv": [
+            10,
+            9.5,
+            14,
+            13.5
+          ],
+          "texture": "#paper_photo"
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": -22.5,
+        "origin": [
+          -4,
+          16.15,
+          4.5
+        ]
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        2,
+        -1.5,
+        0
+      ],
+      "scale": [
+        0.36,
+        0.36,
+        0.36
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.18,
+        0.18,
+        0.18
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        -2,
+        -1,
+        0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  }
+}

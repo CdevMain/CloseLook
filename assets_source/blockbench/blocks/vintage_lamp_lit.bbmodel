@@ -1,0 +1,634 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "vintage_lamp_lit",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "base",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        1,
+        10
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            15,
+            10,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6,
+            15,
+            10,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6,
+            15,
+            10,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            15,
+            10,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "146cb460-2d05-59e6-a9ed-d417d4c24289"
+    },
+    {
+      "name": "soquete",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        6.5,
+        1,
+        6.5
+      ],
+      "to": [
+        9.5,
+        2.5,
+        9.5
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            13.5,
+            9.5,
+            15
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6.5,
+            13.5,
+            9.5,
+            15
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.5,
+            13.5,
+            9.5,
+            15
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6.5,
+            13.5,
+            9.5,
+            15
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            9.5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.5,
+            6.5,
+            9.5,
+            9.5
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f6613238-a0a5-5dac-b0b6-22cb30e309f1"
+    },
+    {
+      "name": "vidro",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        5,
+        2.5,
+        5
+      ],
+      "to": [
+        11,
+        9,
+        11
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "a246918b-5229-58d5-83e5-203c81685869"
+    },
+    {
+      "name": "bico",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7,
+        9,
+        7
+      ],
+      "to": [
+        9,
+        9.6,
+        9
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            6.4,
+            9,
+            7
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            7,
+            6.4,
+            9,
+            7
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            7,
+            6.4,
+            9,
+            7
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            7,
+            6.4,
+            9,
+            7
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "6b8a227d-0558-537a-895f-976ec72cc4fe"
+    },
+    {
+      "name": "filamento_a",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        6,
+        3.5,
+        8
+      ],
+      "to": [
+        10,
+        8,
+        8
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      },
+      "type": "cube",
+      "uuid": "dea0edc5-0ed1-5376-b090-1cef533220ca"
+    },
+    {
+      "name": "filamento_b",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        8,
+        3.5,
+        6
+      ],
+      "to": [
+        8,
+        8,
+        10
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      },
+      "type": "cube",
+      "uuid": "8da85b14-b2a3-5ce2-8630-a84cf877c60f"
+    }
+  ],
+  "outliner": [
+    "146cb460-2d05-59e6-a9ed-d417d4c24289",
+    "f6613238-a0a5-5dac-b0b6-22cb30e309f1",
+    "a246918b-5229-58d5-83e5-203c81685869",
+    "6b8a227d-0558-537a-895f-976ec72cc4fe",
+    "dea0edc5-0ed1-5376-b090-1cef533220ca",
+    "8da85b14-b2a3-5ce2-8630-a84cf877c60f"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "vintage_lamp_brass.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "vintage_lamp_brass",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "0283b62a-6112-5cef-95c4-4e9118602f3a",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/vintage_lamp_brass.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACLUlEQVR4nD2TWXLbMBBEGxtXUVvk2JUcJ7fLjXKilCPLkiiKC0AQqR6pzA+S2Hpm3jTUn9+/0qXz8POCurDY1A7v5xF1aZESMPoIrRWQgFVlEWOC0YpD3IcACwWUuUFVWPTjjFPr8bItMMcF1mhMPiLMC75vCxEKKmL0C6jJoPaz9dg1DsfLJBkUmZGo55uH1sC6criPM3yIjwMUDRFKKbzuSujDJhdlHmRU/lujsFk5iXrrZ5S5xbUPsna9eygolJmRjDXr8WERgVXlpL6HiMblHtDUDkoBh3Uu+8wzQFwSAss8Xkc4oyW9qjC4dh5zTPhxKKFgMfiIKjeYwiJ7KEBufAhZc4JKS0rQSslhHvh7GmQj10/tJOvf1jn2TYamdBimGbsmg+aLQJYlCbjXfYElQTaxZQRKuMMUhREzOd8mKZlntECSAaSVXT8jdxrWamROyxzrdVYLC3qmLp34RDrVj/OTPqQ9VA4xIaWE42XErQ8yR9HCGambYzppYlt3TYaP6yTmoRijMG2KVrmVjjC6uDJErOtH/RzTI5omoSK/dCSBve2KL7uyZZ/tJG5kKd0Q5J+Z8bHMgLC4SEAvmwL/LpN0hg9bSagExhIzZ8Qj25VBQoKmOQiGAqTN1hWZlvSsVujGWS4Yy6LmurKS7Uc7CRNNYPunywiOXqB1KUZwPw+VeIN76I/2/iihzu2jRF4SEqEqJwjybV9+3Quus95VaXEbgkBkmvx2w4z/p2driHvir00AAAAASUVORK5CYII="
+    },
+    {
+      "path": "",
+      "name": "vintage_lamp_glass.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "vintage_lamp_glass",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "384915aa-f570-5c4d-9e35-41d5edb88db7",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/vintage_lamp_glass.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAL0lEQVR4nGP8/2aVGwMI8NkYMXw6co6BRMBEqoZRAzABEwOFgGnUAIZRAxgoNwAA3xwF+6ek5X8AAAAASUVORK5CYII="
+    },
+    {
+      "path": "",
+      "name": "vintage_lamp_filament_on.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "vintage_lamp_filament_on",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "12be2195-c1de-5b53-8964-17db5eb4f6a1",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/vintage_lamp_filament_on.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAUUlEQVR4nGP8v0qDgRLARJFunAZIyf0nls9EGxdQxQApAt7AaYCU3H+GZ48YieUzkeJc4lwwjAx49ogRJeTR+VgNkEILcZhGPPyBDwNGSrMzABxLH2ZuTausAAAAAElFTkSuQmCC"
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "cigar_lying",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "charuto",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.6,
+        0,
+        5.5
+      ],
+      "to": [
+        8.4,
+        0.8,
+        10.5
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            5.5,
+            15.2,
+            10.5,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.5,
+            15.2,
+            10.5,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.6,
+            5.5,
+            8.4,
+            10.5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.6,
+            5.5,
+            8.4,
+            10.5
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "a5ab7485-4820-5e86-b6d4-3611073bac10"
+    },
+    {
+      "name": "ponta",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.6,
+        0,
+        5.2
+      ],
+      "to": [
+        8.4,
+        0.8,
+        5.5
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            10.5,
+            15.2,
+            10.8,
+            16.0
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            5.2,
+            15.2,
+            5.5,
+            16.0
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            7.6,
+            5.2,
+            8.4,
+            5.5
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            7.6,
+            10.5,
+            8.4,
+            10.8
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "7ddc70cd-7a1b-5841-a21e-9fa9e61121ba"
+    }
+  ],
+  "outliner": [
+    "a5ab7485-4820-5e86-b6d4-3611073bac10",
+    "7ddc70cd-7a1b-5841-a21e-9fa9e61121ba"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "tw_cigar.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "tw_cigar",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "a73f2f96-3b49-5f04-910a-dd29912b6152",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/tw_cigar.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB0ElEQVR4nKWT3XHcMAyEF/yRTndxznlLAykkRbiFFJc0lsc4Z59EkQQyC54mBVgzGmoogtj9AMiP79/s+ZyxVYWaYZkizIDXe8XnJeO2VeQoCDLevSu6Gq5LxutakQTAe2lQA6KIB8KAL5cJrStOOWKrHSkAEgXnKaJUxZ/7jmVKCCEIVIFPc4IIMKeAFMUvHdmDK2ECZubKczEIalckHqB0yp5zdJkG80u7qn9vu+LySLA3RWmKJUePS9wMENxKxZwOuQIqSzHgXpqvpXW3U9uwte4dE9W+vHzFR57woWgA6dfP3+6FvsjhlIOzuK3VJRIWLZDNujc0NQdOq7UbggGYUsTzeXJIfAiKtElZHpssG78ZfNua8zJCLLV76f6u1S952yoaSwBDitEhMgkbh+tKyFHQzXA5PfqAREcHmkt+OiWvPy09LdmrwgA2maqBmpjIGYAdmMSDuw47o3TiDI4WZvmcugwm10dJEw8xE2XHEJDj6DIy4LuW6kEEy8BDwRETIv2oonVzqQTFgeEc8FAKwfdpk9X6D9ncZuAepbO73krzn8zgnUjval46DtHRqXMe8+KWhrdxs98ogut5gLvvzUtLNUd2DhYv7Z1TAvwDHCUoKk82djUAAAAASUVORK5CYII="
+    },
+    {
+      "path": "",
+      "name": "tw_cigar_tip.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "tw_cigar_tip",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "1c1e8b6d-ce02-5df6-9d76-9aae2a7678be",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/tw_cigar_tip.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACP0lEQVR4nD1TCW7bMBAcUaRuyVEsJXH6vgJFP147PnTfklXMBggBgiC53J3ZGVp///ze0/QFtq3QdT1834PRBsYYXL6uAHYkSYJxHNH3Azzfw8vhgLIsYVkW9OGQYBhG7DsD458LpZSsBwZXlTxiDAtcrzdobUsRxarP51MubrcbgiDAum2IogiOYwRVnmXQWguCpu1gWYDjOGjaFioIfGzbKo8+Pz/Rdh20bWPbNqm+708syyLViTYKQ5AyR3Y8QhGm67rwPQ+PxwNveQ7btrGuq+x5zmScnufBdRwA32+KooBq2xZd3wvnQ5Lg6+sqNIZhgO/7WNb1J/h8ueBeFLjeboIgTVPoLDuirhuBWTcNlLJkDcNQeHNO04T393c8HoVQyrMjpmmWc/0oSmSvr3juO5Sl5PLf+Yx5nkUFJqZKbLTrOkKDdJqmQZ5n0ORECoQpko6DwGMPvmVMvuVSShB43ogdwOn0IY1VDGTTqH/f9yKVbWt5QF9YlkI/DD97ItmfT5RlhXmaoShfUZRQti18JauyJGnTtIIkiWN0XSdn9AebTB9IYscYaKMliLwZQDXIkw8I3xgtFJnM81zUdS2IpcnLsoJJ7ve7eJ7QLGUhjiJRg4goKVWRsQOvaSrGYxJFXqxOrqwWhgE+3t6Ea+D7IlWe53IXxxGquoY2RlY6VcuP0lpgcnLQMJSLVPY4xvl8Ed78A/OyyM/8dTphxw5FePQAORM+L41xRMJxmlBVFWg2OpaFtnUTE9ErpP8fXMRdXUTN0xgAAAAASUVORK5CYII="
+    }
+  ]
+}

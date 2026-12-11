@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/seasoning_vial",
+    "layer1": "closelook:item/seasoning_vial_liquid"
+  }
+}

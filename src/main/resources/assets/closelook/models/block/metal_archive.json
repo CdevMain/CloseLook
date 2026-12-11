@@ -1,0 +1,426 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "archive_body_metal": "closelook:block/archive_body_metal",
+    "archive_top_metal": "closelook:block/archive_top_metal",
+    "archive_drawer_metal": "closelook:block/archive_drawer_metal",
+    "particle": "closelook:block/archive_body_metal"
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "from": [
+        1,
+        1,
+        1.5
+      ],
+      "to": [
+        15,
+        15,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            14.5,
+            15
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            1,
+            15,
+            15
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "up": {
+          "uv": [
+            1,
+            1.5,
+            15,
+            15
+          ],
+          "texture": "#archive_top_metal"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            14.5
+          ],
+          "texture": "#archive_top_metal"
+        }
+      }
+    },
+    {
+      "name": "tampo",
+      "from": [
+        0.5,
+        15,
+        1
+      ],
+      "to": [
+        15.5,
+        16,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.0,
+            15.5,
+            1
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            0.0,
+            15,
+            1
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.0,
+            15.5,
+            1
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "west": {
+          "uv": [
+            1,
+            0.0,
+            15.5,
+            1
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            1,
+            15.5,
+            15.5
+          ],
+          "texture": "#archive_top_metal"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            15.5,
+            15
+          ],
+          "texture": "#archive_top_metal"
+        }
+      }
+    },
+    {
+      "name": "rodape",
+      "from": [
+        1.5,
+        0,
+        2
+      ],
+      "to": [
+        14.5,
+        1,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            15,
+            14.5,
+            16.0
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            15,
+            14,
+            16.0
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            15,
+            14.5,
+            16.0
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "west": {
+          "uv": [
+            2,
+            15,
+            14.5,
+            16.0
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            2,
+            14.5,
+            14.5
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            1.5,
+            14.5,
+            14
+          ],
+          "texture": "#archive_body_metal"
+        }
+      }
+    },
+    {
+      "name": "gaveta_1",
+      "from": [
+        1.5,
+        1.4,
+        0.8
+      ],
+      "to": [
+        14.5,
+        5.47,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#archive_drawer_metal"
+        },
+        "east": {
+          "uv": [
+            14.5,
+            10.53,
+            15.2,
+            14.6
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            10.53,
+            14.5,
+            14.6
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "west": {
+          "uv": [
+            0.8,
+            10.53,
+            1.5,
+            14.6
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            0.8,
+            14.5,
+            1.5
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            14.5,
+            14.5,
+            15.2
+          ],
+          "texture": "#archive_body_metal"
+        }
+      }
+    },
+    {
+      "name": "gaveta_2",
+      "from": [
+        1.5,
+        6.07,
+        0.8
+      ],
+      "to": [
+        14.5,
+        10.13,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#archive_drawer_metal"
+        },
+        "east": {
+          "uv": [
+            14.5,
+            5.87,
+            15.2,
+            9.93
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            5.87,
+            14.5,
+            9.93
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "west": {
+          "uv": [
+            0.8,
+            5.87,
+            1.5,
+            9.93
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            0.8,
+            14.5,
+            1.5
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            14.5,
+            14.5,
+            15.2
+          ],
+          "texture": "#archive_body_metal"
+        }
+      }
+    },
+    {
+      "name": "gaveta_3",
+      "from": [
+        1.5,
+        10.73,
+        0.8
+      ],
+      "to": [
+        14.5,
+        14.8,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#archive_drawer_metal"
+        },
+        "east": {
+          "uv": [
+            14.5,
+            1.2,
+            15.2,
+            5.27
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            1.2,
+            14.5,
+            5.27
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "west": {
+          "uv": [
+            0.8,
+            1.2,
+            1.5,
+            5.27
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            0.8,
+            14.5,
+            1.5
+          ],
+          "texture": "#archive_body_metal"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            14.5,
+            14.5,
+            15.2
+          ],
+          "texture": "#archive_body_metal"
+        }
+      }
+    }
+  ]
+}

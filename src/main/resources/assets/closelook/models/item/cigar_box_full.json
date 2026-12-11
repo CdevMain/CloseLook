@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/cigar_box",
+    "layer1": "closelook:item/cigar_box_cigars"
+  }
+}

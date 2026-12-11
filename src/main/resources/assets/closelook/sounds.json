@@ -1,0 +1,23 @@
+{
+  "typewriter.key": {
+    "subtitle": "closelook.subtitle.typewriter_key",
+    "sounds": [
+      "closelook:typewriter/key1",
+      "closelook:typewriter/key2",
+      "closelook:typewriter/key3",
+      "closelook:typewriter/key4"
+    ]
+  },
+  "typewriter.bell": {
+    "subtitle": "closelook.subtitle.typewriter_bell",
+    "sounds": [
+      "closelook:typewriter/bell"
+    ]
+  },
+  "typewriter.carriage": {
+    "subtitle": "closelook.subtitle.typewriter_carriage",
+    "sounds": [
+      "closelook:typewriter/carriage"
+    ]
+  }
+}

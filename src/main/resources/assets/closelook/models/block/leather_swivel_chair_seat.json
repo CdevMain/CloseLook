@@ -1,0 +1,519 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "chair_leather": "closelook:block/chair_leather",
+    "chair_chrome": "closelook:block/chair_chrome",
+    "chair_brass": "closelook:block/chair_brass",
+    "particle": "closelook:block/chair_leather"
+  },
+  "elements": [
+    {
+      "name": "assento",
+      "from": [
+        1.5,
+        7.5,
+        1.5
+      ],
+      "to": [
+        14.5,
+        10.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            5.5,
+            14.5,
+            8.5
+          ],
+          "texture": "#chair_leather"
+        },
+        "east": {
+          "uv": [
+            3,
+            5.5,
+            14.5,
+            8.5
+          ],
+          "texture": "#chair_leather"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            5.5,
+            14.5,
+            8.5
+          ],
+          "texture": "#chair_leather"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            5.5,
+            13,
+            8.5
+          ],
+          "texture": "#chair_leather"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            1.5,
+            14.5,
+            13
+          ],
+          "texture": "#chair_leather"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            3,
+            14.5,
+            14.5
+          ],
+          "texture": "#chair_leather"
+        }
+      }
+    },
+    {
+      "name": "encosto",
+      "from": [
+        2,
+        10,
+        12.5
+      ],
+      "to": [
+        14,
+        24,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0.0,
+            14,
+            6
+          ],
+          "texture": "#chair_leather"
+        },
+        "east": {
+          "uv": [
+            1,
+            0.0,
+            3.5,
+            6
+          ],
+          "texture": "#chair_leather"
+        },
+        "south": {
+          "uv": [
+            2,
+            0.0,
+            14,
+            6
+          ],
+          "texture": "#chair_leather"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            0.0,
+            15,
+            6
+          ],
+          "texture": "#chair_leather"
+        },
+        "up": {
+          "uv": [
+            2,
+            12.5,
+            14,
+            15
+          ],
+          "texture": "#chair_leather"
+        },
+        "down": {
+          "uv": [
+            2,
+            1,
+            14,
+            3.5
+          ],
+          "texture": "#chair_leather"
+        }
+      }
+    },
+    {
+      "name": "cabeceira",
+      "from": [
+        3,
+        24,
+        12.75
+      ],
+      "to": [
+        13,
+        26,
+        14.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0.0,
+            13,
+            0.0
+          ],
+          "texture": "#chair_leather"
+        },
+        "east": {
+          "uv": [
+            1.25,
+            0.0,
+            3.25,
+            0.0
+          ],
+          "texture": "#chair_leather"
+        },
+        "south": {
+          "uv": [
+            3,
+            0.0,
+            13,
+            0.0
+          ],
+          "texture": "#chair_leather"
+        },
+        "west": {
+          "uv": [
+            12.75,
+            0.0,
+            14.75,
+            0.0
+          ],
+          "texture": "#chair_leather"
+        },
+        "up": {
+          "uv": [
+            3,
+            12.75,
+            13,
+            14.75
+          ],
+          "texture": "#chair_leather"
+        },
+        "down": {
+          "uv": [
+            3,
+            1.25,
+            13,
+            3.25
+          ],
+          "texture": "#chair_leather"
+        }
+      }
+    },
+    {
+      "name": "braco_e",
+      "from": [
+        0,
+        11,
+        3
+      ],
+      "to": [
+        2.5,
+        13.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            2.5,
+            16.0,
+            5
+          ],
+          "texture": "#chair_leather"
+        },
+        "east": {
+          "uv": [
+            3,
+            2.5,
+            13,
+            5
+          ],
+          "texture": "#chair_leather"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            2.5,
+            2.5,
+            5
+          ],
+          "texture": "#chair_leather"
+        },
+        "west": {
+          "uv": [
+            3,
+            2.5,
+            13,
+            5
+          ],
+          "texture": "#chair_leather"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            3,
+            2.5,
+            13
+          ],
+          "texture": "#chair_leather"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            3,
+            2.5,
+            13
+          ],
+          "texture": "#chair_leather"
+        }
+      }
+    },
+    {
+      "name": "braco_e_pe",
+      "from": [
+        0.75,
+        9,
+        6
+      ],
+      "to": [
+        1.75,
+        11,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.25,
+            5,
+            15.25,
+            7
+          ],
+          "texture": "#chair_chrome"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            5,
+            10,
+            7
+          ],
+          "texture": "#chair_chrome"
+        },
+        "south": {
+          "uv": [
+            0.75,
+            5,
+            1.75,
+            7
+          ],
+          "texture": "#chair_chrome"
+        },
+        "west": {
+          "uv": [
+            6,
+            5,
+            7.5,
+            7
+          ],
+          "texture": "#chair_chrome"
+        },
+        "up": {
+          "uv": [
+            0.75,
+            6,
+            1.75,
+            7.5
+          ],
+          "texture": "#chair_chrome"
+        },
+        "down": {
+          "uv": [
+            0.75,
+            8.5,
+            1.75,
+            10
+          ],
+          "texture": "#chair_chrome"
+        }
+      }
+    },
+    {
+      "name": "braco_d",
+      "from": [
+        13.5,
+        11,
+        3
+      ],
+      "to": [
+        16,
+        13.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            2.5,
+            2.5,
+            5
+          ],
+          "texture": "#chair_leather"
+        },
+        "east": {
+          "uv": [
+            3,
+            2.5,
+            13,
+            5
+          ],
+          "texture": "#chair_leather"
+        },
+        "south": {
+          "uv": [
+            13.5,
+            2.5,
+            16.0,
+            5
+          ],
+          "texture": "#chair_leather"
+        },
+        "west": {
+          "uv": [
+            3,
+            2.5,
+            13,
+            5
+          ],
+          "texture": "#chair_leather"
+        },
+        "up": {
+          "uv": [
+            13.5,
+            3,
+            16.0,
+            13
+          ],
+          "texture": "#chair_leather"
+        },
+        "down": {
+          "uv": [
+            13.5,
+            3,
+            16.0,
+            13
+          ],
+          "texture": "#chair_leather"
+        }
+      }
+    },
+    {
+      "name": "braco_d_pe",
+      "from": [
+        14.25,
+        9,
+        6
+      ],
+      "to": [
+        15.25,
+        11,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.75,
+            5,
+            1.75,
+            7
+          ],
+          "texture": "#chair_chrome"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            5,
+            10,
+            7
+          ],
+          "texture": "#chair_chrome"
+        },
+        "south": {
+          "uv": [
+            14.25,
+            5,
+            15.25,
+            7
+          ],
+          "texture": "#chair_chrome"
+        },
+        "west": {
+          "uv": [
+            6,
+            5,
+            7.5,
+            7
+          ],
+          "texture": "#chair_chrome"
+        },
+        "up": {
+          "uv": [
+            14.25,
+            6,
+            15.25,
+            7.5
+          ],
+          "texture": "#chair_chrome"
+        },
+        "down": {
+          "uv": [
+            14.25,
+            8.5,
+            15.25,
+            10
+          ],
+          "texture": "#chair_chrome"
+        }
+      }
+    },
+    {
+      "name": "botoes",
+      "from": [
+        5,
+        10.5,
+        4
+      ],
+      "to": [
+        11,
+        10.6,
+        10
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5,
+            4,
+            11,
+            10
+          ],
+          "texture": "#chair_brass"
+        }
+      }
+    }
+  ]
+}

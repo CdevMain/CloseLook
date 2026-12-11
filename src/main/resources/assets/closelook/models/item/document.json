@@ -1,0 +1,62 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/document_blank"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "closelook:doc_type": 0.1
+      },
+      "model": "closelook:item/document_printed_page"
+    },
+    {
+      "predicate": {
+        "closelook:doc_type": 0.2
+      },
+      "model": "closelook:item/document_handwritten_page"
+    },
+    {
+      "predicate": {
+        "closelook:doc_type": 0.3
+      },
+      "model": "closelook:item/document_small_note"
+    },
+    {
+      "predicate": {
+        "closelook:doc_type": 0.4
+      },
+      "model": "closelook:item/document_torn_page"
+    },
+    {
+      "predicate": {
+        "closelook:doc_type": 0.5
+      },
+      "model": "closelook:item/document_photo"
+    },
+    {
+      "predicate": {
+        "closelook:doc_type": 0.6
+      },
+      "model": "closelook:item/document_book"
+    },
+    {
+      "predicate": {
+        "closelook:doc_type": 0.7
+      },
+      "model": "closelook:item/document_custom"
+    },
+    {
+      "predicate": {
+        "closelook:doc_type": 0.8
+      },
+      "model": "closelook:item/document_transcription"
+    },
+    {
+      "predicate": {
+        "closelook:doc_type": 0.9
+      },
+      "model": "closelook:item/document_lab_report"
+    }
+  ]
+}

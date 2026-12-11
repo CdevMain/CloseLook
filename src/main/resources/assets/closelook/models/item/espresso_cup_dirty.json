@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/espresso_cup",
+    "layer1": "closelook:item/espresso_cup_residue"
+  }
+}
