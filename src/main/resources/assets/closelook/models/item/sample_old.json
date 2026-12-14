@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/sample_old_bag",
+    "layer1": "closelook:item/sample_mould"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "closelook:block/stirrer"
+    },
+    "facing=east": {
+      "model": "closelook:block/stirrer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "closelook:block/stirrer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "closelook:block/stirrer",
+      "y": 270
+    }
+  }
+}

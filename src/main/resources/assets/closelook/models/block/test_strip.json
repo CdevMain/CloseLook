@@ -1,0 +1,79 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "lb_paper": "closelook:block/lb_paper",
+    "particle": "closelook:block/lb_paper"
+  },
+  "elements": [
+    {
+      "name": "papel",
+      "from": [
+        7.1,
+        0,
+        5
+      ],
+      "to": [
+        8.9,
+        0.12,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.1,
+            15.88,
+            8.9,
+            16.0
+          ],
+          "texture": "#lb_paper"
+        },
+        "east": {
+          "uv": [
+            4.6,
+            15.88,
+            11,
+            16.0
+          ],
+          "texture": "#lb_paper"
+        },
+        "south": {
+          "uv": [
+            7.1,
+            15.88,
+            8.9,
+            16.0
+          ],
+          "texture": "#lb_paper"
+        },
+        "west": {
+          "uv": [
+            5,
+            15.88,
+            11.4,
+            16.0
+          ],
+          "texture": "#lb_paper"
+        },
+        "up": {
+          "uv": [
+            7.1,
+            5,
+            8.9,
+            11.4
+          ],
+          "texture": "#lb_paper"
+        },
+        "down": {
+          "uv": [
+            7.1,
+            4.6,
+            8.9,
+            11
+          ],
+          "texture": "#lb_paper"
+        }
+      }
+    }
+  ]
+}

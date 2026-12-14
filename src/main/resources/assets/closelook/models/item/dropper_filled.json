@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/dropper",
+    "layer1": "closelook:item/dropper_liquid"
+  }
+}

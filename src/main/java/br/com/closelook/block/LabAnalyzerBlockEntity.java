@@ -22,8 +22,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Análise demorada de uma amostra; ao fim, o laudo genético fica pronto para retirar. */
 public class LabAnalyzerBlockEntity extends BlockEntity {
-    /** Três minutos de jogo. */
-    public static final int ANALYSIS_TICKS = 20 * 60 * 3;
+    /** Quinze minutos de jogo, em todos os tipos de leitura. */
+    public static final int ANALYSIS_TICKS = 20 * 60 * 15;
     private ItemStack sample = ItemStack.EMPTY;
     private ItemStack report = ItemStack.EMPTY;
     private int progress;
@@ -71,6 +71,10 @@ public class LabAnalyzerBlockEntity extends BlockEntity {
                     : SampleItem.read(sample).code(), pct, left / 60, String.format("%02d", left % 60)).withStyle(ChatFormatting.AQUA), true);
             return;
         }
+        if (held.getItem() instanceof SampleItem && SampleItem.spoiled(held, level.getGameTime())) {
+            player.displayClientMessage(Component.translatable("closelook.sample.spoiled").withStyle(ChatFormatting.RED), true);
+            return;
+        }
         if (held.getItem() instanceof SampleItem && SampleItem.read(held) != null) {
             sample = held.split(1);
             progress = 0;
@@ -107,12 +111,21 @@ public class LabAnalyzerBlockEntity extends BlockEntity {
     /** Termina a análise já (também usado nos testes). */
     public void finish() {
         SampleItem.Data d = SampleItem.read(sample);
+        ItemStack analyzed = sample;
         sample = ItemStack.EMPTY;
         progress = 0;
         if (d != null && level.getServer() != null) {
             // O laudo sai como papel do Close Look, só de leitura.
             report = br.com.closelook.core.LabService.reportPaper(level.getServer(), owner == null ? new java.util.UUID(0, 0) : owner,
                     ownerName.isEmpty() ? "Laboratório" : ownerName, portuguese, LabReportItem.fromSample(d, System.currentTimeMillis()));
+            // A amostra analisada vai presa ao laudo.
+            var docs = br.com.closelook.document.DocumentStorage.get(level.getServer());
+            java.util.UUID id = br.com.closelook.item.DocumentItem.documentId(report);
+            var paper = id == null ? null : docs.get(id);
+            if (paper != null) {
+                paper.attachments().add(analyzed.save(new CompoundTag()));
+                docs.put(paper);
+            }
         }
         level.playSound(null, worldPosition, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 1f, 1.6f);
         changed();

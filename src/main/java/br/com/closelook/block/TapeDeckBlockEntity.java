@@ -46,6 +46,8 @@ public class TapeDeckBlockEntity extends BlockEntity {
     private UUID copySource;
     @Nullable
     private VoiceBridge.Playback playback;
+    @Nullable
+    private TapeSounds ambient;
 
     public TapeDeckBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.TAPE_DECK.get(), pos, state);
@@ -110,17 +112,24 @@ public class TapeDeckBlockEntity extends BlockEntity {
         startNanos = System.nanoTime();
         playback = VoiceBridge.play(server, worldPosition, rec, 0, totalMs, () -> {
         });
+        ambient = new TapeSounds(server, worldPosition, rec, 0);
         level.playSound(null, worldPosition, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, 0.6f, 0.9f);
         setChanged();
         return true;
+    }
+
+    private void quiet() {
+        if (playback != null) playback.stop();
+        playback = null;
+        if (ambient != null) ambient.stop();
+        ambient = null;
     }
 
     public void cancel(@Nullable ServerPlayer p) {
         if (!copying) return;
         copying = false;
         copySource = null;
-        if (playback != null) playback.stop();
-        playback = null;
+        quiet();
         if (level != null) level.playSound(null, worldPosition, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundSource.BLOCKS, 0.6f, 1.2f);
         say(p, "closelook.deck.cancelled");
         setChanged();
@@ -128,8 +137,7 @@ public class TapeDeckBlockEntity extends BlockEntity {
 
     private void finish() {
         copying = false;
-        if (playback != null) playback.stop();
-        playback = null;
+        quiet();
         if (!(level instanceof ServerLevel server)) return;
         ItemStack src = slots.getItem(SOURCE), dst = slots.getItem(TARGET);
         Recording copy = copySource == null ? null : RecordingStore.get(server.getServer()).copy(copySource);
@@ -153,13 +161,13 @@ public class TapeDeckBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, TapeDeckBlockEntity be) {
+        if (be.copying && be.ambient != null) be.ambient.tick(be.progressMs());
         if (be.copying && be.progressMs() >= be.totalMs) be.finish();
     }
 
     @Override
     public void setRemoved() {
-        if (playback != null) playback.stop();
-        playback = null;
+        quiet();
         super.setRemoved();
     }
 

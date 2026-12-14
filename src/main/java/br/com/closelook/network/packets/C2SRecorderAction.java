@@ -14,6 +14,9 @@ import java.util.function.Supplier;
  * alcance e estado no próprio menu).
  */
 public record C2SRecorderAction(int action, String label) {
+    /** As teclas do gravador que a pessoa leva: gravar/parar e abrir a tela. Valem sem tela aberta. */
+    public static final int WORN_TOGGLE = 20, WORN_OPEN = 21;
+
     public void encode(FriendlyByteBuf buf) {
         buf.writeByte(action);
         buf.writeUtf(label, Cassette.MAX_LABEL * 4);
@@ -26,7 +29,9 @@ public record C2SRecorderAction(int action, String label) {
     public void handle(Supplier<NetworkEvent.Context> ctx) {
         ServerPlayer p = ctx.get().getSender();
         if (p != null) {
-            if (p.containerMenu instanceof RecorderMenu m && m.stillValid(p)) m.action(p, action, label);
+            if (action == WORN_TOGGLE) br.com.closelook.audio.WornRecorder.toggle(p);
+            else if (action == WORN_OPEN) RecorderMenu.openWorn(p);
+            else if (p.containerMenu instanceof RecorderMenu m && m.stillValid(p)) m.action(p, action, label);
             else if (p.containerMenu instanceof TapeDeckMenu m && m.stillValid(p)) m.action(p, action);
         }
         ctx.get().setPacketHandled(true);

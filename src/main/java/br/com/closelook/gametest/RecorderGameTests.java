@@ -57,6 +57,13 @@ public final class RecorderGameTests {
         return new ItemStack(ModItems.CASSETTES.get(t).get());
     }
 
+    private static void afterRealTime(GameTestHelper h, long ms, Runnable then) {
+        long end = System.nanoTime() + ms * 1_000_000;
+        h.startSequence().thenWaitUntil(() -> {
+            if (System.nanoTime() < end) throw new net.minecraft.gametest.framework.GameTestAssertException("esperando o relógio");
+        }).thenExecute(then);
+    }
+
     private static RecorderBlockEntity placeRecorder(GameTestHelper h, BlockPos rel) {
         h.setBlock(rel.below(), Blocks.STONE);
         h.setBlock(rel, ModBlocks.RECORDER.get().defaultBlockState().setValue(RecorderBlock.FACING, Direction.NORTH));
@@ -114,7 +121,7 @@ public final class RecorderGameTests {
         h.succeed();
     }
 
-    @GameTest(template = EMPTY, timeoutTicks = 200)
+    @GameTest(template = EMPTY, timeoutTicks = 100000)
     public static void recorderRecordsPlaysAndRewinds(GameTestHelper h) {
         RecorderBlockEntity be = placeRecorder(h, new BlockPos(2, 2, 2));
         check(h, be != null, "gravador colocado tem block entity");
@@ -128,11 +135,14 @@ public final class RecorderGameTests {
         Vec3 c = Vec3.atCenterOf(be.getBlockPos());
         RecorderSessions.capture(h.getLevel().dimension(), c.add(2, 0, 0), bob, new byte[]{9, 9, 9}, 48);
         RecorderSessions.capture(h.getLevel().dimension(), c.add(100, 0, 0), UUID.randomUUID(), new byte[]{1}, 48);
-        h.runAfterDelay(25, () -> {
+        long began = System.nanoTime();
+        // a fita anda pelo relógio, não pelos ticks (o servidor os acelera quando recupera atraso)
+        afterRealTime(h, 1000, () -> {
+            long real = (System.nanoTime() - began) / 1_000_000;
             be.stop(null);
             check(h, be.mode() == RecorderMode.IDLE, "parou");
             int len = be.lengthMs();
-            check(h, len >= 800, "fita andou com o tempo (" + len + " ms)");
+            check(h, len >= 800 && Math.abs(len - real) < 200, "fita andou com o tempo (" + len + " de " + real + " ms)");
             Recording rec = RecordingStore.get(h.getLevel().getServer()).get(Cassette.recording(be.tape()));
             check(h, rec != null && rec.frameCount() == 1 && rec.speakers().equals(List.of(bob)), "só a voz perto entrou");
             check(h, Files.isRegularFile(RecordingStore.get(h.getLevel().getServer()).dir().resolve(rec.id() + ".clrc")),
@@ -169,7 +179,7 @@ public final class RecorderGameTests {
         });
     }
 
-    @GameTest(template = EMPTY, timeoutTicks = 200)
+    @GameTest(template = EMPTY, timeoutTicks = 100000)
     public static void recorderStopsAtTapeEnd(GameTestHelper h) {
         RecorderBlockEntity be = placeRecorder(h, new BlockPos(2, 2, 2));
         ItemStack t = tape(CassetteTier.NORMAL);
@@ -179,7 +189,7 @@ public final class RecorderGameTests {
         Cassette.setLength(t, CassetteTier.NORMAL.capacityMs - 500);
         be.insert(t);
         check(h, be.record(null), "grava no último meio segundo");
-        h.runAfterDelay(30, () -> {
+        afterRealTime(h, 1500, () -> {
             check(h, be.mode() == RecorderMode.IDLE, "parou sozinho no fim da fita");
             check(h, Cassette.full(be.tape()), "fita cheia");
             check(h, !be.record(null), "fita cheia não grava");
@@ -187,7 +197,7 @@ public final class RecorderGameTests {
         });
     }
 
-    @GameTest(template = EMPTY, timeoutTicks = 200)
+    @GameTest(template = EMPTY, timeoutTicks = 100000)
     public static void tapeDeckCopiesInRealTime(GameTestHelper h) {
         h.setBlock(new BlockPos(2, 2, 2), ModBlocks.TAPE_DECK.get().defaultBlockState());
         TapeDeckBlockEntity deck = (TapeDeckBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(2, 2, 2)));
@@ -209,7 +219,7 @@ public final class RecorderGameTests {
         deck.slots().setItem(1, tape(CassetteTier.NORMAL));
         check(h, deck.start(null) && deck.copying(), "cópia começa");
         check(h, Cassette.blank(deck.slots().getItem(1)), "cópia não é instantânea");
-        h.runAfterDelay(30, () -> {
+        afterRealTime(h, 800, () -> {
             check(h, !deck.copying(), "cópia terminou depois do tempo do áudio");
             ItemStack out = deck.slots().getItem(1);
             UUID id = Cassette.recording(out);
@@ -902,5 +912,164 @@ public final class RecorderGameTests {
         p.add(WorldDocuments.sheetFor(d, st, ANA.id(), 3));
         h.getLevel().addFreshEntity(p);
         return p;
+    }
+
+    private static boolean heard(Recording r, net.minecraft.sounds.SoundEvent e) {
+        for (Recording.Sound s : r.sounds()) if (s.id().equals(e.getLocation().toString()) && s.volume() > 0) return true;
+        return false;
+    }
+
+    /** Blocos, objetos, explosão e toca-discos perto entram na fita; longe e do próprio aparelho, não. */
+    @GameTest(template = EMPTY, timeoutTicks = 100, batch = "ambient")
+    public static void recorderHearsWhatHappensAround(GameTestHelper h) {
+        RecorderBlockEntity be = placeRecorder(h, new BlockPos(2, 2, 2));
+        be.insert(tape(CassetteTier.NORMAL));
+        check(h, be.record(null), "grava");
+        var level = h.getLevel();
+        Vec3 c = Vec3.atCenterOf(be.getBlockPos());
+        BlockPos near = h.absolutePos(new BlockPos(1, 2, 1));
+        level.playSound(null, near, net.minecraft.sounds.SoundEvents.STONE_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 1, 0.8f);
+        level.playSound(null, be.getBlockPos(), net.minecraft.sounds.SoundEvents.ANVIL_LAND, net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
+        level.playSound(null, c.x + 60, c.y, c.z, net.minecraft.sounds.SoundEvents.BELL_BLOCK, net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
+        level.setBlock(near, Blocks.GLASS.defaultBlockState(), 3);
+        level.destroyBlock(near, false);
+        var song = net.minecraft.sounds.SoundEvents.MUSIC_DISC_CAT;
+        level.setBlock(near, Blocks.JUKEBOX.defaultBlockState(), 3);
+        var box = (net.minecraft.world.level.block.entity.JukeboxBlockEntity) level.getBlockEntity(near);
+        box.setFirstItem(new ItemStack(net.minecraft.world.item.Items.MUSIC_DISC_CAT));
+        RecorderBlockEntity[] two = new RecorderBlockEntity[1];
+        h.startSequence().thenIdle(30).thenExecute(box::popOutRecord).thenIdle(5).thenExecute(() -> {
+                be.stop(null);
+                Recording rec = RecordingStore.get(level.getServer()).get(Cassette.recording(be.tape()));
+                check(h, heard(rec, net.minecraft.sounds.SoundEvents.STONE_PLACE), "bloco colocado");
+                check(h, heard(rec, net.minecraft.sounds.SoundEvents.GLASS_BREAK), "bloco quebrado");
+                check(h, !heard(rec, net.minecraft.sounds.SoundEvents.ANVIL_LAND), "o próprio aparelho não");
+                check(h, !heard(rec, net.minecraft.sounds.SoundEvents.BELL_BLOCK), "longe demais não");
+                int on = 0, off = 0;
+                for (Recording.Sound s : rec.sounds()) if (s.id().equals(song.getLocation().toString())) {
+                    if (s.volume() > 0) on++;
+                    else off++;
+                }
+                check(h, on == 1 && off == 1, "a música começa e termina uma vez: " + on + "/" + off);
+                // outro gravador, gravando perto, ouve esta fita tocando
+                RecorderBlockEntity other = placeRecorder(h, new BlockPos(4, 2, 2));
+                other.insert(tape(CassetteTier.NORMAL));
+                check(h, other.record(null), "segundo gravador grava");
+                Cassette.setHead(be.tape(), 0);
+                check(h, be.play(null), "toca");
+                two[0] = other;
+        }).thenIdle(10).thenExecute(() -> {
+                    RecorderBlockEntity other = two[0];
+                    be.stop(null);
+                    other.stop(null);
+                    Recording second = RecordingStore.get(level.getServer()).get(Cassette.recording(other.tape()));
+                    check(h, heard(second, net.minecraft.sounds.SoundEvents.STONE_PLACE), "fita gravada da outra fita");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void oldTapesStillOpenAndSoundsAreSaved(GameTestHelper h) throws IOException {
+        Recording r = new Recording(UUID.randomUUID(), CassetteTier.NORMAL.capacityMs);
+        r.append(10, UUID.randomUUID(), 200, new byte[]{1, 2, 3}, 0);
+        r.extendTo(5000);
+        ByteArrayOutputStream plain = new ByteArrayOutputStream();
+        r.write(new DataOutputStream(plain));
+        // versão 1: igual, sem as duas contagens do fim
+        byte[] v1 = java.util.Arrays.copyOf(plain.toByteArray(), plain.size() - 8);
+        v1[7] = 1;
+        Recording old = Recording.read(new DataInputStream(new ByteArrayInputStream(v1)));
+        check(h, old.frameCount() == 1 && old.soundCount() == 0 && old.lengthMs() == 5000, "fita antiga abre");
+        r.appendSound(900, "minecraft:block.stone.place", 0.5f, 0.8f, 0);
+        r.appendSound(300, "minecraft:block.glass.break", 1, 1, 0);
+        r.appendSound(950, "minecraft:block.stone.place", 0.4f, 0.8f, 0);
+        check(h, !r.appendSound(CassetteTier.NORMAL.capacityMs, "minecraft:a", 1, 1, 0), "depois do fim da fita não");
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        r.write(new DataOutputStream(out));
+        Recording back = Recording.read(new DataInputStream(new ByteArrayInputStream(out.toByteArray())));
+        check(h, List.of(back.sounds()).equals(List.of(r.sounds())) && back.sounds()[0].timeMs() == 300, "sons salvos, em ordem");
+        check(h, r.copy(UUID.randomUUID()).soundCount() == 3, "a cópia da fita leva os sons");
+        h.succeed();
+    }
+
+    /** O salvamento automático (em outra thread) nunca deixa no disco uma versão mais velha que a última gravada. */
+    @GameTest(template = EMPTY)
+    public static void backgroundSaveNeverGoesBack(GameTestHelper h) throws IOException {
+        RecordingStore st = RecordingStore.get(h.getLevel().getServer());
+        Recording r = st.create(CassetteTier.NORMAL);
+        for (int i = 0; i < 40; i++) {
+            r.appendSound(i * 10, "minecraft:block.stone.place", 1, 1, 0);
+            st.flushLater();
+            if (i % 5 == 4) {
+                check(h, st.save(r), "grava já");
+                try (DataInputStream in = new DataInputStream(Files.newInputStream(st.dir().resolve(r.id() + ".clrc")))) {
+                    check(h, Recording.read(in).soundCount() == i + 1, "no disco, a versão de agora: " + i);
+                }
+            }
+        }
+        r.appendSound(5000, "minecraft:block.stone.place", 1, 1, 0);
+        st.flushLater();
+        st.flush();
+        try (DataInputStream in = new DataInputStream(Files.newInputStream(st.dir().resolve(r.id() + ".clrc")))) {
+            check(h, Recording.read(in).soundCount() == 41, "desligar espera a última versão");
+        }
+        h.succeed();
+    }
+
+    /** Levado no corpo: grava a partir de quem o leva, acompanha os passos, guarda ao parar e para quando largam. */
+    @GameTest(template = EMPTY, timeoutTicks = 100000)
+    public static void wornRecorderFollowsWhoCarriesIt(GameTestHelper h) {
+        var p = FakePlayerFactory.get(h.getLevel(), new com.mojang.authlib.GameProfile(UUID.nameUUIDFromBytes(new byte[]{4, 2}), "Reporter"));
+        p.getInventory().clearContent();
+        Vec3 from = h.absoluteVec(new Vec3(1.5, 2, 1.5));
+        p.setPos(from.x, from.y, from.z);
+        ItemStack rec = new ItemStack(ModItems.PORTABLE_RECORDER.get());
+        p.getInventory().setItem(5, rec);
+        WornRecorder.toggle(p);
+        check(h, WornRecorder.state(p, rec) == 0, "sem fita não grava");
+        PortableRecorderItem.setTape(rec, tape(CassetteTier.NORMAL));
+        WornRecorder.toggle(p);
+        check(h, WornRecorder.state(p, rec) == 1, "grava");
+        UUID bob = UUID.randomUUID(), eve = UUID.randomUUID();
+        Vec3 far = from.add(400, 0, 0);
+        RecorderSessions.capture(h.getLevel().dimension(), far, bob, new byte[]{1}, 48);
+        p.setPos(far.x, far.y, far.z);
+        WornRecorder.tick(p);
+        RecorderSessions.capture(h.getLevel().dimension(), far, eve, new byte[]{2}, 48);
+        long[] until = {System.nanoTime() + 600_000_000L};
+        Runnable wait = () -> {
+            if (System.nanoTime() < until[0]) throw new net.minecraft.gametest.framework.GameTestAssertException("esperando o relógio");
+        };
+        h.startSequence().thenWaitUntil(wait).thenExecute(() -> {
+            WornRecorder.tick(p);
+            WornRecorder.toggle(p);
+            check(h, WornRecorder.state(p, rec) == 0, "a mesma tecla para");
+            ItemStack t = PortableRecorderItem.tape(rec);
+            Recording r = RecordingStore.get(h.getLevel().getServer()).get(Cassette.recording(t));
+            check(h, r != null && r.speakers().equals(List.of(eve)), "só ouviu quem estava perto de onde a pessoa foi");
+            check(h, Cassette.length(t) >= 500 && Cassette.head(t) == Cassette.length(t), "a fita guardou o tempo: " + Cassette.length(t));
+            WornRecorder.press(p, rec, RecorderBlock.Button.REWIND);
+            for (int i = 0; i < 5; i++) WornRecorder.tick(p);
+            check(h, Cassette.head(PortableRecorderItem.tape(rec)) == 0 && WornRecorder.state(p, rec) == 0, "rebobina");
+            WornRecorder.press(p, rec, RecorderBlock.Button.PLAY);
+            check(h, WornRecorder.state(p, rec) == 2, "toca");
+            until[0] = System.nanoTime() + (Cassette.length(t) + 150) * 1_000_000L;
+        }).thenWaitUntil(wait).thenExecute(() -> {
+            WornRecorder.tick(p);
+            check(h, WornRecorder.state(p, rec) == 0, "no fim da fita para sozinho");
+            // quase no fim da capacidade: grava até acabar e para
+            Recording now = RecordingStore.get(h.getLevel().getServer()).get(Cassette.recording(PortableRecorderItem.tape(rec)));
+            now.extendTo(CassetteTier.NORMAL.capacityMs - 200);
+            WornRecorder.toggle(p);
+            check(h, WornRecorder.state(p, rec) == 1, "continua do fim");
+            until[0] = System.nanoTime() + 350_000_000L;
+        }).thenWaitUntil(wait).thenExecute(() -> {
+            WornRecorder.tick(p);
+            check(h, WornRecorder.state(p, rec) == 0 && Cassette.full(PortableRecorderItem.tape(rec)), "fita cheia: para sozinho");
+            PortableRecorderItem.setTape(rec, tape(CassetteTier.NORMAL));
+            WornRecorder.toggle(p);
+            p.getInventory().clearContent();
+            WornRecorder.tick(p);
+            check(h, WornRecorder.state(p, rec) == 0 && WornRecorder.of(p).isEmpty(), "largou: para");
+        }).thenSucceed();
     }
 }

@@ -1,0 +1,495 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "dk_pad": "closelook:block/dk_pad",
+    "dk_ink": "closelook:block/dk_ink",
+    "dk_gold": "closelook:block/dk_gold",
+    "particle": "closelook:block/dk_pad"
+  },
+  "elements": [
+    {
+      "name": "caixa",
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        1.2,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            14.8,
+            12,
+            16.0
+          ],
+          "texture": "#dk_pad"
+        },
+        "east": {
+          "uv": [
+            4,
+            14.8,
+            12,
+            16.0
+          ],
+          "texture": "#dk_pad"
+        },
+        "south": {
+          "uv": [
+            4,
+            14.8,
+            12,
+            16.0
+          ],
+          "texture": "#dk_pad"
+        },
+        "west": {
+          "uv": [
+            4,
+            14.8,
+            12,
+            16.0
+          ],
+          "texture": "#dk_pad"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#dk_pad"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#dk_pad"
+        }
+      }
+    },
+    {
+      "name": "feltro",
+      "from": [
+        4.4,
+        1.2,
+        4.4
+      ],
+      "to": [
+        11.6,
+        1.5,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.4,
+            14.5,
+            11.6,
+            14.8
+          ],
+          "texture": "#dk_ink"
+        },
+        "east": {
+          "uv": [
+            4.4,
+            14.5,
+            11.6,
+            14.8
+          ],
+          "texture": "#dk_ink"
+        },
+        "south": {
+          "uv": [
+            4.4,
+            14.5,
+            11.6,
+            14.8
+          ],
+          "texture": "#dk_ink"
+        },
+        "west": {
+          "uv": [
+            4.4,
+            14.5,
+            11.6,
+            14.8
+          ],
+          "texture": "#dk_ink"
+        },
+        "up": {
+          "uv": [
+            4.4,
+            4.4,
+            11.6,
+            11.6
+          ],
+          "texture": "#dk_ink"
+        },
+        "down": {
+          "uv": [
+            4.4,
+            4.4,
+            11.6,
+            11.6
+          ],
+          "texture": "#dk_ink"
+        }
+      }
+    },
+    {
+      "name": "divisoria",
+      "from": [
+        4.4,
+        1.5,
+        6.95
+      ],
+      "to": [
+        11.6,
+        1.7,
+        7.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.4,
+            14.3,
+            11.6,
+            14.5
+          ],
+          "texture": "#dk_gold"
+        },
+        "east": {
+          "uv": [
+            8.75,
+            14.3,
+            9.05,
+            14.5
+          ],
+          "texture": "#dk_gold"
+        },
+        "south": {
+          "uv": [
+            4.4,
+            14.3,
+            11.6,
+            14.5
+          ],
+          "texture": "#dk_gold"
+        },
+        "west": {
+          "uv": [
+            6.95,
+            14.3,
+            7.25,
+            14.5
+          ],
+          "texture": "#dk_gold"
+        },
+        "up": {
+          "uv": [
+            4.4,
+            6.95,
+            11.6,
+            7.25
+          ],
+          "texture": "#dk_gold"
+        },
+        "down": {
+          "uv": [
+            4.4,
+            8.75,
+            11.6,
+            9.05
+          ],
+          "texture": "#dk_gold"
+        }
+      }
+    },
+    {
+      "name": "borda_n",
+      "from": [
+        4,
+        1.2,
+        4
+      ],
+      "to": [
+        12,
+        1.7,
+        4.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            14.3,
+            12,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "east": {
+          "uv": [
+            11.6,
+            14.3,
+            12,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "south": {
+          "uv": [
+            4,
+            14.3,
+            12,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "west": {
+          "uv": [
+            4,
+            14.3,
+            4.4,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            4.4
+          ],
+          "texture": "#dk_gold"
+        },
+        "down": {
+          "uv": [
+            4,
+            11.6,
+            12,
+            12
+          ],
+          "texture": "#dk_gold"
+        }
+      }
+    },
+    {
+      "name": "borda_s",
+      "from": [
+        4,
+        1.2,
+        11.6
+      ],
+      "to": [
+        12,
+        1.7,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            14.3,
+            12,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "east": {
+          "uv": [
+            4,
+            14.3,
+            4.4,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "south": {
+          "uv": [
+            4,
+            14.3,
+            12,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "west": {
+          "uv": [
+            11.6,
+            14.3,
+            12,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "up": {
+          "uv": [
+            4,
+            11.6,
+            12,
+            12
+          ],
+          "texture": "#dk_gold"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            4.4
+          ],
+          "texture": "#dk_gold"
+        }
+      }
+    },
+    {
+      "name": "borda_o",
+      "from": [
+        4,
+        1.2,
+        4.4
+      ],
+      "to": [
+        4.4,
+        1.7,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.6,
+            14.3,
+            12,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "east": {
+          "uv": [
+            4.4,
+            14.3,
+            11.6,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "south": {
+          "uv": [
+            4,
+            14.3,
+            4.4,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "west": {
+          "uv": [
+            4.4,
+            14.3,
+            11.6,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "up": {
+          "uv": [
+            4,
+            4.4,
+            4.4,
+            11.6
+          ],
+          "texture": "#dk_gold"
+        },
+        "down": {
+          "uv": [
+            4,
+            4.4,
+            4.4,
+            11.6
+          ],
+          "texture": "#dk_gold"
+        }
+      }
+    },
+    {
+      "name": "borda_l",
+      "from": [
+        11.6,
+        1.2,
+        4.4
+      ],
+      "to": [
+        12,
+        1.7,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            14.3,
+            4.4,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "east": {
+          "uv": [
+            4.4,
+            14.3,
+            11.6,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "south": {
+          "uv": [
+            11.6,
+            14.3,
+            12,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "west": {
+          "uv": [
+            4.4,
+            14.3,
+            11.6,
+            14.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "up": {
+          "uv": [
+            11.6,
+            4.4,
+            12,
+            11.6
+          ],
+          "texture": "#dk_gold"
+        },
+        "down": {
+          "uv": [
+            11.6,
+            4.4,
+            12,
+            11.6
+          ],
+          "texture": "#dk_gold"
+        }
+      }
+    }
+  ]
+}

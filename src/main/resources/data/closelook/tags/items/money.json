@@ -1,0 +1,53 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "jackseconomy:check",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:thousand_dollar_bill",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:hundred_dollar_bill",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:fifty_dollar_bill",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:twenty_dollar_bill",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:ten_dollar_bill",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:five_dollar_bill",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:dollar_bill",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:quarter",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:dime",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:nickel",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:penny",
+      "required": false
+    }
+  ]
+}

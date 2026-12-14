@@ -54,6 +54,29 @@ public final class AdminGameTests {
     private AdminGameTests() {
     }
 
+    /** Nenhum item sem explicação, nenhum texto faltando, e a busca acha nos dois idiomas. */
+    @GameTest(template = EMPTY)
+    public static void guideCoversEveryItem(GameTestHelper helper) {
+        var topics = br.com.closelook.core.AdminGuide.topics();
+        for (var id : net.minecraftforge.registries.ForgeRegistries.ITEMS.getKeys()) {
+            if (!id.getNamespace().equals(CloseLook.MODID) && !id.getNamespace().equals(br.com.closelook.core.AdminGuide.BOB)) continue;
+            long n = topics.stream().filter(t -> t.covers(id)).count();
+            if (n != 1) helper.fail(id + " aparece em " + n + " assuntos do guia");
+        }
+        for (String lang : List.of("pt_br", "en_us"))
+            try (var in = AdminGameTests.class.getResourceAsStream("/assets/closelook/lang/" + lang + ".json")) {
+                var all = JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+                for (var t : topics) for (String part : List.of("", ".sub", ".text"))
+                    if (!all.has("closelook.guide." + t.id() + part)) helper.fail(lang + ": falta o texto de " + t.id() + part);
+            } catch (java.io.IOException e) {
+                helper.fail(e.toString());
+            }
+        var glass = topics.stream().filter(t -> t.id().equals("medicine")).findFirst().orElseThrow();
+        if (!br.com.closelook.core.AdminGuide.matches(glass, "comprimido") || !br.com.closelook.core.AdminGuide.matches(glass, "syringe")
+                || br.com.closelook.core.AdminGuide.matches(glass, "estante")) helper.fail("a busca do guia não acha pelo nome");
+        helper.succeed();
+    }
+
     private static void check(GameTestHelper h, boolean condition, String message) {
         if (!condition) h.fail(message);
     }

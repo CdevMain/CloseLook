@@ -1,6 +1,27 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "closelook:item/sample"
-  }
+    "layer0": "closelook:item/sample_with_vial",
+    "layer1": "closelook:item/sample_drop"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "closelook:sample": 0.25
+      },
+      "model": "closelook:item/sample_food"
+    },
+    {
+      "predicate": {
+        "closelook:sample": 0.5
+      },
+      "model": "closelook:item/sample_print"
+    },
+    {
+      "predicate": {
+        "closelook:sample": 1
+      },
+      "model": "closelook:item/sample_old"
+    }
+  ]
 }

@@ -1,0 +1,287 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "dk_navy": "closelook:block/dk_navy",
+    "dk_gold": "closelook:block/dk_gold",
+    "particle": "closelook:block/dk_navy"
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "from": [
+        7.6,
+        0,
+        7.6
+      ],
+      "to": [
+        8.4,
+        4.2,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            11.8,
+            8.4,
+            16.0
+          ],
+          "texture": "#dk_navy"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            11.8,
+            8.4,
+            16.0
+          ],
+          "texture": "#dk_navy"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            11.8,
+            8.4,
+            16.0
+          ],
+          "texture": "#dk_navy"
+        },
+        "west": {
+          "uv": [
+            7.6,
+            11.8,
+            8.4,
+            16.0
+          ],
+          "texture": "#dk_navy"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": "#dk_navy"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": "#dk_navy"
+        }
+      }
+    },
+    {
+      "name": "anel",
+      "from": [
+        7.55,
+        4.2,
+        7.55
+      ],
+      "to": [
+        8.45,
+        4.5,
+        8.45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.55,
+            11.5,
+            8.45,
+            11.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "east": {
+          "uv": [
+            7.55,
+            11.5,
+            8.45,
+            11.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "south": {
+          "uv": [
+            7.55,
+            11.5,
+            8.45,
+            11.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "west": {
+          "uv": [
+            7.55,
+            11.5,
+            8.45,
+            11.8
+          ],
+          "texture": "#dk_gold"
+        },
+        "up": {
+          "uv": [
+            7.55,
+            7.55,
+            8.45,
+            8.45
+          ],
+          "texture": "#dk_gold"
+        },
+        "down": {
+          "uv": [
+            7.55,
+            7.55,
+            8.45,
+            8.45
+          ],
+          "texture": "#dk_gold"
+        }
+      }
+    },
+    {
+      "name": "tampa",
+      "from": [
+        7.6,
+        4.5,
+        7.6
+      ],
+      "to": [
+        8.4,
+        6.9,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            9.1,
+            8.4,
+            11.5
+          ],
+          "texture": "#dk_navy"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            9.1,
+            8.4,
+            11.5
+          ],
+          "texture": "#dk_navy"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            9.1,
+            8.4,
+            11.5
+          ],
+          "texture": "#dk_navy"
+        },
+        "west": {
+          "uv": [
+            7.6,
+            9.1,
+            8.4,
+            11.5
+          ],
+          "texture": "#dk_navy"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": "#dk_navy"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": "#dk_navy"
+        }
+      }
+    },
+    {
+      "name": "clipe",
+      "from": [
+        7.85,
+        4.7,
+        7.4
+      ],
+      "to": [
+        8.15,
+        6.7,
+        7.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.85,
+            9.3,
+            8.15,
+            11.3
+          ],
+          "texture": "#dk_gold"
+        },
+        "east": {
+          "uv": [
+            8.4,
+            9.3,
+            8.6,
+            11.3
+          ],
+          "texture": "#dk_gold"
+        },
+        "south": {
+          "uv": [
+            7.85,
+            9.3,
+            8.15,
+            11.3
+          ],
+          "texture": "#dk_gold"
+        },
+        "west": {
+          "uv": [
+            7.4,
+            9.3,
+            7.6,
+            11.3
+          ],
+          "texture": "#dk_gold"
+        },
+        "up": {
+          "uv": [
+            7.85,
+            7.4,
+            8.15,
+            7.6
+          ],
+          "texture": "#dk_gold"
+        },
+        "down": {
+          "uv": [
+            7.85,
+            8.4,
+            8.15,
+            8.6
+          ],
+          "texture": "#dk_gold"
+        }
+      }
+    }
+  ]
+}

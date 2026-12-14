@@ -108,7 +108,11 @@ public final class Drink {
 
     /** Tempera a bebida do copo com o líquido do frasco (até {@link #MAX_ADDITIVES} líquidos diferentes). */
     public static SeasonResult season(ItemStack cup, ItemStack drink, String by) {
-        if (!filled(cup)) return SeasonResult.EMPTY_CUP;
+        return filled(cup) ? dose(cup, drink, by) : SeasonResult.EMPTY_CUP;
+    }
+
+    /** Põe o líquido neste item, seja copo com bebida ou a própria comida (o pão, a maçã...). */
+    public static SeasonResult dose(ItemStack cup, ItemStack drink, String by) {
         java.util.List<Additive> now = additives(cup);
         String key = Liquids.key(false, drink);
         for (Additive a : now) if (a.key().equals(key)) return SeasonResult.SAME;
@@ -136,18 +140,11 @@ public final class Drink {
             return;
         }
         if (drink.getItem() instanceof net.minecraft.world.item.PotionItem) {
-            for (net.minecraft.world.effect.MobEffectInstance e : net.minecraft.world.item.alchemy.PotionUtils.getMobEffects(drink)) {
-                var effect = e.getEffect();
-                if (effect == net.minecraft.world.effect.MobEffects.HARM) continue;
-                if (effect == net.minecraft.world.effect.MobEffects.WITHER)
-                    effect = net.minecraft.world.effect.MobEffects.POISON;
-                if (effect.isInstantenous()) effect.applyInstantenousEffect(p, p, p, e.getAmplifier(), 1.0);
-                else p.addEffect(new net.minecraft.world.effect.MobEffectInstance(effect, e.getDuration(), e.getAmplifier(),
-                        e.isAmbient(), e.isVisible()));
-            }
+            br.com.closelook.lab.Chemistry.apply(p, drink);
             return;
         }
         drink.copy().finishUsingItem(p.level(), p);
+        br.com.closelook.api.DrinkRules.notifyDrank(p, drink);
     }
 
     // ------------------------------------------------------------------ café

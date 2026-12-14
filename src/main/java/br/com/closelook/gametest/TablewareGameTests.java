@@ -146,9 +146,15 @@ public final class TablewareGameTests {
         check(h, Drink.filled(full) && Drink.contents(full).getItem() == bottle.getItem(), "copo de whisky servido");
         check(h, br.com.closelook.item.LiquorItem.doses(bottle) == 7 && bottle.getMaxStackSize() == 1, "garrafa aberta: 7 doses, não empilha");
         check(h, br.com.closelook.item.LiquorItem.pour(p, bottle, full).isEmpty(), "copo cheio não recebe dose");
-        // por enquanto sem efeito nenhum (os efeitos virão de um mod de efeitos)
-        DrinkwareItem.drink(p, full);
-        for (int i = 0; i < 5; i++) br.com.closelook.item.LiquorItem.drink(p, br.com.closelook.item.LiquorItem.Liquor.WHISKY);
+        // sem um mod de efeitos, bebida alcoólica não faz nada (com o Bob Effects, ver os testes dele)
+        var rules = br.com.closelook.api.DrinkRules.ACTIVE[0];
+        br.com.closelook.api.DrinkRules.ACTIVE[0] = null;
+        try {
+            DrinkwareItem.drink(p, full);
+            for (int i = 0; i < 5; i++) br.com.closelook.item.LiquorItem.drink(p, br.com.closelook.item.LiquorItem.Liquor.WHISKY);
+        } finally {
+            br.com.closelook.api.DrinkRules.ACTIVE[0] = rules;
+        }
         check(h, p.getActiveEffects().isEmpty(), "bebida alcoólica sem efeitos");
         check(h, Drink.dirty(full), "copo sujo depois de beber");
         // na mesa: copo vazio na mão recebe dose da garrafa; sentado bebe no gargalo

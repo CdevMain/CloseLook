@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "test_tube",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "vidro",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.45,
+        0.1,
+        7.45
+      ],
+      "to": [
+        8.55,
+        5.6,
+        8.55
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.45,
+            10.4,
+            8.55,
+            15.9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7.45,
+            10.4,
+            8.55,
+            15.9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.45,
+            10.4,
+            8.55,
+            15.9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7.45,
+            10.4,
+            8.55,
+            15.9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.45,
+            7.45,
+            8.55,
+            8.55
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.45,
+            7.45,
+            8.55,
+            8.55
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5e07f377-7dfb-5cdf-a3cd-2d2bc4fd13f6"
+    },
+    {
+      "name": "fundo",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.6,
+        0,
+        7.6
+      ],
+      "to": [
+        8.4,
+        0.1,
+        8.4
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            15.9,
+            8.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7.6,
+            15.9,
+            8.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.6,
+            15.9,
+            8.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7.6,
+            15.9,
+            8.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b9e0b676-5965-5a0e-99f1-9bd7b8bcdb08"
+    },
+    {
+      "name": "borda",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.3,
+        5.6,
+        7.3
+      ],
+      "to": [
+        8.7,
+        5.95,
+        8.7
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.3,
+            10.05,
+            8.7,
+            10.4
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7.3,
+            10.05,
+            8.7,
+            10.4
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.3,
+            10.05,
+            8.7,
+            10.4
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7.3,
+            10.05,
+            8.7,
+            10.4
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.3,
+            7.3,
+            8.7,
+            8.7
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.3,
+            7.3,
+            8.7,
+            8.7
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1cbe4ba6-59bc-5372-865a-501ed770ee60"
+    }
+  ],
+  "outliner": [
+    "5e07f377-7dfb-5cdf-a3cd-2d2bc4fd13f6",
+    "b9e0b676-5965-5a0e-99f1-9bd7b8bcdb08",
+    "1cbe4ba6-59bc-5372-865a-501ed770ee60"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "lb_vessel.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "lb_vessel",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "df1a32e8-ab8c-5653-afc1-7e5840a2caa1",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/lb_vessel.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAVElEQVR4nGP88OffKgY8gIuZ8ca3v/81cMmz/Pn3782rT99wGqIizOv07MOXadjkxPi4wpgYKARMI8CAO28/7xtYF6gI8zoNrAsIAaYRYMAdWqcDADQ5GvqQnf9cAAAAAElFTkSuQmCC"
+    }
+  ]
+}

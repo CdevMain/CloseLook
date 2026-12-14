@@ -21,10 +21,13 @@ public class MagnifierItem extends Item {
     }
 
     public static boolean has(Player p) {
-        if (p == null) return false;
-        var inv = p.getInventory();
-        for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i).getItem() instanceof MagnifierItem) return true;
-        return false;
+        return br.com.closelook.core.DeskTools.has(p, s -> s.getItem() instanceof MagnifierItem);
+    }
+
+    /** Agachado, clique em cima de uma mesa: deixa a lupa ali (continua valendo para quem lê por perto). */
+    @Override
+    public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext ctx) {
+        return br.com.closelook.entity.PlacedCassetteEntity.place(ctx);
     }
 
     @Override

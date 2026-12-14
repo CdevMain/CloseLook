@@ -60,6 +60,8 @@ public final class ImageTransfer {
     public static void clear() {
         UPLOADS.clear();
         OUTBOX.clear();
+        LOGGED.clear();
+        Markers.clear();
     }
 
     /** Chamado a cada tick do servidor: envia os próximos pedaços de imagem de cada jogador. */
@@ -180,6 +182,7 @@ public final class ImageTransfer {
         long now = System.currentTimeMillis();
         Long last = LOGGED.get(key);
         if (last != null && now - last < 20_000) return false;
+        if (LOGGED.size() > 2000) LOGGED.clear();
         LOGGED.put(key, now);
         return true;
     }
@@ -188,11 +191,20 @@ public final class ImageTransfer {
         if (logOnce("req" + hash))
             CloseLook.LOGGER.info("Close Look: pedido da imagem {} por {} (contexto {})", hash, player.getGameProfile().getName(),
                     ctx == null ? "nenhum" : ctx.kind());
+        var books = br.com.closelook.book.BookStorage.get(player.server);
+        if (books.hasImage(hash)) {
+            try {
+                enqueue(player.getUUID(), hash, books.image(hash), 0, 0);
+                return;
+            } catch (IOException e) {
+                CloseLook.LOGGER.warn("Close Look: imagem de livro {} não pôde ser lida", hash, e);
+            }
+        }
         DocumentStorage docs = DocumentStorage.get(player.server);
         ImageInfo info = docs.image(hash);
         boolean allowed;
         try {
-            allowed = allowed(player, hash, ctx);
+            allowed = info != null && Markers.has(hash) || allowed(player, hash, ctx);
         } catch (RuntimeException e) {
             // Nunca deixar o cliente esperando para sempre: falha vira "✕" e fica no log.
             CloseLook.LOGGER.warn("Close Look: falha ao autorizar imagem {}", hash, e);

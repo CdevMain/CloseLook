@@ -137,7 +137,7 @@ public final class DocumentService {
                 pages, acc.edit(), ctx, revs, lineage, shownRevision, mode, source,
                 ctx.kind() == DocContext.Kind.WORLD && viewer != null && WorldDocuments.canTake(server, ctx, viewer, d),
                 (d.isOfficial() ? DocumentView.OFFICIAL : 0) | (d.isEditLocked() ? DocumentView.EDIT_LOCKED : 0)
-                        | (d.isArchived() ? DocumentView.ARCHIVED : 0));
+                        | (d.isArchived() ? DocumentView.ARCHIVED : 0), shownRevision > 0 ? List.of() : List.copyOf(d.attachments()));
     }
 
     /** Cópia pendente (vinda da mesa de trabalho) ganha identidade própria. */
@@ -219,6 +219,90 @@ public final class DocumentService {
         if (!player.getInventory().add(item)) player.drop(item, false);
         player.displayClientMessage(Component.translatable("closelook.document.note_taken"), true);
         reply(player, ctx, r.source());
+    }
+
+    /** O papel está com o jogador (na mão ou no inventário), não só à vista. */
+    private static boolean holding(DocContext ctx) {
+        return ctx.kind() == DocContext.Kind.ITEM || ctx.kind() == DocContext.Kind.LETTER;
+    }
+
+    /** Arranca a página (ou corta, com tesoura ao alcance) e entrega a folha solta. */
+    public static void tearPage(ServerPlayer player, DocContext ctx, int page, int revision) {
+        DocumentStorage docs = DocumentStorage.get(player.server);
+        SharingManager.Actor actor = SharingManager.Actor.of(InvestigationStorage.get(player.server), player);
+        boolean cut = DeskTools.hasScissors(player);
+        DocumentManager.NoteResult r = DocumentManager.tearPage(docs, DocumentManager.maxDocuments(), DocumentAccess.resolve(player, ctx), actor,
+                page, revision, holding(ctx), cut);
+        if (r.ok()) BookService.give(player, r.note(), cut);
+        reply(player, ctx, r.source());
+    }
+
+    /** Prende ao papel a amostra (ou lâmina) do slot; até {@link Document#MAX_ATTACHMENTS} por papel. */
+    public static void attachSample(ServerPlayer player, DocContext ctx, int slot) {
+        DocAccess acc = DocumentAccess.resolve(player, ctx);
+        ItemStack s = DocumentAccess.stackAt(player, slot);
+        if (!canAttach(player, ctx, acc) || acc.document().attachments().size() >= Document.MAX_ATTACHMENTS || !br.com.closelook.lab.Lab.attachable(s)) {
+            reply(player, ctx, DocResult.fail(BoardStatus.INVALID));
+            return;
+        }
+        acc.document().attachments().add(s.split(1).save(new net.minecraft.nbt.CompoundTag()));
+        DocumentStorage.get(player.server).put(acc.document());
+        changed(player.server, acc.document(), player.getUUID());
+    }
+
+    /** Solta a amostra presa e devolve ao jogador. */
+    public static void detachSample(ServerPlayer player, DocContext ctx, int index) {
+        DocAccess acc = DocumentAccess.resolve(player, ctx);
+        if (!canAttach(player, ctx, acc) || index < 0 || index >= acc.document().attachments().size()) {
+            reply(player, ctx, DocResult.fail(BoardStatus.NO_PERMISSION));
+            return;
+        }
+        ItemStack s = ItemStack.of(acc.document().attachments().remove(index));
+        DocumentStorage.get(player.server).put(acc.document());
+        if (!s.isEmpty() && !player.getInventory().add(s)) player.drop(s, false);
+        changed(player.server, acc.document(), player.getUUID());
+    }
+
+    /**
+     * Risca a página. Vale para qualquer papel, nota, laudo ou fichário (fotografias não) de quem está com ele na mão ou
+     * pode editar, com a ferramenta no inventário ou na mesa. Não cria revisão: o risco é de quem lê, não do texto.
+     */
+    public static void stroke(ServerPlayer player, DocContext ctx, int page, br.com.closelook.document.PageStroke s) {
+        DocAccess acc = DocumentAccess.resolve(player, ctx);
+        if (!canAttach(player, ctx, acc) || acc.document().type() == br.com.closelook.document.DocumentType.PHOTO
+                || page < 0 || page >= acc.document().pages().size()) return;
+        if (!DeskTools.hasTool(player, s.tool())) {
+            player.displayClientMessage(Component.translatable("closelook.book.no_tool"), true);
+            return;
+        }
+        var type = acc.document().type();
+        var p = acc.document().pages().get(page);
+        s = s.clean(type.pageWidth(), type.pageHeight());
+        if (s == null || p.strokes.size() >= br.com.closelook.document.PageStroke.MAX_PER_PAGE) return;
+        List<br.com.closelook.document.PageStroke> all = new ArrayList<>(p.strokes);
+        all.add(s);
+        strokes(player, acc, p, all);
+    }
+
+    public static void eraseStroke(ServerPlayer player, DocContext ctx, int page, int index) {
+        DocAccess acc = DocumentAccess.resolve(player, ctx);
+        if (!canAttach(player, ctx, acc) || page < 0 || page >= acc.document().pages().size()) return;
+        var p = acc.document().pages().get(page);
+        if (index < 0 || index >= p.strokes.size()) return;
+        List<br.com.closelook.document.PageStroke> all = new ArrayList<>(p.strokes);
+        all.remove(index);
+        strokes(player, acc, p, all);
+    }
+
+    private static void strokes(ServerPlayer player, DocAccess acc, br.com.closelook.document.DocumentPage p, List<br.com.closelook.document.PageStroke> all) {
+        p.strokes = List.copyOf(all);
+        DocumentStorage.get(player.server).put(acc.document());
+        changed(player.server, acc.document(), player.getUUID());
+    }
+
+    private static boolean canAttach(ServerPlayer player, DocContext ctx, DocAccess acc) {
+        SharingManager.Actor actor = SharingManager.Actor.of(InvestigationStorage.get(player.server), player);
+        return acc.read() && acc.document() != null && !actor.editLocked() && (holding(ctx) || acc.edit());
     }
 
     /** Coloca no grupo a nota pequena do slot {@code invSlot}; o item é consumido. */

@@ -68,14 +68,16 @@ public class StampItem extends Item {
     @Nullable
     public static StampDesign held(ServerPlayer player, @Nullable UUID id) {
         if (id == null) return null;
-        Inventory inv = player.getInventory();
-        for (int i = 0; i < inv.getContainerSize(); i++) {
-            ItemStack s = inv.getItem(i);
-            if (s.getItem() instanceof StampItem) {
-                StampDesign d = StampDesign.of(s);
-                if (d != null && d.id().equals(id)) return d;
-            }
+        for (ItemStack s : br.com.closelook.core.DeskTools.all(player, x -> x.getItem() instanceof StampItem)) {
+            StampDesign d = StampDesign.of(s);
+            if (d != null && d.id().equals(id)) return d;
         }
         return null;
+    }
+
+    /** Agachado, clique em cima de uma mesa: deixa o carimbo ali. */
+    @Override
+    public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext ctx) {
+        return br.com.closelook.entity.PlacedCassetteEntity.place(ctx);
     }
 }

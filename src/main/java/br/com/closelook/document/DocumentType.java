@@ -17,7 +17,9 @@ public enum DocumentType {
     /** Transcrição: papel branco com linhas azuis, escrita à mão (ex.: transcrever uma fita cassete). */
     TRANSCRIPTION(ElementType.PAGE, 192, 256, DocumentRules.MAX_PAGES, true),
     /** Laudo do analisador de laboratório: papel timbrado próprio; só o laboratório (ou a administração) cria. */
-    LAB_REPORT(ElementType.DOCUMENT, 192, 256, 1, false);
+    LAB_REPORT(ElementType.DOCUMENT, 192, 256, 1, false),
+    /** Folha arrancada (ou cortada) de um livro importado: guarda a página como ela estava no livro. */
+    BOOK_PAGE(ElementType.PAGE, 192, 256, 1, false);
 
     private final ElementType elementType;
     private final int pageWidth, pageHeight, maxPages;
@@ -39,8 +41,8 @@ public enum DocumentType {
     /** Texto novo nasce com aparência manuscrita. */
     public boolean handwritten() { return handwritten; }
     public boolean isNotes() { return this == SMALL_NOTE; }
-    /** Aparece na lista de papéis que um jogador cria (o laudo só sai do analisador). */
-    public boolean creatable() { return this != LAB_REPORT; }
+    /** Aparece na lista de papéis que um jogador cria (o laudo só sai do analisador; a folha, de um livro). */
+    public boolean creatable() { return this != LAB_REPORT && this != BOOK_PAGE; }
 
     public String key() {
         return name().toLowerCase();

@@ -28,12 +28,12 @@ final class VoicePlayback implements VoiceBridge.Backend {
     }
 
     @Override
-    public VoiceBridge.Playback play(ServerLevel level, BlockPos pos, Recording rec, int fromMs, int toMs, Runnable onEnd) {
+    public VoiceBridge.Playback play(ServerLevel level, net.minecraft.world.phys.Vec3 at, Recording rec, int fromMs, int toMs, Runnable onEnd) {
         LocationalAudioChannel channel = api.createLocationalAudioChannel(UUID.randomUUID(), api.fromServerLevel(level),
-                api.createPosition(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5));
+                api.createPosition(at.x, at.y, at.z));
         if (channel == null) return null;
         channel.setDistance((float) api.getVoiceChatDistance());
-        Mixer mixer = new Mixer(rec.snapshot(), fromMs, toMs);
+        Mixer mixer = new Mixer(rec.snapshot(), fromMs, toMs, level.dimension(), at, rec.speakers(), api.getVoiceChatDistance());
         OpusEncoder encoder = api.createEncoder();
         AudioPlayer player = api.createAudioPlayer(channel, encoder, mixer);
         player.setOnStopped(() -> {
@@ -42,7 +42,18 @@ final class VoicePlayback implements VoiceBridge.Backend {
             onEnd.run();
         });
         player.startPlaying();
-        return player::stopPlaying;
+        return new VoiceBridge.Playback() {
+            @Override
+            public void stop() {
+                player.stopPlaying();
+            }
+
+            @Override
+            public void move(net.minecraft.world.phys.Vec3 to) {
+                mixer.at = to;
+                channel.updateLocation(api.createPosition(to.x, to.y, to.z));
+            }
+        };
     }
 
     /**
@@ -60,7 +71,20 @@ final class VoicePlayback implements VoiceBridge.Backend {
         private int index;
         private int t;
 
-        Mixer(Recording.Frame[] frames, int fromMs, int toMs) {
+        private final net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension;
+        private volatile net.minecraft.world.phys.Vec3 at;
+        private final UUID[] voices;
+        private final double range;
+
+        Mixer(Recording.Frame[] frames, int fromMs, int toMs, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension,
+              net.minecraft.world.phys.Vec3 at, java.util.List<UUID> speakers, double range) {
+            this.dimension = dimension;
+            this.at = at;
+            this.range = range;
+            // na fita que grava esta, cada voz vinda daqui é uma fonte própria (não se mistura com a pessoa falando ao vivo)
+            voices = new UUID[speakers.size()];
+            for (int i = 0; i < voices.length; i++)
+                voices[i] = UUID.nameUUIDFromBytes((at + "|" + speakers.get(i)).getBytes(java.nio.charset.StandardCharsets.UTF_8));
             this.frames = frames;
             this.t = fromMs;
             this.toMs = toMs;
@@ -81,6 +105,9 @@ final class VoicePlayback implements VoiceBridge.Backend {
             for (var e : queues.entrySet()) {
                 Recording.Frame f = e.getValue().pollFirst();
                 if (f == null) continue;
+                // um gravador perto, gravando, também ouve esta fita
+                if (br.com.closelook.audio.RecorderSessions.active() > 0 && f.speaker() < voices.length)
+                    br.com.closelook.audio.RecorderSessions.capture(dimension, at, voices[f.speaker()], f.opus(), range, f.gain() / 255f);
                 OpusDecoder dec = decoders.computeIfAbsent(e.getKey(), k -> api.createDecoder());
                 short[] pcm;
                 try {

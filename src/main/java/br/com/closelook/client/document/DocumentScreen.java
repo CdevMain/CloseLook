@@ -274,6 +274,12 @@ public class DocumentScreen extends Screen implements BoardChild {
             addRenderableWidget(b);
             y += 21;
         }
+        if (canTear()) {
+            addTearButton(rx, y, bw);
+            y += 21;
+        }
+        y = addSampleButton(rx, y, bw);
+        y = addStrokeTools(rx, y);
         addMagnifierButtons(rx, Math.max(y + 4, height - 74), bw);
         addRenderableWidget(br.com.closelook.client.screen.CloseLookButton.builder(Component.translatable("closelook.button.back"), b -> onClose())
                 .bounds(rx, height - 26, bw, 20).build());
@@ -312,6 +318,13 @@ public class DocumentScreen extends Screen implements BoardChild {
             rebuildWidgets();
         }).bounds(width - bw - 6, 6, bw, 18).build());
         addMagnifierButtons(6, 6, 80);
+        int ty = 50;
+        if (canTear()) {
+            addTearButton(6, ty, 80);
+            ty += 21;
+        }
+        ty = addSampleButton(6, ty, 80);
+        addStrokeTools(6, ty + 2);
         int pages = shown().pages().size();
         if (pages > 1) {
             int cx = width / 2;
@@ -326,6 +339,114 @@ public class DocumentScreen extends Screen implements BoardChild {
         }
     }
 
+    /** Arrancar folha: em qualquer papel com mais de uma página, para quem está com ele (ou pode editar). */
+    private boolean canTear() {
+        if (revision != null || current.pages().size() < 2 || (current.flags() & (DocumentView.EDIT_LOCKED | DocumentView.ARCHIVED)) != 0) return false;
+        return holding() || current.canEdit();
+    }
+
+    private boolean holding() {
+        var k = ctx().kind();
+        return k == DocContext.Kind.ITEM || k == DocContext.Kind.LETTER;
+    }
+
+    private void addTearButton(int x, int y, int w) {
+        boolean cut = br.com.closelook.core.DeskTools.hasScissors(minecraft.player);
+        addRenderableWidget(br.com.closelook.client.screen.CloseLookButton.builder(Component.translatable(cut ? "closelook.button.cut_page"
+                : "closelook.button.tear_page"), b -> minecraft.setScreen(new ConfirmScreen(ok -> {
+            minecraft.setScreen(this);
+            if (ok) send(C2SDocumentOp.pageOp(ctx(), C2SDocumentOp.Op.TEAR_PAGE, page, current.revision(), 0));
+        }, Component.translatable(cut ? "closelook.page.cut_confirm" : "closelook.page.tear_confirm", page + 1),
+                Component.translatable("closelook.page.confirm_note")))).bounds(x, y, w, 18).build());
+    }
+
+    /** Prender uma amostra do inventário ao papel (para soltar, clica-se na própria amostra). */
+    private int addSampleButton(int x, int y, int w) {
+        if (revision != null || !holding() && !current.canEdit()) return y;
+        if (current.attachments().size() >= br.com.closelook.document.Document.MAX_ATTACHMENTS) return y;
+        boolean any = false;
+        for (ItemStack s : minecraft.player.getInventory().items) if (br.com.closelook.lab.Lab.attachable(s)) any = true;
+        if (!any) return y;
+        addRenderableWidget(br.com.closelook.client.screen.CloseLookButton.builder(Component.translatable("closelook.button.attach_sample"), b ->
+                minecraft.setScreen(new SlotPickScreen(this, Component.translatable("closelook.button.attach_sample"),
+                        Component.translatable("closelook.sample.attach_hint"), br.com.closelook.lab.Lab::attachable,
+                        slot -> send(C2SDocumentOp.attachSample(ctx(), slot))))).bounds(x, y, w, 18).build());
+        return y + 21;
+    }
+
+    /** Lápis, caneta e marca-texto. */
+    private final StrokeTools strokes = new StrokeTools();
+    private String strokeTools = "";
+
+    private boolean canStroke() {
+        return revision == null && current.type() != DocumentType.PHOTO && !current.pages().isEmpty() && (holding() || current.canEdit());
+    }
+
+    private int addStrokeTools(int x, int y) {
+        strokeTools = StrokeTools.available();
+        if (canStroke()) return strokes.init(x, y, this::addRenderableWidget, this::rebuildWidgets);
+        strokes.none();
+        return y;
+    }
+
+    /** Ponto da tela na página aberta. */
+    private float[] onPage(double mx, double my) {
+        int[] r = pageRect(shown().type());
+        float s = r[2] / (float) shown().type().pageWidth();
+        return new float[]{(float) (mx - r[0]) / s, (float) (my - r[1]) / s};
+    }
+
+    private boolean overPage(double mx, double my) {
+        int[] r = pageRect(shown().type());
+        return CloseLookUi.inside(mx, my, r[0], r[1], r[2], r[3]);
+    }
+
+    private boolean pressStroke(double mx, double my, int button) {
+        if (!canStroke() || !strokes.active()) return false;
+        if (!zoomed && strokes.clickSwatch(mx, my)) return true;
+        if (!overPage(mx, my)) return false;
+        float[] p = onPage(mx, my);
+        return strokes.press(current.pages().get(page), p[0], p[1], button, i -> send(C2SDocumentOp.eraseStroke(ctx(), page, i)));
+    }
+
+    @Override
+    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+        float[] p = onPage(mx, my);
+        return button == 0 && strokes.drag(p[0], p[1]) || super.mouseDragged(mx, my, button, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(double mx, double my, int button) {
+        var s = button == 0 ? strokes.release() : null;
+        if (s == null) return super.mouseReleased(mx, my, button);
+        strokes.sound();
+        // aparece na hora; o servidor confirma logo em seguida
+        DocumentPage p = current.pages().get(page);
+        List<br.com.closelook.document.PageStroke> all = new ArrayList<>(p.strokes);
+        all.add(s);
+        p.strokes = all;
+        send(C2SDocumentOp.stroke(ctx(), page, s));
+        return true;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!StrokeTools.available().equals(strokeTools)) rebuildWidgets();
+    }
+
+    /** As amostras presas, empilhadas no canto de baixo da folha e saindo um pouco dela. */
+    private final PinnedSamples samples = new PinnedSamples();
+    private int mouseX, mouseY;
+
+    private boolean canDetach() {
+        return revision == null && !zoomed && (holding() || current.canEdit());
+    }
+
+    private void renderSample(GuiGraphics g, DocumentView v, int[] r) {
+        samples.render(g, font, v.attachments(), r, mouseX, mouseY, canDetach());
+    }
+
     private boolean validTarget(ItemStack stack) {
         UUID id = DocumentItem.documentId(stack);
         DocumentType t = DocumentItem.cachedType(stack);
@@ -334,6 +455,8 @@ public class DocumentScreen extends Screen implements BoardChild {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
+        mouseX = mx;
+        mouseY = my;
         g.fill(0, 0, width, height, 0xE0141210);
         DocumentView v = shown();
         if (reading) {
@@ -392,9 +515,16 @@ public class DocumentScreen extends Screen implements BoardChild {
         g.pose().translate(r[0], r[1], 0);
         g.pose().scale(s, s, 1);
         DocumentRenderer.drawPage(g, v.type(), v.pages().get(page), ctx());
+        if (revision == null) {
+            com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+            strokes.preview(g);
+            g.flush();
+        }
         g.pose().popPose();
         g.disableScissor();
+        if (revision == null && !zoomed) strokes.swatches(g, mouseX, mouseY);
         renderLetter(g, v, r);
+        renderSample(g, v, r);
     }
 
     /** Papel aberto de uma carta: a cartinha aberta fica ao lado da folha. */
@@ -442,8 +572,9 @@ public class DocumentScreen extends Screen implements BoardChild {
             g.pose().popPose();
         });
         // Lupa sobre uma digital com o coletor na mão: dá para coletar a amostra.
-        if (printAt(v, mx, my) != null)
-            g.renderTooltip(font, Component.translatable("closelook.print.can_sample"), mx + 12, my - 14);
+        DocumentLayer found = printAt(v, mx, my);
+        if (found != null) g.renderTooltip(font, Component.translatable(found.sprite.dry() ? "closelook.print.can_sample.dry"
+                : found.sprite.blood() ? "closelook.print.can_sample.blood" : "closelook.print.can_sample"), mx + 12, my - 14);
     }
 
     /** Digital sob o cursor (com a lente ligada e o coletor na mão); nulo se não houver. */
@@ -457,7 +588,7 @@ public class DocumentScreen extends Screen implements BoardChild {
         DocumentPage p = v.pages().get(page);
         for (int i = p.layers.size() - 1; i >= 0; i--) {
             DocumentLayer l = p.layers.get(i);
-            if (l.kind != DocumentLayer.Kind.SPRITE || l.sprite != br.com.closelook.document.DocumentSprite.FINGERPRINT || !l.printReal) continue;
+            if (l.kind != DocumentLayer.Kind.SPRITE || l.sprite == null || !l.sprite.evidence() || !l.printReal) continue;
             float[] sz = DocumentRenderer.size(font, p, l);
             float x0 = DocumentRenderer.originX(p, l) + l.x, y0 = DocumentRenderer.originY(p, l) + l.y;
             if (px >= x0 && px < x0 + sz[0] * l.scale && py >= y0 && py < y0 + sz[1] * l.scale) return l;
@@ -550,10 +681,14 @@ public class DocumentScreen extends Screen implements BoardChild {
             if (hit) return true;
         }
         if (zoomed) {
+            if (pressStroke(mx, my, button)) return true;
             zoomed = false;
             return true;
         }
         if (super.mouseClicked(mx, my, button)) return true;
+        if (button == 0 && samples.click(mx, my, shown().attachments().size(), canDetach(), i -> send(C2SDocumentOp.pageOp(ctx(), C2SDocumentOp.Op.DETACH_SAMPLE, i, -1, 0))))
+            return true;
+        if (pressStroke(mx, my, button)) return true;
         DocumentLayer print = button == 0 ? printAt(shown(), mx, my) : null;
         if (print != null) {
             br.com.closelook.network.NetworkHandler.sendToServer(new br.com.closelook.network.packets.C2SSampleFingerprint(ctx(), page, print.id));

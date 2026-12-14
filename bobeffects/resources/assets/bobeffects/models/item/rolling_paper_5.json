@@ -1,0 +1,271 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "joint_filling": "bobeffects:item/joint_filling",
+    "joint_paper": "bobeffects:item/joint_paper",
+    "joint_tip": "bobeffects:item/joint_tip",
+    "particle": "bobeffects:item/joint_paper"
+  },
+  "elements": [
+    {
+      "name": "rolo",
+      "from": [
+        7.5,
+        7.9,
+        3
+      ],
+      "to": [
+        8.5,
+        8.9,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            7.1,
+            8.5,
+            8.1
+          ],
+          "texture": "#joint_filling"
+        },
+        "east": {
+          "uv": [
+            3,
+            7.1,
+            13,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            7.1,
+            8.5,
+            8.1
+          ],
+          "texture": "#joint_filling"
+        },
+        "west": {
+          "uv": [
+            3,
+            7.1,
+            13,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            3,
+            8.5,
+            13
+          ],
+          "texture": "#joint_paper"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            3,
+            8.5,
+            13
+          ],
+          "texture": "#joint_paper"
+        }
+      }
+    },
+    {
+      "name": "cola",
+      "from": [
+        7.6,
+        8.9,
+        3.2
+      ],
+      "to": [
+        8.3,
+        8.96,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.7,
+            7.04,
+            8.4,
+            7.1
+          ],
+          "texture": "#joint_tip"
+        },
+        "east": {
+          "uv": [
+            3.2,
+            7.04,
+            12.8,
+            7.1
+          ],
+          "texture": "#joint_tip"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            7.04,
+            8.3,
+            7.1
+          ],
+          "texture": "#joint_tip"
+        },
+        "west": {
+          "uv": [
+            3.2,
+            7.04,
+            12.8,
+            7.1
+          ],
+          "texture": "#joint_tip"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            3.2,
+            8.3,
+            12.8
+          ],
+          "texture": "#joint_tip"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            3.2,
+            8.3,
+            12.8
+          ],
+          "texture": "#joint_tip"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -6
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

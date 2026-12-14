@@ -1,0 +1,343 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "gas_hose",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "saida",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        3.4,
+        5.05,
+        7.8
+      ],
+      "to": [
+        4.5,
+        5.45,
+        8.2
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.5,
+            10.55,
+            12.6,
+            10.95
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7.8,
+            10.55,
+            8.2,
+            10.95
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3.4,
+            10.55,
+            4.5,
+            10.95
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7.8,
+            10.55,
+            8.2,
+            10.95
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            3.4,
+            7.8,
+            4.5,
+            8.2
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3.4,
+            7.8,
+            4.5,
+            8.2
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "fca356b4-ebf0-5245-8a1f-bd23ab7812f8"
+    },
+    {
+      "name": "desce",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        4.5,
+        1.05,
+        7.8
+      ],
+      "to": [
+        4.9,
+        5.45,
+        8.2
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.1,
+            10.55,
+            11.5,
+            14.95
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7.8,
+            10.55,
+            8.2,
+            14.95
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.5,
+            10.55,
+            4.9,
+            14.95
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7.8,
+            10.55,
+            8.2,
+            14.95
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.5,
+            7.8,
+            4.9,
+            8.2
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.5,
+            7.8,
+            4.9,
+            8.2
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "49c2e775-84eb-58b4-be5c-3e563858e9c3"
+    },
+    {
+      "name": "bico",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        4.3,
+        0.95,
+        7.7
+      ],
+      "to": [
+        5.0,
+        1.55,
+        8.3
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.0,
+            14.45,
+            11.7,
+            15.05
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            7.7,
+            14.45,
+            8.3,
+            15.05
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            4.3,
+            14.45,
+            5.0,
+            15.05
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            7.7,
+            14.45,
+            8.3,
+            15.05
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            4.3,
+            7.7,
+            5.0,
+            8.3
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            4.3,
+            7.7,
+            5.0,
+            8.3
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "1f5bc46a-efae-5dbe-9565-962c32566a8d"
+    }
+  ],
+  "outliner": [
+    "fca356b4-ebf0-5245-8a1f-bd23ab7812f8",
+    "49c2e775-84eb-58b4-be5c-3e563858e9c3",
+    "1f5bc46a-efae-5dbe-9565-962c32566a8d"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "gs_hose.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "gs_hose",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "e2085268-9032-5d75-8ea7-95b0868a4e59",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/gs_hose.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABVUlEQVR4nF2TC47DMAhEMfn0NpX2/idb23GqN8tE1SJFxQaGYUzbz/t9z+uKzIw5Z2zbFvd963xdVxzHoXt8Yvu+K8631op91WGMoSDJr9crsNaakojj+wwYv+d5xk4hRkcncUe3VvecAaWI+AGLapBQxAhisDAQo6kB/pxi0ntXMYafJGJ0gJpBSN4y5Qfzli4eQ8XEW2uiq6S19In+v3FItnjKL9ZpkX571+VZI3l2nz2/GFUcP612q4urtAAUfXq9js3Az3mM8YdWNDEomplAetfZhX4hvUJESDxU1kUtkJg9feJpYJAxp/zkEoUpppAAlDUzsVoYnpQ4+dnaI2ZKiFJc61pdCLqbkxlHK1wNYZ1+Gs8PiMSsMTw7BeR50fhVc6iBbADoMjvrKsHq/U3fYADDYIe+BZQ4X0oD5lfy8nwvlEQ3tad76eEuLoap8/yPBPQDJNkz40N7/GoAAAAASUVORK5CYII="
+    },
+    {
+      "path": "",
+      "name": "gs_metal.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "gs_metal",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "d866d1e5-5951-578c-8a37-5bd5af681cc7",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/gs_metal.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACGklEQVR4nD1TWZbbMAyDZHnP2Elv3iP0q6fr1Psiy1IfkM7kI89OQBAEQfP71890nh7GGKSU8Hi0uO8b1lrs+46+7/D5d0RZFLiuC3Vd4TxPAAZAggshoOseCOEWYJ4XFff9B6xtsK4bfjw7hPtGjBF57mAMsCybcC7GhH0/xUr2sizgnEOKCfcd9U5yY40KkQBrM7RtjTzPYQW4A9q20Qj8HMeJ03ss66quMZHsFtm8rJimGWxMnOVXW5PNCXycp6Sx+7PvcRwe1hqBc+fgXIamqUWQZRaWs7J4mhdJbZsaTVMhpQjvvVQRXBQFtv2QbKqhX/zd0f3TX2ib5s1ojAyryhJXCIgpfrs/TjOyLENdVSiKiP04YLdtl6x9PzCMM4ZplnyOIpOMVdE4zhphWTfYzGpb8Y5w7MQtcM7Xo4O/Lm2BXekF1eQxoihyqXj7c+uZOEe3Jd06+MvDX0GK6McwjALyQzXxP9EwTjAw2oqlgVqHtaiqCtcVsG67wkW3ScCOX0mdpkWp5P98d+u6i5kvBHJO5oKGNXWtUaiGW0JKKmSMWVcxdM9nB94ClRBIWV35wJ/PQaNQUVWV3znx2lgtRS53sPO8qjO3wW585n0wtXT+7UdQR91LCDhOr0zvHJ2msJDAdya85vyKNcNCBZROBX33oRUzWDTS8doIMMbCOYMiRs2owwEPhxsyUsiwbduh6PMmXq8e/wA3o4XyAtp7qwAAAABJRU5ErkJggg=="
+    }
+  ]
+}

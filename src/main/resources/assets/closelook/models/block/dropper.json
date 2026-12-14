@@ -1,0 +1,289 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "lb_vessel": "closelook:block/lb_vessel",
+    "lb_black": "closelook:block/lb_black",
+    "lb_rubber": "closelook:block/lb_rubber",
+    "particle": "closelook:block/lb_vessel"
+  },
+  "elements": [
+    {
+      "name": "ponta",
+      "from": [
+        7.85,
+        0,
+        7.85
+      ],
+      "to": [
+        8.15,
+        1.2,
+        8.15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.85,
+            14.8,
+            8.15,
+            16.0
+          ],
+          "texture": "#lb_vessel"
+        },
+        "east": {
+          "uv": [
+            7.85,
+            14.8,
+            8.15,
+            16.0
+          ],
+          "texture": "#lb_vessel"
+        },
+        "south": {
+          "uv": [
+            7.85,
+            14.8,
+            8.15,
+            16.0
+          ],
+          "texture": "#lb_vessel"
+        },
+        "west": {
+          "uv": [
+            7.85,
+            14.8,
+            8.15,
+            16.0
+          ],
+          "texture": "#lb_vessel"
+        },
+        "up": {
+          "uv": [
+            7.85,
+            7.85,
+            8.15,
+            8.15
+          ],
+          "texture": "#lb_vessel"
+        },
+        "down": {
+          "uv": [
+            7.85,
+            7.85,
+            8.15,
+            8.15
+          ],
+          "texture": "#lb_vessel"
+        }
+      }
+    },
+    {
+      "name": "vidro",
+      "from": [
+        7.62,
+        1.2,
+        7.62
+      ],
+      "to": [
+        8.38,
+        4,
+        8.38
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.62,
+            12,
+            8.38,
+            14.8
+          ],
+          "texture": "#lb_vessel"
+        },
+        "east": {
+          "uv": [
+            7.62,
+            12,
+            8.38,
+            14.8
+          ],
+          "texture": "#lb_vessel"
+        },
+        "south": {
+          "uv": [
+            7.62,
+            12,
+            8.38,
+            14.8
+          ],
+          "texture": "#lb_vessel"
+        },
+        "west": {
+          "uv": [
+            7.62,
+            12,
+            8.38,
+            14.8
+          ],
+          "texture": "#lb_vessel"
+        },
+        "up": {
+          "uv": [
+            7.62,
+            7.62,
+            8.38,
+            8.38
+          ],
+          "texture": "#lb_vessel"
+        },
+        "down": {
+          "uv": [
+            7.62,
+            7.62,
+            8.38,
+            8.38
+          ],
+          "texture": "#lb_vessel"
+        }
+      }
+    },
+    {
+      "name": "gola",
+      "from": [
+        7.5,
+        4,
+        7.5
+      ],
+      "to": [
+        8.5,
+        4.3,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            11.7,
+            8.5,
+            12
+          ],
+          "texture": "#lb_black"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            11.7,
+            8.5,
+            12
+          ],
+          "texture": "#lb_black"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            11.7,
+            8.5,
+            12
+          ],
+          "texture": "#lb_black"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            11.7,
+            8.5,
+            12
+          ],
+          "texture": "#lb_black"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ],
+          "texture": "#lb_black"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            7.5,
+            8.5,
+            8.5
+          ],
+          "texture": "#lb_black"
+        }
+      }
+    },
+    {
+      "name": "pera",
+      "from": [
+        7.4,
+        4.3,
+        7.4
+      ],
+      "to": [
+        8.6,
+        6,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.4,
+            10,
+            8.6,
+            11.7
+          ],
+          "texture": "#lb_rubber"
+        },
+        "east": {
+          "uv": [
+            7.4,
+            10,
+            8.6,
+            11.7
+          ],
+          "texture": "#lb_rubber"
+        },
+        "south": {
+          "uv": [
+            7.4,
+            10,
+            8.6,
+            11.7
+          ],
+          "texture": "#lb_rubber"
+        },
+        "west": {
+          "uv": [
+            7.4,
+            10,
+            8.6,
+            11.7
+          ],
+          "texture": "#lb_rubber"
+        },
+        "up": {
+          "uv": [
+            7.4,
+            7.4,
+            8.6,
+            8.6
+          ],
+          "texture": "#lb_rubber"
+        },
+        "down": {
+          "uv": [
+            7.4,
+            7.4,
+            8.6,
+            8.6
+          ],
+          "texture": "#lb_rubber"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

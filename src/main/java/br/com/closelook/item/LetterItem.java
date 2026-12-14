@@ -141,6 +141,36 @@ public class LetterItem extends Item {
         return !content(s).isEmpty();
     }
 
+    /** Notas, moedas e cheques dentro do envelope, além do papel. */
+    public static final int MAX_MONEY = 6;
+
+    public static java.util.List<ItemStack> money(ItemStack s) {
+        CompoundTag t = isLetter(s) ? tag(s) : null;
+        if (t == null || !t.contains("money")) return List.of();
+        var out = new java.util.ArrayList<ItemStack>();
+        for (var x : t.getList("money", net.minecraft.nbt.Tag.TAG_COMPOUND)) out.add(ItemStack.of((CompoundTag) x));
+        return out;
+    }
+
+    private static void setMoney(ItemStack s, java.util.List<ItemStack> all) {
+        if (all.isEmpty()) {
+            if (tag(s) != null) edit(s).remove("money");
+            return;
+        }
+        var l = new net.minecraft.nbt.ListTag();
+        for (ItemStack m : all) l.add(m.save(new CompoundTag()));
+        edit(s).put("money", l);
+    }
+
+    /** Põe a pilha de dinheiro no envelope; falso se está lacrado, cheio ou não é dinheiro. */
+    public static boolean addMoney(ItemStack letter, ItemStack m) {
+        var all = new java.util.ArrayList<>(money(letter));
+        if (letter.getCount() != 1 || seal(letter) == Seal.SEALED || all.size() >= MAX_MONEY || !br.com.closelook.money.Money.is(m)) return false;
+        all.add(m.copy());
+        setMoney(letter, all);
+        return true;
+    }
+
     public static void setContent(ItemStack s, ItemStack inner) {
         CompoundTag t = edit(s);
         if (inner.isEmpty()) t.remove("content");
@@ -172,6 +202,7 @@ public class LetterItem extends Item {
         CompoundTag t = tag(s);
         CompoundTag out = t == null ? new CompoundTag() : t.copy();
         out.remove("content");
+        out.remove("money");
         out.putBoolean("open", isOpen(s));
         return out;
     }
@@ -199,7 +230,7 @@ public class LetterItem extends Item {
     @Override
     public int getMaxStackSize(ItemStack stack) {
         CompoundTag t = tag(stack);
-        return t == null || (!t.contains("content") && t.getByte("seal") == 0 && !t.contains("stamp")) ? 16 : 1;
+        return t == null || (!t.contains("content") && !t.contains("money") && t.getByte("seal") == 0 && !t.contains("stamp")) ? 16 : 1;
     }
 
     @Override
@@ -247,8 +278,18 @@ public class LetterItem extends Item {
             }
             return InteractionResultHolder.consume(player.getItemInHand(hand));
         }
+        if (br.com.closelook.money.Money.is(other)) {
+            ItemStack one = seal(stack) == Seal.SEALED ? stack : single(player, hand);
+            boolean in = addMoney(one, other);
+            if (in) {
+                other.setCount(0);
+                level.playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 1.1f);
+            }
+            sp.displayClientMessage(Component.translatable(in ? "closelook.letter.inserted" : "closelook.letter.money_refused"), true);
+            return InteractionResultHolder.consume(player.getItemInHand(hand));
+        }
         if (other.getItem() instanceof WaxSealItem) {
-            if (!hasContent(stack)) sp.displayClientMessage(Component.translatable("closelook.letter.seal_empty"), true);
+            if (!hasContent(stack) && money(stack).isEmpty()) sp.displayClientMessage(Component.translatable("closelook.letter.seal_empty"), true);
             else if (seal(stack) == Seal.SEALED) sp.displayClientMessage(Component.translatable("closelook.letter.already_sealed"), true);
             else {
                 edit(stack).putByte("seal", (byte) Seal.SEALED.ordinal());
@@ -264,7 +305,8 @@ public class LetterItem extends Item {
                 setOpened(one, false);
                 level.playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 1.1f);
                 sp.displayClientMessage(Component.translatable("closelook.letter.inserted"), true);
-            } else sp.displayClientMessage(Component.translatable("closelook.letter.empty_hint"), true);
+            } else if (!money(stack).isEmpty()) takeOut(sp, stack);
+            else sp.displayClientMessage(Component.translatable("closelook.letter.empty_hint"), true);
             return InteractionResultHolder.consume(player.getItemInHand(hand));
         }
         open(sp, stack, hand == InteractionHand.OFF_HAND ? Inventory.SLOT_OFFHAND : player.getInventory().selected);
@@ -303,13 +345,16 @@ public class LetterItem extends Item {
     /** Tira o papel da carta para o inventário (rompendo o lacre); a carta fica vazia. */
     public static boolean takeOut(ServerPlayer sp, ItemStack letter) {
         ItemStack inner = content(letter);
-        if (inner.isEmpty()) {
+        var cash = money(letter);
+        if (inner.isEmpty() && cash.isEmpty()) {
             sp.displayClientMessage(Component.translatable("closelook.letter.nothing"), true);
             return false;
         }
         breakSeal(sp, letter);
         setContent(letter, ItemStack.EMPTY);
-        if (!sp.getInventory().add(inner)) sp.drop(inner, false);
+        setMoney(letter, List.of());
+        if (!inner.isEmpty() && !sp.getInventory().add(inner)) sp.drop(inner, false);
+        for (ItemStack m : cash) if (!sp.getInventory().add(m)) sp.drop(m, false);
         sp.level().playSound(null, sp.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 0.9f);
         return true;
     }
@@ -319,14 +364,25 @@ public class LetterItem extends Item {
     public boolean overrideOtherStackedOnMe(ItemStack letter, ItemStack carried, Slot slot, ClickAction action, Player player, SlotAccess access) {
         if (action != ClickAction.SECONDARY || !slot.allowModification(player)) return false;
         if (carried.isEmpty()) {
-            if (letter.getCount() != 1 || !hasContent(letter)) return false;
+            var cash = new java.util.ArrayList<>(money(letter));
+            if (letter.getCount() != 1 || !hasContent(letter) && cash.isEmpty()) return false;
             if (seal(letter) == Seal.SEALED) {
                 player.playSound(SoundEvents.ITEM_FRAME_ROTATE_ITEM, 0.6f, 0.6f);
                 return true;
             }
-            access.set(content(letter));
-            setContent(letter, ItemStack.EMPTY);
+            if (cash.isEmpty()) {
+                access.set(content(letter));
+                setContent(letter, ItemStack.EMPTY);
+            } else {
+                access.set(cash.remove(cash.size() - 1));
+                setMoney(letter, cash);
+            }
             player.playSound(SoundEvents.BOOK_PAGE_TURN, 0.8f, 0.9f);
+            return true;
+        }
+        if (addMoney(letter, carried)) {
+            access.set(ItemStack.EMPTY);
+            player.playSound(SoundEvents.BOOK_PAGE_TURN, 0.8f, 1.1f);
             return true;
         }
         if (!canInsert(letter, carried) || carried.getCount() != 1) return false;
@@ -342,6 +398,7 @@ public class LetterItem extends Item {
         ItemStack inner = content(stack);
         if (inner.isEmpty()) lines.add(Component.translatable("closelook.letter.tip_empty").withStyle(ChatFormatting.GRAY));
         else lines.add(Component.translatable("closelook.letter.tip_content", inner.getHoverName()).withStyle(ChatFormatting.GRAY));
+        if (!money(stack).isEmpty()) lines.add(Component.translatable("closelook.letter.tip_money").withStyle(ChatFormatting.GRAY));
         Seal s = seal(stack);
         if (s == Seal.SEALED) lines.add(Component.translatable("closelook.letter.tip_sealed").withStyle(ChatFormatting.DARK_RED));
         else if (s == Seal.BROKEN) lines.add(Component.translatable("closelook.letter.tip_broken").withStyle(ChatFormatting.GRAY));

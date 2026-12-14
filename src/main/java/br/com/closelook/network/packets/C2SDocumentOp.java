@@ -25,11 +25,16 @@ import java.util.function.Supplier;
 public record C2SDocumentOp(DocContext context, Op op, CompoundTag args) {
     private static final long MAX_ARGS_BYTES = DocumentRules.MAX_PAGE_BYTES + 2048;
 
-    public enum Op {SAVE_PAGE, ADD_PAGE, REMOVE_PAGE, MOVE_PAGE, SET_TITLE, ADD_NOTE, RESTORE, VIEW_REVISION, INSERT_INTO, RETRIEVE_ITEM, TAKE_NOTE, PLACE_NOTE}
+    public enum Op {SAVE_PAGE, ADD_PAGE, REMOVE_PAGE, MOVE_PAGE, SET_TITLE, ADD_NOTE, RESTORE, VIEW_REVISION, INSERT_INTO, RETRIEVE_ITEM, TAKE_NOTE, PLACE_NOTE, TEAR_PAGE, ATTACH_SAMPLE, DETACH_SAMPLE, STROKE, ERASE_STROKE}
 
     public static C2SDocumentOp savePage(DocContext ctx, int page, int revision, CompoundTag pageTag) {
         CompoundTag t = base(page, revision);
-        t.put("data", pageTag);
+        // A página do livro não se edita: o servidor mantém a que tem.
+        CompoundTag data = pageTag.copy();
+        data.remove("book");
+        data.remove("bookMarks");
+        data.remove("strokes");
+        t.put("data", data);
         return new C2SDocumentOp(ctx, Op.SAVE_PAGE, t);
     }
 
@@ -78,6 +83,24 @@ public record C2SDocumentOp(DocContext context, Op op, CompoundTag args) {
         return new C2SDocumentOp(ctx, Op.PLACE_NOTE, t);
     }
 
+    /** Prende ao papel a amostra do slot {@code invSlot}. */
+    public static C2SDocumentOp attachSample(DocContext ctx, int invSlot) {
+        CompoundTag t = base(0, -1);
+        t.putInt("target", invSlot);
+        return new C2SDocumentOp(ctx, Op.ATTACH_SAMPLE, t);
+    }
+
+    /** Risca a página a lápis, caneta ou marca-texto. */
+    public static C2SDocumentOp stroke(DocContext ctx, int page, br.com.closelook.document.PageStroke s) {
+        CompoundTag t = base(page, -1);
+        t.put("stroke", s.save());
+        return new C2SDocumentOp(ctx, Op.STROKE, t);
+    }
+
+    public static C2SDocumentOp eraseStroke(DocContext ctx, int page, int index) {
+        return pageOp(ctx, Op.ERASE_STROKE, page, -1, index);
+    }
+
     /** Devolve ao jogador o item físico que foi transferido para a investigação. */
     public static C2SDocumentOp retrieveItem(DocContext ctx) {
         return new C2SDocumentOp(ctx, Op.RETRIEVE_ITEM, new CompoundTag());
@@ -122,6 +145,26 @@ public record C2SDocumentOp(DocContext context, Op op, CompoundTag args) {
             DocumentService.placeNote(player, context, args.getInt("page"), args.getInt("target"), args.getInt("rev"));
             return;
         }
+        if (op == Op.TEAR_PAGE) {
+            DocumentService.tearPage(player, context, args.getInt("page"), args.getInt("rev"));
+            return;
+        }
+        if (op == Op.ATTACH_SAMPLE) {
+            DocumentService.attachSample(player, context, args.getInt("target"));
+            return;
+        }
+        if (op == Op.DETACH_SAMPLE) {
+            DocumentService.detachSample(player, context, args.getInt("page"));
+            return;
+        }
+        if (op == Op.STROKE) {
+            DocumentService.stroke(player, context, args.getInt("page"), br.com.closelook.document.PageStroke.load(args.getCompound("stroke")));
+            return;
+        }
+        if (op == Op.ERASE_STROKE) {
+            DocumentService.eraseStroke(player, context, args.getInt("page"), args.getInt("delta"));
+            return;
+        }
         if (op == Op.RETRIEVE_ITEM) {
             br.com.closelook.core.ExternalService.retrieve(player, context);
             return;
@@ -140,7 +183,8 @@ public record C2SDocumentOp(DocContext context, Op op, CompoundTag args) {
         }
         DocResult r = switch (op) {
             case SAVE_PAGE -> DocumentManager.savePage(docs, acc, actor, page, rev, args.getCompound("data"),
-                    id -> br.com.closelook.item.StampItem.held(player, id));
+                    id -> br.com.closelook.item.StampItem.held(player, id),
+                    hash -> br.com.closelook.core.Markers.has(hash) || br.com.closelook.item.PaperIconItem.holds(player, hash));
             case ADD_PAGE -> DocumentManager.addPage(docs, acc, actor, page, rev);
             case REMOVE_PAGE -> DocumentManager.removePage(docs, acc, actor, page, rev);
             case MOVE_PAGE -> DocumentManager.movePage(docs, acc, actor, page, args.getInt("delta"), rev);
@@ -151,7 +195,7 @@ public record C2SDocumentOp(DocContext context, Op op, CompoundTag args) {
                 DocAccess target = DocumentAccess.resolve(player, DocContext.item(args.getInt("target")));
                 yield DocumentManager.insertPage(docs, acc, target, actor, page);
             }
-            case VIEW_REVISION, RETRIEVE_ITEM, TAKE_NOTE, PLACE_NOTE -> throw new IllegalStateException();
+            case VIEW_REVISION, RETRIEVE_ITEM, TAKE_NOTE, PLACE_NOTE, TEAR_PAGE, ATTACH_SAMPLE, DETACH_SAMPLE, STROKE, ERASE_STROKE -> throw new IllegalStateException();
         };
         if (op == Op.INSERT_INTO && r.ok()) {
             DocumentService.changed(player.server, r.document(), player.getUUID());

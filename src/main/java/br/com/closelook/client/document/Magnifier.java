@@ -53,12 +53,16 @@ public final class Magnifier {
                 g.pose().translate(mx, my, 0);
                 g.pose().scale(ZOOM, ZOOM, 1);
                 g.pose().translate(-mx, -my, 0);
+                br.com.closelook.client.book.BookPageRender.visibleTop = y0;
+                br.com.closelook.client.book.BookPageRender.visibleBottom = y1;
                 content.run();
                 g.pose().popPose();
                 g.disableScissor();
             }
         } finally {
             DocumentRenderer.magnified = prev;
+            br.com.closelook.client.book.BookPageRender.visibleTop = Float.NEGATIVE_INFINITY;
+            br.com.closelook.client.book.BookPageRender.visibleBottom = Float.POSITIVE_INFINITY;
         }
         ring(g, mx, my, r);
     }

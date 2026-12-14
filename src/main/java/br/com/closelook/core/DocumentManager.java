@@ -99,21 +99,28 @@ public final class DocumentManager {
     // ------------------------------------------------------------------ edição
 
     public static DocResult savePage(DocumentStorage s, DocAccess acc, Actor a, int page, int expectedRevision, CompoundTag raw) {
-        return savePage(s, acc, a, page, expectedRevision, raw, id -> null);
+        return savePage(s, acc, a, page, expectedRevision, raw, id -> null, hash -> false);
+    }
+
+    public static DocResult savePage(DocumentStorage s, DocAccess acc, Actor a, int page, int expectedRevision, CompoundTag raw,
+                                     java.util.function.Function<UUID, br.com.closelook.document.StampDesign> stamps) {
+        return savePage(s, acc, a, page, expectedRevision, raw, stamps, hash -> false);
     }
 
     /**
      * Salva a página. Carimbos: uma impressão que já estava na página mantém exatamente o desenho e a
      * identidade de antes; uma impressão nova só é aceita se o carimbo (pelo UUID) estiver com quem salva, e o
-     * desenho gravado é sempre o do item. Assim ninguém forja a impressão de um carimbo que não tem.
+     * desenho gravado é sempre o do item. Assim ninguém forja a impressão de um carimbo que não tem. Ícones
+     * (imagem feita por outra pessoa): vale quem está com o papelzinho.
      */
     public static DocResult savePage(DocumentStorage s, DocAccess acc, Actor a, int page, int expectedRevision, CompoundTag raw,
-                                     java.util.function.Function<UUID, br.com.closelook.document.StampDesign> stamps) {
+                                     java.util.function.Function<UUID, br.com.closelook.document.StampDesign> stamps,
+                                     java.util.function.Predicate<String> icons) {
         DocResult g = guard(acc, expectedRevision);
         if (g != null) return g;
         Document d = acc.document();
         if (page < 0 || page >= d.pages().size()) return DocResult.fail(BoardStatus.INVALID);
-        DocumentPage clean = DocumentRules.sanitize(raw, d.type(), hash -> imageAllowed(s, d, a, hash));
+        DocumentPage clean = DocumentRules.sanitize(raw, d.type(), hash -> imageAllowed(s, d, a, hash) || s.image(hash) != null && icons.test(hash));
         if (clean == null) return DocResult.fail(BoardStatus.INVALID);
         java.util.Map<UUID, DocumentLayer> before = new java.util.HashMap<>();
         for (DocumentLayer l : d.pages().get(page).layers) if (l.kind == DocumentLayer.Kind.STAMP) before.put(l.id, l);
@@ -132,12 +139,13 @@ public final class DocumentManager {
         // estava na página continua verdadeira enquanto o nome não muda; a de um jogador é só ilustrativa.
         java.util.Map<UUID, DocumentLayer> prints = new java.util.HashMap<>();
         for (DocumentLayer l : d.pages().get(page).layers)
-            if (l.kind == DocumentLayer.Kind.SPRITE && l.sprite == br.com.closelook.document.DocumentSprite.FINGERPRINT) prints.put(l.id, l);
+            if (l.kind == DocumentLayer.Kind.SPRITE && l.sprite != null && l.sprite.evidence()) prints.put(l.id, l);
         for (DocumentLayer l : clean.layers) {
-            if (l.kind != DocumentLayer.Kind.SPRITE || l.sprite != br.com.closelook.document.DocumentSprite.FINGERPRINT) continue;
+            if (l.kind != DocumentLayer.Kind.SPRITE || l.sprite == null || !l.sprite.evidence()) continue;
             DocumentLayer old = prints.get(l.id);
             l.printReal = !l.printName.isEmpty() && (a.serverAdmin() || (old != null && old.printReal && old.printName.equals(l.printName)));
         }
+        clean.keepOrigin(d.pages().get(page));
         // O número de notas do grupo só muda pela operação própria.
         clean.notes = d.pages().get(page).notes;
         for (DocumentLayer l : clean.layers) l.slot = clean.notes > 0 ? Math.min(l.slot, clean.notes - 1) : 0;
@@ -283,7 +291,7 @@ public final class DocumentManager {
      */
     /** Documento com algo escrito, desenhado ou colado em alguma página. */
     public static boolean hasContent(Document d) {
-        for (var p : d.pages()) if (!p.layers.isEmpty()) return true;
+        for (var p : d.pages()) if (!p.layers.isEmpty() || p.book != null) return true;
         return false;
     }
 
@@ -297,6 +305,46 @@ public final class DocumentManager {
         if (dst.pages().size() >= dst.type().maxPages()) return DocResult.fail(BoardStatus.LIMIT_REACHED);
         dst.pages().add(src.pages().get(page).copy());
         return commit(s, dst, a, "page_inserted");
+    }
+
+    // ------------------------------------------------------------------ folhas arrancadas
+
+    /** Folha que saiu de um livro importado: documento novo do jogador, com a página e os riscos como estavam. */
+    public static DocResult bookPage(DocumentStorage s, int maxDocs, Actor a, String title, br.com.closelook.book.BookPage book,
+                                     List<br.com.closelook.book.BookMark> marks, boolean cut) {
+        if (a.editLocked()) return DocResult.fail(BoardStatus.NO_PERMISSION);
+        if (!a.serverAdmin() && s.countOwnedBy(a.id()) >= maxDocs) return DocResult.fail(BoardStatus.LIMIT_REACHED);
+        Document d = new Document(UUID.randomUUID(), DocumentType.BOOK_PAGE, DocumentRules.title(title), a.id(), a.name(), now());
+        DocumentPage p = DocumentPage.blank();
+        p.book = book;
+        p.bookMarks = List.copyOf(marks);
+        p.edge = cut ? DocumentPage.CUT : DocumentPage.TORN;
+        d.pages().add(p);
+        return commit(s, d, a, cut ? "page_cut" : "page_torn");
+    }
+
+    /**
+     * Arranca (ou corta) a página {@code index}: ela sai do documento e vira uma folha solta igual. Pode quem edita ou
+     * quem está com o papel na mão ({@code holding}); a última página e os papéis travados pela administração não saem.
+     */
+    public static NoteResult tearPage(DocumentStorage s, int maxDocs, DocAccess acc, Actor a, int index, int expectedRevision, boolean holding,
+                                      boolean cut) {
+        if (acc == null || acc.document() == null || !acc.read()) return new NoteResult(DocResult.fail(BoardStatus.NOT_FOUND), null);
+        Document d = acc.document();
+        if (a.editLocked() || !holding && !acc.edit() || (d.isEditLocked() || d.isArchived()) && !a.serverAdmin())
+            return new NoteResult(DocResult.fail(BoardStatus.NO_PERMISSION), null);
+        if (expectedRevision >= 0 && d.revision() != expectedRevision) return new NoteResult(DocResult.fail(BoardStatus.CONFLICT), null);
+        if (index < 0 || index >= d.pages().size() || d.pages().size() <= 1) return new NoteResult(DocResult.fail(BoardStatus.INVALID), null);
+        if (!a.serverAdmin() && s.countOwnedBy(a.id()) >= maxDocs) return new NoteResult(DocResult.fail(BoardStatus.LIMIT_REACHED), null);
+        DocumentPage page = d.pages().remove(index);
+        page.edge = cut ? DocumentPage.CUT : DocumentPage.TORN;
+        // Uma folha de livro não é um livro: vira página solta, com o papel de antes.
+        DocumentType type = d.type() == DocumentType.BOOK ? DocumentType.PRINTED_PAGE : d.type();
+        if (type != d.type()) page.paper = d.type().name();
+        Document out = new Document(UUID.randomUUID(), type, d.title(), a.id(), a.name(), now());
+        out.pages().add(page);
+        commit(s, out, a, cut ? "page_cut" : "page_torn");
+        return new NoteResult(commit(s, d, a, cut ? "page_cut" : "page_torn"), out);
     }
 
     // ------------------------------------------------------------------ cópias

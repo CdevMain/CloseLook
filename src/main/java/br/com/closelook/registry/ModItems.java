@@ -118,11 +118,32 @@ public final class ModItems {
     public static final RegistryObject<br.com.closelook.item.PencilItem> PENCIL = ITEMS.register("pencil",
             () -> new br.com.closelook.item.PencilItem(new Item.Properties().stacksTo(1)));
 
+    public static final RegistryObject<br.com.closelook.item.RealBookItem> REAL_BOOK = ITEMS.register("real_book",
+            () -> new br.com.closelook.item.RealBookItem(new Item.Properties()));
+    public static final RegistryObject<br.com.closelook.item.WritingToolItem> PEN = ITEMS.register("pen",
+            () -> new br.com.closelook.item.WritingToolItem("pen", new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<br.com.closelook.item.WritingToolItem> HIGHLIGHTER = ITEMS.register("highlighter",
+            () -> new br.com.closelook.item.WritingToolItem("highlighter", new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<br.com.closelook.item.WritingToolItem> BOOKMARK = ITEMS.register("bookmark",
+            () -> new br.com.closelook.item.WritingToolItem("bookmark", new Item.Properties().stacksTo(16)));
+
+    /** Porta-lápis, almofada de carimbo e porta-copos. */
+    public static final java.util.Map<br.com.closelook.item.DeskItem.Kind, RegistryObject<br.com.closelook.item.DeskItem>> DESK_ITEMS =
+            new java.util.EnumMap<>(br.com.closelook.item.DeskItem.Kind.class);
+
+    static {
+        for (br.com.closelook.item.DeskItem.Kind k : br.com.closelook.item.DeskItem.Kind.values())
+            DESK_ITEMS.put(k, ITEMS.register(k.id, () -> new br.com.closelook.item.DeskItem(k, new Item.Properties())));
+    }
+
     public static final RegistryObject<br.com.closelook.item.RecorderRemoteItem> RECORDER_REMOTE = ITEMS.register("recorder_remote",
             () -> new br.com.closelook.item.RecorderRemoteItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<br.com.closelook.item.StampItem> STAMP = ITEMS.register("stamp",
             () -> new br.com.closelook.item.StampItem(new Item.Properties().stacksTo(16)));
+
+    public static final RegistryObject<br.com.closelook.item.PaperIconItem> PAPER_ICON = ITEMS.register("paper_icon",
+            () -> new br.com.closelook.item.PaperIconItem(new Item.Properties()));
 
     public static final RegistryObject<br.com.closelook.item.StampItem> SIGNATURE_STAMP = ITEMS.register("signature_stamp",
             () -> new br.com.closelook.item.StampItem(br.com.closelook.document.StampDesign.Shape.SIGNATURE, new Item.Properties().stacksTo(16)));
@@ -145,6 +166,13 @@ public final class ModItems {
 
     static {
         ModBlocks.ARCHIVES.forEach((w, b) -> ARCHIVES.put(w, ITEMS.register(w + "_archive",
+                () -> new BlockItem(b.get(), new Item.Properties()))));
+    }
+
+    public static final java.util.Map<String, RegistryObject<BlockItem>> BOOK_SHELVES = new java.util.LinkedHashMap<>();
+
+    static {
+        ModBlocks.BOOK_SHELVES.forEach((w, b) -> BOOK_SHELVES.put(w, ITEMS.register(w + "_book_shelf",
                 () -> new BlockItem(b.get(), new Item.Properties()))));
     }
 

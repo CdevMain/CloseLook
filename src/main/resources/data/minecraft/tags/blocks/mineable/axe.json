@@ -28,6 +28,17 @@
     "closelook:warped_archive",
     "closelook:investigation_board_1x2",
     "closelook:investigation_board_2x4",
-    "closelook:wooden_swivel_chair"
+    "closelook:wooden_swivel_chair",
+    "closelook:oak_book_shelf",
+    "closelook:spruce_book_shelf",
+    "closelook:birch_book_shelf",
+    "closelook:jungle_book_shelf",
+    "closelook:acacia_book_shelf",
+    "closelook:dark_oak_book_shelf",
+    "closelook:mangrove_book_shelf",
+    "closelook:cherry_book_shelf",
+    "closelook:bamboo_book_shelf",
+    "closelook:crimson_book_shelf",
+    "closelook:warped_book_shelf"
   ]
 }

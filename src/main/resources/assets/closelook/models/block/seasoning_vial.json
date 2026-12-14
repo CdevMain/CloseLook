@@ -1,0 +1,219 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "lb_vessel": "closelook:block/lb_vessel",
+    "lb_cork": "closelook:block/lb_cork",
+    "particle": "closelook:block/lb_vessel"
+  },
+  "elements": [
+    {
+      "name": "vidro",
+      "from": [
+        6.8,
+        0,
+        6.8
+      ],
+      "to": [
+        9.2,
+        3.6,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.8,
+            12.4,
+            9.2,
+            16.0
+          ],
+          "texture": "#lb_vessel"
+        },
+        "east": {
+          "uv": [
+            6.8,
+            12.4,
+            9.2,
+            16.0
+          ],
+          "texture": "#lb_vessel"
+        },
+        "south": {
+          "uv": [
+            6.8,
+            12.4,
+            9.2,
+            16.0
+          ],
+          "texture": "#lb_vessel"
+        },
+        "west": {
+          "uv": [
+            6.8,
+            12.4,
+            9.2,
+            16.0
+          ],
+          "texture": "#lb_vessel"
+        },
+        "up": {
+          "uv": [
+            6.8,
+            6.8,
+            9.2,
+            9.2
+          ],
+          "texture": "#lb_vessel"
+        },
+        "down": {
+          "uv": [
+            6.8,
+            6.8,
+            9.2,
+            9.2
+          ],
+          "texture": "#lb_vessel"
+        }
+      }
+    },
+    {
+      "name": "ombro",
+      "from": [
+        7.2,
+        3.6,
+        7.2
+      ],
+      "to": [
+        8.8,
+        4,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.2,
+            12,
+            8.8,
+            12.4
+          ],
+          "texture": "#lb_vessel"
+        },
+        "east": {
+          "uv": [
+            7.2,
+            12,
+            8.8,
+            12.4
+          ],
+          "texture": "#lb_vessel"
+        },
+        "south": {
+          "uv": [
+            7.2,
+            12,
+            8.8,
+            12.4
+          ],
+          "texture": "#lb_vessel"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            12,
+            8.8,
+            12.4
+          ],
+          "texture": "#lb_vessel"
+        },
+        "up": {
+          "uv": [
+            7.2,
+            7.2,
+            8.8,
+            8.8
+          ],
+          "texture": "#lb_vessel"
+        },
+        "down": {
+          "uv": [
+            7.2,
+            7.2,
+            8.8,
+            8.8
+          ],
+          "texture": "#lb_vessel"
+        }
+      }
+    },
+    {
+      "name": "rolha",
+      "from": [
+        7.35,
+        3.7,
+        7.35
+      ],
+      "to": [
+        8.65,
+        5,
+        8.65
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.35,
+            11,
+            8.65,
+            12.3
+          ],
+          "texture": "#lb_cork"
+        },
+        "east": {
+          "uv": [
+            7.35,
+            11,
+            8.65,
+            12.3
+          ],
+          "texture": "#lb_cork"
+        },
+        "south": {
+          "uv": [
+            7.35,
+            11,
+            8.65,
+            12.3
+          ],
+          "texture": "#lb_cork"
+        },
+        "west": {
+          "uv": [
+            7.35,
+            11,
+            8.65,
+            12.3
+          ],
+          "texture": "#lb_cork"
+        },
+        "up": {
+          "uv": [
+            7.35,
+            7.35,
+            8.65,
+            8.65
+          ],
+          "texture": "#lb_cork"
+        },
+        "down": {
+          "uv": [
+            7.35,
+            7.35,
+            8.65,
+            8.65
+          ],
+          "texture": "#lb_cork"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

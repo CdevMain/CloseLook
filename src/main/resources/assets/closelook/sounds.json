@@ -19,5 +19,17 @@
     "sounds": [
       "closelook:typewriter/carriage"
     ]
+  },
+  "page.tear": {
+    "subtitle": "closelook.subtitle.page_tear",
+    "sounds": [
+      "closelook:page/tear"
+    ]
+  },
+  "case.zipper": {
+    "subtitle": "closelook.subtitle.zipper",
+    "sounds": [
+      "closelook:case/zipper"
+    ]
   }
 }

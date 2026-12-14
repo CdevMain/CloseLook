@@ -1,0 +1,221 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "md_card": "closelook:block/md_card",
+    "md_card_tint": "closelook:block/md_card_tint",
+    "particle": "closelook:block/md_card"
+  },
+  "elements": [
+    {
+      "name": "caixa",
+      "from": [
+        5,
+        0,
+        7
+      ],
+      "to": [
+        11,
+        3.6,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            12.4,
+            11,
+            16.0
+          ],
+          "texture": "#md_card"
+        },
+        "east": {
+          "uv": [
+            7,
+            12.4,
+            9,
+            16.0
+          ],
+          "texture": "#md_card"
+        },
+        "south": {
+          "uv": [
+            5,
+            12.4,
+            11,
+            16.0
+          ],
+          "texture": "#md_card"
+        },
+        "west": {
+          "uv": [
+            7,
+            12.4,
+            9,
+            16.0
+          ],
+          "texture": "#md_card"
+        },
+        "up": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": "#md_card_tint",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": "#md_card"
+        }
+      }
+    },
+    {
+      "name": "faixa",
+      "from": [
+        4.97,
+        0,
+        6.97
+      ],
+      "to": [
+        11.03,
+        0.7,
+        9.03
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.97,
+            15.3,
+            11.03,
+            16.0
+          ],
+          "texture": "#md_card_tint",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            6.97,
+            15.3,
+            9.03,
+            16.0
+          ],
+          "texture": "#md_card_tint",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            4.97,
+            15.3,
+            11.03,
+            16.0
+          ],
+          "texture": "#md_card_tint",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            6.97,
+            15.3,
+            9.03,
+            16.0
+          ],
+          "texture": "#md_card_tint",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            4.97,
+            6.97,
+            11.03,
+            9.03
+          ],
+          "texture": "#md_card_tint",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "faixa_alta",
+      "from": [
+        4.97,
+        2.9,
+        6.97
+      ],
+      "to": [
+        11.03,
+        3.62,
+        9.03
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.97,
+            12.38,
+            11.03,
+            13.1
+          ],
+          "texture": "#md_card_tint",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            6.97,
+            12.38,
+            9.03,
+            13.1
+          ],
+          "texture": "#md_card_tint",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            4.97,
+            12.38,
+            11.03,
+            13.1
+          ],
+          "texture": "#md_card_tint",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            6.97,
+            12.38,
+            9.03,
+            13.1
+          ],
+          "texture": "#md_card_tint",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            4.97,
+            6.97,
+            11.03,
+            9.03
+          ],
+          "texture": "#md_card_tint",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            4.97,
+            6.97,
+            11.03,
+            9.03
+          ],
+          "texture": "#md_card_tint",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

@@ -64,7 +64,7 @@ public class TablewareItem extends Item {
 
     public static final String COLOR = "closelook_color", FLOWER = "closelook_flower", SERVINGS = "closelook_servings",
             CIGARS = "closelook_cigars", BUTTS = "closelook_butts", RESTING = "closelook_resting",
-            OPEN = "closelook_open";
+            OPEN = "closelook_open", SET_CUTLERY = "closelook_set_cutlery", SET_NAPKIN = "closelook_set_napkin";
     public static final int WHITE = 0xFFFFFF, JUG_SERVINGS = 4, BOX_CIGARS = 10, ASHTRAY_BUTTS = 6;
 
     public final Kind kind;
@@ -88,7 +88,7 @@ public class TablewareItem extends Item {
     /** Vazio e limpo empilha; com algo dentro (comida, flor, suco, charutos, cinzas) ou sujo, um por vez. */
     @Override
     public int getMaxStackSize(ItemStack stack) {
-        if (kind == Kind.NAPKIN) return 64;
+        if (kind == Kind.NAPKIN) return Drink.dirty(stack) ? 1 : 64;
         return hasSomething(stack) ? 1 : 16;
     }
 
@@ -96,7 +96,42 @@ public class TablewareItem extends Item {
         CompoundTag t = s.getTag();
         if (t == null) return false;
         return Drink.filled(s) || Drink.dirty(s) || t.contains(FLOWER) || t.getInt(SERVINGS) > 0 || t.getInt(CIGARS) > 0
-                || t.getInt(BUTTS) > 0 || t.contains(RESTING);
+                || t.getInt(BUTTS) > 0 || t.contains(RESTING) || t.contains(SET_CUTLERY) || t.contains(SET_NAPKIN);
+    }
+
+    /** Talheres ou guardanapo arrumados neste prato ({@link #SET_CUTLERY}, {@link #SET_NAPKIN}). */
+    public static ItemStack setPart(ItemStack plate, String key) {
+        CompoundTag t = plate.getTag();
+        return t != null && t.contains(key) ? ItemStack.of(t.getCompound(key)) : ItemStack.EMPTY;
+    }
+
+    public static void setPart(ItemStack plate, String key, ItemStack part) {
+        if (part.isEmpty()) {
+            if (plate.getTag() != null) {
+                plate.getTag().remove(key);
+                if (plate.getTag().isEmpty()) plate.setTag(null);
+            }
+        } else plate.getOrCreateTag().put(key, part.copyWithCount(1).save(new CompoundTag()));
+    }
+
+    public static boolean hasSet(ItemStack plate) {
+        return plate.getTag() != null && (plate.getTag().contains(SET_CUTLERY) || plate.getTag().contains(SET_NAPKIN));
+    }
+
+    /** Com comida (ou já usado) os talheres e o guardanapo ficam ao lado; limpo e vazio, dentro do prato. */
+    public static boolean setBeside(ItemStack plate) {
+        return Drink.filled(plate) || Drink.dirty(plate);
+    }
+
+    /** Tira uma peça do prato arrumado: primeiro os talheres, depois o guardanapo. */
+    public static ItemStack takePart(ItemStack plate) {
+        for (String key : new String[]{SET_CUTLERY, SET_NAPKIN}) {
+            ItemStack s = setPart(plate, key);
+            if (s.isEmpty()) continue;
+            setPart(plate, key, ItemStack.EMPTY);
+            return s;
+        }
+        return ItemStack.EMPTY;
     }
 
     /** Caixa de charutos aberta (nova vem fechada). */
@@ -167,6 +202,27 @@ public class TablewareItem extends Item {
         return t == null ? 0 : t.getInt(key);
     }
 
+    private static final String BUTT_KINDS = "closelook_butt_kinds";
+
+    /** Mais uma bituca no cinzeiro, guardando de que tipo ela é. */
+    public static void addButt(ItemStack ashtray, ItemStack butt) {
+        int n = count(ashtray, BUTTS);
+        CompoundTag t = ashtray.getOrCreateTag();
+        net.minecraft.nbt.ListTag kinds = n == 0 ? new net.minecraft.nbt.ListTag() : t.getList(BUTT_KINDS, net.minecraft.nbt.Tag.TAG_STRING);
+        while (kinds.size() < n) kinds.add(net.minecraft.nbt.StringTag.valueOf(""));
+        kinds.add(net.minecraft.nbt.StringTag.valueOf(String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(butt.getItem()))));
+        t.put(BUTT_KINDS, kinds);
+        setCount(ashtray, BUTTS, n + 1);
+    }
+
+    /** A bituca número {@code i} do cinzeiro (as antigas, sem tipo guardado, são de charuto). */
+    public static ItemStack butt(ItemStack ashtray, int i) {
+        var id = ashtray.getTag() == null ? null : net.minecraft.resources.ResourceLocation.tryParse(
+                ashtray.getTag().getList(BUTT_KINDS, net.minecraft.nbt.Tag.TAG_STRING).getString(i));
+        var item = id == null ? null : net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(id);
+        return new ItemStack(item instanceof CigarItem ? item : br.com.closelook.registry.ModItems.CIGAR_BUTT.get());
+    }
+
     public static void setCount(ItemStack s, String key, int n) {
         if (n <= 0) {
             if (s.getTag() != null) s.getTag().remove(key);
@@ -202,16 +258,24 @@ public class TablewareItem extends Item {
             for (Pair<MobEffectInstance, Float> e : fp.getEffects())
                 if (e.getFirst() != null && p.getRandom().nextFloat() < e.getSecond()) p.addEffect(new MobEffectInstance(e.getFirst()));
         }
+        for (Drink.Additive a : Drink.additives(food)) Drink.applyEffects(p, a.drink());
         for (Drink.Additive a : Drink.additives(holder)) Drink.applyEffects(p, a.drink());
         Drink.markDrunk(holder, p);
+        // O lugar arrumado suja junto: prato, talheres e guardanapo.
+        for (String key : new String[]{SET_CUTLERY, SET_NAPKIN}) {
+            ItemStack part = setPart(holder, key);
+            if (part.isEmpty()) continue;
+            soil(part, p);
+            setPart(holder, key, part);
+        }
         p.level().playSound(null, p.blockPosition(), SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.8f, 1f);
         p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.4f, 1f);
         return true;
     }
 
-    /** Talher usado: fica sujo com quem comeu. */
+    /** Talher (ou guardanapo) usado: fica sujo com quem comeu. */
     public static void soil(ItemStack cutlery, Player who) {
-        if (!is(cutlery, Kind.CUTLERY) || Drink.dirty(cutlery)) return;
+        if (!is(cutlery, Kind.CUTLERY) && !is(cutlery, Kind.NAPKIN) || Drink.dirty(cutlery)) return;
         Drink.markDrunk(cutlery, who);
     }
 
@@ -253,7 +317,7 @@ public class TablewareItem extends Item {
         InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
         ItemStack other = player.getItemInHand(otherHand);
         if (kind.holdsFood()) {
-            if (other.getItem() instanceof LiquidVesselItem v && v.vial && Drink.filled(other) && Drink.filled(self)) {
+            if (LiquidVesselItem.pours(other) && Drink.filled(self)) {
                 if (!level.isClientSide) LiquidVesselItem.seasonFrom(player, other, self);
                 return InteractionResultHolder.sidedSuccess(self, level.isClientSide);
             }
@@ -269,6 +333,23 @@ public class TablewareItem extends Item {
                 player.startUsingItem(hand);
                 return InteractionResultHolder.consume(self);
             }
+        }
+        // Prato arrumado na mão: agachado, desmonta uma peça por vez.
+        if (kind == Kind.PLATE && player.isShiftKeyDown() && hasSet(self)) {
+            if (!level.isClientSide) {
+                ItemStack part = takePart(self);
+                if (!player.getInventory().add(part)) player.drop(part, false);
+            }
+            return InteractionResultHolder.sidedSuccess(self, level.isClientSide);
+        }
+        // Guardanapo usado não se lava: amassa e joga fora.
+        if (kind == Kind.NAPKIN && Drink.dirty(self)) {
+            if (!level.isClientSide) {
+                self.shrink(1);
+                level.playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 0.6f);
+                player.displayClientMessage(Component.translatable("closelook.tableware.napkin_thrown"), true);
+            }
+            return InteractionResultHolder.sidedSuccess(self, level.isClientSide);
         }
         if (kind == Kind.JUG) {
             if (servings(self) == 0 && Drink.pourable(other)) {
@@ -330,6 +411,7 @@ public class TablewareItem extends Item {
             for (Drink.Additive a : Drink.additives(stack))
                 tooltip.add(Component.translatable("closelook.drink.additive", a.drink().getHoverName()).withStyle(ChatFormatting.DARK_PURPLE));
         }
+        if (hasSet(stack)) tooltip.add(Component.translatable("closelook.tableware.set").withStyle(ChatFormatting.GRAY));
         if (kind.vase() && !flower(stack).isEmpty())
             tooltip.add(Component.translatable("closelook.tableware.flower", flower(stack).getHoverName()).withStyle(ChatFormatting.GREEN));
         if (kind == Kind.JUG) {

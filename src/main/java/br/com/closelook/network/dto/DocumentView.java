@@ -20,7 +20,7 @@ import java.util.UUID;
 public record DocumentView(UUID id, DocumentType type, String title, DocumentState state, String ownerName,
                            int revision, long modifiedAt, List<DocumentPage> pages, boolean canEdit, DocContext context,
                            List<RevisionLine> revisions, Lineage lineage, int shownRevision, Mode mode,
-                           Source source, boolean canTake, int flags) {
+                           Source source, boolean canTake, int flags, List<CompoundTag> attachments) {
     public static final int OFFICIAL = 1, EDIT_LOCKED = 2, ARCHIVED = 4;
 
     public enum Mode {OPEN, REFRESH, PREVIEW}
@@ -47,7 +47,7 @@ public record DocumentView(UUID id, DocumentType type, String title, DocumentSta
 
     public DocumentView withMode(Mode m) {
         return new DocumentView(id, type, title, state, ownerName, revision, modifiedAt, pages, canEdit, context, revisions,
-                lineage, shownRevision, m, source, canTake, flags);
+                lineage, shownRevision, m, source, canTake, flags, attachments);
     }
 
     public void write(FriendlyByteBuf buf) {
@@ -60,6 +60,9 @@ public record DocumentView(UUID id, DocumentType type, String title, DocumentSta
         buf.writeLong(modifiedAt);
         CompoundTag t = new CompoundTag();
         t.put("p", DocumentPage.saveAll(pages));
+        net.minecraft.nbt.ListTag att = new net.minecraft.nbt.ListTag();
+        att.addAll(attachments);
+        t.put("att", att);
         buf.writeNbt(t);
         buf.writeBoolean(canEdit);
         context.write(buf);
@@ -123,6 +126,7 @@ public record DocumentView(UUID id, DocumentType type, String title, DocumentSta
         boolean canTake = buf.readBoolean();
         int flags = buf.readVarInt();
         return new DocumentView(id, type, title, state, owner, rev, modified, pages, canEdit, ctx, revs, lineage,
-                shown, mode, source, canTake, flags);
+                shown, mode, source, canTake, flags, t == null ? List.of()
+                : t.getList("att", Tag.TAG_COMPOUND).stream().map(CompoundTag.class::cast).toList());
     }
 }

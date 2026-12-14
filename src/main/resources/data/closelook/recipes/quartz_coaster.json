@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "QQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "minecraft:quartz_slab"
+    }
+  },
+  "result": {
+    "item": "closelook:quartz_coaster",
+    "count": 4
+  }
+}

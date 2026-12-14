@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "pill",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "metade",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7,
+        0,
+        7.5
+      ],
+      "to": [
+        8,
+        0.7,
+        8.5
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            15.3,
+            9,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7.5,
+            15.3,
+            8.5,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            15.3,
+            8,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7.5,
+            15.3,
+            8.5,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7,
+            7.5,
+            8,
+            8.5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            7.5,
+            8,
+            8.5
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5fdc30f2-1d90-50ea-93bf-31ab3d5a3865"
+    }
+  ],
+  "outliner": [
+    "5fdc30f2-1d90-50ea-93bf-31ab3d5a3865"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "lb_white.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "lb_white",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "8f3048b9-de23-50e8-afe9-de3d4b55bc33",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/lb_white.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABQ0lEQVR4nFWTWQ7DMAhEHZzt/lfsR6+Q3dVDeVFqyYrBwzAQ3H2+3xYRpeu63Nu2lXEcy3EcaV/XVVicWfiHYXh8cZ5nGgDXdS211rIsS377vk8wQHCewXLHuTczzPM8P5lZELXW0s+XhToUQ8gOLrwkGCfs+74nEcEJjEhCsnPHQmWYHWYuAPLFZhNMAnDYEGCDy11rTaclcGkf6InB3IMjSNWp7LgD39IETtOUQDDYJrPcVDzfwdRtXWSk4zYUIlXhVxX+gEV5qpCMrzPiAkMvIElsRPwFQGZ92v6292+WON5DZHbksrCRjHQIDMQPJpvY3U5kOVQEZLfvhlkKgc4HmLxrrWV2CWwkQZaiIpSiCDLeTCpwaGyi2XMq73oBS+bve/rmRAEE5EvzteET7ABZUm6lOkScyWhTbZaEvkiUQvwD9oNZXELJguQAAAAASUVORK5CYII="
+    }
+  ]
+}

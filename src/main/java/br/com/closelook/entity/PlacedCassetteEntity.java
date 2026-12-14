@@ -37,7 +37,7 @@ public class PlacedCassetteEntity extends Entity {
     }
 
     public void setStack(ItemStack stack) {
-        entityData.set(DATA_STACK, stack.copyWithCount(1));
+        entityData.set(DATA_STACK, br.com.closelook.money.Money.piles(stack) ? stack.copy() : stack.copyWithCount(1));
     }
 
     /** Tamanho da caixa (mira, contorno) conforme o objeto: fita e lápis são baixos; copos e frascos, altos. */
@@ -53,7 +53,7 @@ public class PlacedCassetteEntity extends Entity {
             case ESPRESSO -> net.minecraft.world.entity.EntityDimensions.fixed(0.32f, 0.2f);
         };
         if (s.getItem() instanceof br.com.closelook.item.LiquidVesselItem v)
-            return net.minecraft.world.entity.EntityDimensions.fixed(0.16f, v.vial ? 0.22f : 0.38f);
+            return net.minecraft.world.entity.EntityDimensions.fixed(v.vial ? 0.2f : 0.36f, v.vial ? 0.37f : 0.1f);
         if (s.getItem() instanceof br.com.closelook.item.TablewareItem t) return switch (t.kind) {
             case PLATE -> net.minecraft.world.entity.EntityDimensions.fixed(0.58f, 0.08f);
             case BOWL -> net.minecraft.world.entity.EntityDimensions.fixed(0.4f, 0.2f);
@@ -70,6 +70,30 @@ public class PlacedCassetteEntity extends Entity {
             return net.minecraft.world.entity.EntityDimensions.fixed(l.liquor.half * 2 / 16f + 0.04f, (l.liquor.body + 5f) / 16f);
         if (s.getItem() instanceof br.com.closelook.item.CigarItem)
             return net.minecraft.world.entity.EntityDimensions.fixed(0.4f, 0.07f);
+        if (s.getItem() instanceof br.com.closelook.item.RealBookItem)
+            return net.minecraft.world.entity.EntityDimensions.fixed(0.46f, 0.15f);
+        if (s.getItem() instanceof br.com.closelook.lab.GasCanisterItem) return net.minecraft.world.entity.EntityDimensions.fixed(0.24f, 0.38f);
+        if (s.getItem() instanceof br.com.closelook.lab.MedicalGuideItem) return net.minecraft.world.entity.EntityDimensions.fixed(0.5f, 0.16f);
+        if (s.getItem() instanceof br.com.closelook.item.DeskItem d) return switch (d.kind) {
+            case PENCIL_CUP -> net.minecraft.world.entity.EntityDimensions.fixed(0.24f, 0.42f);
+            case INK_PAD -> net.minecraft.world.entity.EntityDimensions.fixed(0.5f, br.com.closelook.item.DeskItem.contents(s).isEmpty() ? 0.12f : 0.34f);
+            default -> net.minecraft.world.entity.EntityDimensions.fixed(0.32f, 0.05f);
+        };
+        if (s.getItem() instanceof br.com.closelook.item.StampItem) return net.minecraft.world.entity.EntityDimensions.fixed(0.24f, 0.28f);
+        if (s.getItem() instanceof br.com.closelook.lab.TubeRackItem) return net.minecraft.world.entity.EntityDimensions.fixed(0.5f, 0.44f);
+        if (s.getItem() instanceof br.com.closelook.lab.SyringeItem || s.getItem() instanceof br.com.closelook.lab.DropperItem)
+            return net.minecraft.world.entity.EntityDimensions.fixed(0.36f, 0.09f);
+        if (s.getItem() instanceof br.com.closelook.lab.PillItem) return net.minecraft.world.entity.EntityDimensions.fixed(0.14f, 0.06f);
+        if (s.getItem() instanceof br.com.closelook.lab.MedicineItem m) return switch (m.kind) {
+            case BOTTLE -> net.minecraft.world.entity.EntityDimensions.fixed(0.26f, 0.36f);
+            case BOX -> net.minecraft.world.entity.EntityDimensions.fixed(0.34f, 0.24f);
+            case SYRUP -> net.minecraft.world.entity.EntityDimensions.fixed(0.26f, 0.42f);
+        };
+        if (s.getItem() instanceof br.com.closelook.lab.TestStripItem) return net.minecraft.world.entity.EntityDimensions.fixed(0.24f, 0.05f);
+        if (s.getItem() instanceof br.com.closelook.lab.SlideItem)
+            return net.minecraft.world.entity.EntityDimensions.fixed(0.3f, 0.05f + 0.035f * br.com.closelook.lab.SlideItem.stacked(s).size());
+        if (br.com.closelook.money.Money.piles(s))
+            return net.minecraft.world.entity.EntityDimensions.fixed(s.getCount() == 1 ? 0.3f : 0.4f, 0.05f + Math.min(64, s.getCount()) / 64f * 0.15f);
         return super.getDimensions(pose);
     }
 
@@ -94,14 +118,57 @@ public class PlacedCassetteEntity extends Entity {
         tag.put("Item", stack().save(new CompoundTag()));
     }
 
+    /** Itens de outros mods (ou do jogo) que também podem ser deixados deitados. */
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> PLACEABLE =
+            net.minecraft.tags.ItemTags.create(br.com.closelook.CloseLook.id("placeable"));
+
     /** Itens que podem ficar deitados na mesa. */
     public static boolean placeable(ItemStack s) {
-        return s.getItem() instanceof CassetteItem || s.getItem() instanceof br.com.closelook.item.PencilItem
+        return s.is(PLACEABLE) || s.getItem() instanceof CassetteItem || s.getItem() instanceof br.com.closelook.item.PencilItem
                 || s.getItem() instanceof br.com.closelook.item.DrinkwareItem
                 || s.getItem() instanceof br.com.closelook.item.LiquidVesselItem
                 || s.getItem() instanceof br.com.closelook.item.TablewareItem
                 || s.getItem() instanceof br.com.closelook.item.CigarItem
-                || s.getItem() instanceof br.com.closelook.item.LiquorItem;
+                || s.getItem() instanceof br.com.closelook.item.LiquorItem
+                || s.getItem() instanceof br.com.closelook.item.RealBookItem
+                || s.getItem() instanceof br.com.closelook.item.WritingToolItem
+                || s.getItem() instanceof br.com.closelook.item.DeskItem
+                || s.getItem() instanceof br.com.closelook.item.MagnifierItem
+                || s.getItem() instanceof br.com.closelook.item.StampItem
+                || s.getItem() instanceof br.com.closelook.lab.SlideItem
+                || s.getItem() instanceof br.com.closelook.lab.TestStripItem
+                || s.getItem() instanceof br.com.closelook.lab.TubeRackItem
+                || s.getItem() instanceof br.com.closelook.lab.SyringeItem
+                || s.getItem() instanceof br.com.closelook.lab.DropperItem
+                || s.getItem() instanceof br.com.closelook.lab.MedicineItem
+                || s.getItem() instanceof br.com.closelook.lab.MedicalGuideItem
+                || s.getItem() instanceof br.com.closelook.lab.GasCanisterItem
+                || s.getItem() instanceof br.com.closelook.lab.PillItem;
+    }
+
+    /** Quanto o que está em cima deste objeto sobe (guardanapo e porta-copos); 0 se não serve de apoio. */
+    private static double lift(ItemStack under, ItemStack over) {
+        if (isNapkin(under)) return isNapkin(over) || br.com.closelook.item.DeskItem.isCoaster(over) ? 0 : NAPKIN_HEIGHT;
+        return br.com.closelook.item.DeskItem.isCoaster(under) && over.getItem() instanceof br.com.closelook.item.DrinkwareItem
+                ? br.com.closelook.item.DeskItem.COASTER_HEIGHT : 0;
+    }
+
+    /** Porta-copos livre perto do ponto: o copo encaixa no meio dele. */
+    @javax.annotation.Nullable
+    private static PlacedCassetteEntity coasterNear(Level level, double x, double y, double z) {
+        PlacedCassetteEntity best = null;
+        double dist = 0.34 * 0.34;
+        for (PlacedCassetteEntity o : level.getEntitiesOfClass(PlacedCassetteEntity.class, new net.minecraft.world.phys.AABB(x - 0.5, y - 0.1, z - 0.5, x + 0.5, y + 0.2, z + 0.5))) {
+            if (o.isRemoved() || !br.com.closelook.item.DeskItem.isCoaster(o.stack())) continue;
+            double d = (o.getX() - x) * (o.getX() - x) + (o.getZ() - z) * (o.getZ() - z);
+            boolean taken = !level.getEntitiesOfClass(PlacedCassetteEntity.class, o.getBoundingBox().inflate(0, 0.1, 0).deflate(0.08, 0, 0.08),
+                    c -> !c.isRemoved() && c.stack().getItem() instanceof br.com.closelook.item.DrinkwareItem).isEmpty();
+            if (d < dist && !taken) {
+                dist = d;
+                best = o;
+            }
+        }
+        return best;
     }
 
     /** Agachado, clique na face de cima com o item: deita ele ali (perto de onde clicou, levemente girado). */
@@ -128,6 +195,7 @@ public class PlacedCassetteEntity extends Entity {
         return k == br.com.closelook.item.TablewareItem.Kind.PLATE || k == br.com.closelook.item.TablewareItem.Kind.BOWL
                 || k == br.com.closelook.item.TablewareItem.Kind.CUTLERY || k == br.com.closelook.item.TablewareItem.Kind.NAPKIN
                 || s.getItem() instanceof br.com.closelook.item.DrinkwareItem
+                || br.com.closelook.item.DeskItem.isCoaster(s)
                 || s.getItem() instanceof br.com.closelook.item.LiquorItem;
     }
 
@@ -141,6 +209,11 @@ public class PlacedCassetteEntity extends Entity {
         double half = Math.min(0.45, e.getBbWidth() / 2 + 0.02);
         double x = Math.max(clicked.getX() + half, Math.min(clicked.getX() + 1 - half, hit.x));
         double z = Math.max(clicked.getZ() + half, Math.min(clicked.getZ() + 1 - half, hit.z));
+        PlacedCassetteEntity coaster = held.getItem() instanceof br.com.closelook.item.DrinkwareItem ? coasterNear(level, hit.x, top, hit.z) : null;
+        if (coaster != null) {
+            x = coaster.getX();
+            z = coaster.getZ();
+        }
         e.moveTo(x, top, z, player.getYRot() + 180f, 0);
         // Não encosta em outro objeto, pilha de papéis ou porta-retrato — exceto em cima do guardanapo: prato, talheres,
         // copo etc. podem ficar sobre ele (montar o lugar à mesa).
@@ -149,15 +222,17 @@ public class PlacedCassetteEntity extends Entity {
                 || o instanceof DocumentPileEntity || o instanceof PhotoFrameEntity));
         boolean fits = touching.stream().allMatch(o -> o instanceof PlacedCassetteEntity pc
                 && (isNapkin(pc.stack()) && !isNapkin(e.stack()) || setting(pc.stack()) && setting(e.stack()) && !isNapkin(e.stack())));
-        boolean onNapkin = !isNapkin(e.stack()) && touching.stream().anyMatch(o -> o instanceof PlacedCassetteEntity pc && isNapkin(pc.stack()));
         if (!touching.isEmpty() && !fits) {
             player.displayClientMessage(net.minecraft.network.chat.Component.translatable("closelook.place.no_room"), true);
             return net.minecraft.world.InteractionResult.FAIL;
         }
-        if (onNapkin) e.moveTo(x, top + NAPKIN_HEIGHT, z, e.getYRot(), 0);
+        double up = 0;
+        for (var o : touching) if (o instanceof PlacedCassetteEntity pc) up = Math.max(up, lift(pc.stack(), e.stack()));
+        if (up > 0) e.moveTo(x, top + up, z, e.getYRot(), 0);
         level.addFreshEntity(e);
         level.playSound(null, x, top, z, SoundEvents.ITEM_FRAME_ADD_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 0.6f, 1.4f);
-        if (!player.getAbilities().instabuild) held.shrink(1);
+        // um exemplar é único: o livro sai da mão mesmo no criativo (senão os dois dividiriam marcadores e riscos)
+        if (!player.getAbilities().instabuild || br.com.closelook.item.RealBookItem.copyId(held) != null) held.shrink(e.stack().getCount());
         return net.minecraft.world.InteractionResult.CONSUME;
     }
 
@@ -191,8 +266,10 @@ public class PlacedCassetteEntity extends Entity {
         if (Double.isNaN(top)) top = DocumentPileEntity.supportTop(level(), below.below());
         if (Double.isNaN(top) || isNapkin(stack())) return top;
         var under = getBoundingBox().move(0, -NAPKIN_HEIGHT - 0.02, 0).deflate(0.01);
-        boolean napkin = !level().getEntities(this, under, o -> !o.isRemoved() && o instanceof PlacedCassetteEntity pc && isNapkin(pc.stack())).isEmpty();
-        return napkin ? top + NAPKIN_HEIGHT : top;
+        double up = 0;
+        for (Entity o : level().getEntities(this, under, o -> !o.isRemoved() && o instanceof PlacedCassetteEntity))
+            up = Math.max(up, lift(((PlacedCassetteEntity) o).stack(), stack()));
+        return top + up;
     }
 
     /** Sem apoio embaixo ou soterrada por um bloco inteiro: deve cair. */
@@ -210,12 +287,12 @@ public class PlacedCassetteEntity extends Entity {
 
     @Override
     public void tick() {
-        super.tick();
+        // Objeto parado: sem o tick de criatura (fogo, água, portal). Numa sala cheia, cada um confere o apoio num instante diferente.
         if (level().isClientSide) {
             smoke();
             return;
         }
-        if (tickCount % 20 != 0) return;
+        if ((tickCount + getId()) % 20 != 0) return;
         if (!placeable(stack()) || shouldDrop()) {
             dropAndDiscard();
             return;
@@ -226,7 +303,12 @@ public class PlacedCassetteEntity extends Entity {
     }
 
     /** Altura (a partir da base) do último clique neste objeto; NaN se não veio a posição. */
-    private double lastHitY = Double.NaN;
+    private double lastHitY = Double.NaN, lastHitSide;
+
+    /** Quanto para a direita do meio do objeto (visto de frente) foi o último clique, em blocos. */
+    public double lastHitSide() {
+        return lastHitSide;
+    }
 
     public double lastHitY() {
         return lastHitY;
@@ -236,11 +318,17 @@ public class PlacedCassetteEntity extends Entity {
     @Override
     public InteractionResult interactAt(Player player, net.minecraft.world.phys.Vec3 at, InteractionHand hand) {
         lastHitY = at.y;
+        double turn = Math.toRadians(getYRot());
+        lastHitSide = at.x * Math.cos(turn) + at.z * Math.sin(turn);
         return InteractionResult.PASS;
     }
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
+        if (stack().getItem() instanceof br.com.closelook.lab.MedicalGuideItem && hand == InteractionHand.MAIN_HAND && !player.isShiftKeyDown()) {
+            br.com.closelook.lab.MedicalGuideItem.read(level());
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
         try {
             return doInteract(player, hand);
         } finally {
@@ -250,21 +338,64 @@ public class PlacedCassetteEntity extends Entity {
 
     private InteractionResult doInteract(Player player, InteractionHand hand) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
-        if (level().isClientSide) return InteractionResult.SUCCESS;
+        if (level().isClientSide) {
+            // Livro na mesa: clique lê ali mesmo (agachado, pega).
+            if (!player.isShiftKeyDown() && stack().getItem() instanceof br.com.closelook.item.RealBookItem && !br.com.closelook.item.RealBookItem.isBlank(stack()))
+                net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                        () -> () -> br.com.closelook.client.book.ClientBooks.openEntity(getUUID()));
+            return InteractionResult.SUCCESS;
+        }
         ItemStack held = player.getItemInHand(hand);
         ItemStack here = stack();
+        if (!player.isShiftKeyDown() && here.getItem() instanceof br.com.closelook.item.RealBookItem && !br.com.closelook.item.RealBookItem.isBlank(here))
+            return InteractionResult.CONSUME;
+        // Tira de teste nova num copo, prato, garrafa ou amostra da mesa: testa sem pegar.
+        // Monte de dinheiro ou fichas: com o mesmo na mão, junta; agachado e de mãos vazias, pega um só.
+        if (br.com.closelook.money.Money.piles(here) && level().mayInteract(player, blockPosition())) {
+            int room = here.getMaxStackSize() - here.getCount();
+            if (ItemStack.isSameItemSameTags(held, here) && room > 0) {
+                int n = Math.min(room, player.isShiftKeyDown() ? 1 : held.getCount());
+                setStack(here.copyWithCount(here.getCount() + n));
+                if (!player.getAbilities().instabuild) held.shrink(n);
+                playSound(SoundEvents.ITEM_FRAME_ADD_ITEM, 0.5f, 1.6f);
+                return InteractionResult.CONSUME;
+            }
+            if (held.isEmpty() && player.isShiftKeyDown() && here.getCount() > 1) {
+                player.setItemInHand(hand, here.copyWithCount(1));
+                setStack(here.copyWithCount(here.getCount() - 1));
+                playSound(SoundEvents.ITEM_PICKUP, 0.5f, 1.5f);
+                return InteractionResult.CONSUME;
+            }
+        }
+        if (br.com.closelook.lab.TestStripItem.dip(player, held, here)) return InteractionResult.CONSUME;
+        if (br.com.closelook.lab.TubeRackItem.interact(this, player, hand, held, here)) return InteractionResult.CONSUME;
+        // Coletor de amostras no que está na mesa (copo, prato, garrafa, jarra, frasco, seringa...): coleta sem pegar.
+        if (held.getItem() instanceof br.com.closelook.item.SampleCollectorItem && br.com.closelook.core.LabService.collectable(here)
+                && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            br.com.closelook.core.LabService.collect(sp, held, here);
+            return InteractionResult.CONSUME;
+        }
+        if (br.com.closelook.lab.MedicineItem.interact(this, player, hand, held, here)) return InteractionResult.CONSUME;
+        ItemStack mixed = here.copy();
+        if (br.com.closelook.lab.DropperItem.touch(player, held, mixed, position().add(0, 0.2, 0))) {
+            setStack(mixed);
+            return InteractionResult.CONSUME;
+        }
+        if (br.com.closelook.item.DeskItem.interact(this, player, hand, held, here)) return InteractionResult.CONSUME;
+        if (here.getItem() instanceof br.com.closelook.lab.SlideItem && br.com.closelook.lab.SlideItem.interact(this, player, hand, held, here))
+            return InteractionResult.CONSUME;
+        // Copo na mão, clicando no porta-copos: encaixa em cima.
+        if (br.com.closelook.item.DeskItem.isCoaster(here) && held.getItem() instanceof br.com.closelook.item.DrinkwareItem) {
+            BlockPos below = BlockPos.containing(getX(), getY() - 0.01, getZ());
+            double top = DocumentPileEntity.supportTop(level(), below);
+            if (!Double.isNaN(top)) placeAt(level(), player, held, below, top, position());
+            return InteractionResult.CONSUME;
+        }
         if (TablewareActions.interact(this, player, hand, held, here)) return InteractionResult.CONSUME;
         boolean liquidHolder = here.getItem() instanceof br.com.closelook.item.DrinkwareItem
                 || here.getItem() instanceof br.com.closelook.item.LiquidVesselItem;
-        // Coletor de amostras no recipiente deixado na mesa: coleta sem pegar.
-        if (held.getItem() instanceof br.com.closelook.item.SampleCollectorItem && liquidHolder
-                && player instanceof net.minecraft.server.level.ServerPlayer sp) {
-            br.com.closelook.core.LabService.collect(sp, held, here);
-            setStack(here);
-            return InteractionResult.CONSUME;
-        }
         // Frasco pequeno cheio num copo com bebida: tempera.
-        if (held.getItem() instanceof br.com.closelook.item.LiquidVesselItem v && v.vial && br.com.closelook.world.Drink.filled(held)
+        if (br.com.closelook.item.LiquidVesselItem.pours(held)
                 && here.getItem() instanceof br.com.closelook.item.DrinkwareItem) {
             if (br.com.closelook.item.LiquidVesselItem.seasonFrom(player, held, here)) setStack(here);
             return InteractionResult.CONSUME;
@@ -299,7 +430,8 @@ public class PlacedCassetteEntity extends Entity {
 
     @Override
     public boolean isPickable() {
-        return !isRemoved();
+        return !isRemoved() && br.com.closelook.world.InteractionMode.allows(this,
+                stack().getItem() instanceof br.com.closelook.lab.MedicalGuideItem || stack().getItem() instanceof br.com.closelook.item.RealBookItem && !br.com.closelook.item.RealBookItem.isBlank(stack()));
     }
 
     @Override
@@ -309,7 +441,8 @@ public class PlacedCassetteEntity extends Entity {
 
     @Override
     public ItemStack getPickResult() {
-        return stack().copy();
+        ItemStack s = stack();
+        return br.com.closelook.item.RealBookItem.copyId(s) != null ? br.com.closelook.item.RealBookItem.pendingCopy(s) : s.copy();
     }
 
     @Override

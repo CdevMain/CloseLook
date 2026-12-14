@@ -50,7 +50,8 @@ public final class ServerEvents {
         int interval = CloseLookConfig.SERVER.saveIntervalSeconds.get() * 20;
         if (++ticks < interval) return;
         ticks = 0;
-        flush(event.getServer());
+        br.com.closelook.audio.RecordingStore.get(event.getServer()).flushLater();
+        flushData(event.getServer());
     }
 
     /** Antes de qualquer dado do mod ser lido: recupera arquivos corrompidos a partir da cópia anterior. */
@@ -71,6 +72,8 @@ public final class ServerEvents {
         br.com.closelook.audio.RecordingStore.close(event.getServer());
         InvestigationSync.clear();
         DocumentService.clear();
+        br.com.closelook.book.BookStorage.get(event.getServer()).flush();
+        br.com.closelook.core.BookService.clear();
         br.com.closelook.core.CharacterService.clear();
         br.com.closelook.core.ArchiveService.clear();
         br.com.closelook.core.QuestionService.clear();
@@ -90,6 +93,7 @@ public final class ServerEvents {
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         InvestigationSync.untrack(event.getEntity().getUUID());
         DocumentService.untrack(event.getEntity().getUUID());
+        br.com.closelook.core.BookService.untrack(event.getEntity().getUUID());
         br.com.closelook.core.CharacterService.untrack(event.getEntity().getUUID());
         br.com.closelook.core.ArchiveService.untrack(event.getEntity().getUUID());
         br.com.closelook.core.QuestionService.untrack(event.getEntity().getUUID());
@@ -100,6 +104,11 @@ public final class ServerEvents {
     public static void flush(MinecraftServer server) {
         // Fitas em uso que mudaram vão para o disco junto com o salvamento periódico.
         br.com.closelook.audio.RecordingStore.get(server).flush();
+        flushData(server);
+    }
+
+    private static void flushData(MinecraftServer server) {
+        br.com.closelook.book.BookStorage.get(server).flush();
         InvestigationStorage storage = InvestigationStorage.get(server);
         if (storage.isDirty() || DocumentStorage.get(server).isDirty()
                 || br.com.closelook.character.CharacterStorage.get(server).isDirty()

@@ -1,0 +1,1031 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "cr_orange_rim": "closelook:block/cr_orange_rim",
+    "cr_inner": "closelook:block/cr_inner",
+    "cr_orange": "closelook:block/cr_orange",
+    "cr_orange_stripe": "closelook:block/cr_orange_stripe",
+    "cr_plate": "closelook:block/cr_plate",
+    "particle": "closelook:block/cr_orange"
+  },
+  "elements": [
+    {
+      "name": "fundo",
+      "from": [
+        2.5,
+        0,
+        4
+      ],
+      "to": [
+        13.5,
+        0.6,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            15.4,
+            13.5,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "east": {
+          "uv": [
+            4,
+            15.4,
+            12,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            15.4,
+            13.5,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "west": {
+          "uv": [
+            4,
+            15.4,
+            12,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            4,
+            13.5,
+            12
+          ],
+          "texture": "#cr_inner"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            4,
+            13.5,
+            12
+          ],
+          "texture": "#cr_orange_rim"
+        }
+      }
+    },
+    {
+      "name": "frente",
+      "from": [
+        2.5,
+        0.6,
+        4
+      ],
+      "to": [
+        13.5,
+        6.5,
+        4.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            9.5,
+            13.5,
+            15.4
+          ],
+          "texture": "#cr_orange"
+        },
+        "east": {
+          "uv": [
+            11.4,
+            9.5,
+            12,
+            15.4
+          ],
+          "texture": "#cr_orange"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            9.5,
+            13.5,
+            15.4
+          ],
+          "texture": "#cr_inner"
+        },
+        "west": {
+          "uv": [
+            4,
+            9.5,
+            4.6,
+            15.4
+          ],
+          "texture": "#cr_orange"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            4,
+            13.5,
+            4.6
+          ],
+          "texture": "#cr_orange"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            11.4,
+            13.5,
+            12
+          ],
+          "texture": "#cr_orange"
+        }
+      }
+    },
+    {
+      "name": "tras",
+      "from": [
+        2.5,
+        0.6,
+        11.4
+      ],
+      "to": [
+        13.5,
+        6.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            9.5,
+            13.5,
+            15.4
+          ],
+          "texture": "#cr_inner"
+        },
+        "east": {
+          "uv": [
+            4,
+            9.5,
+            4.6,
+            15.4
+          ],
+          "texture": "#cr_orange"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            9.5,
+            13.5,
+            15.4
+          ],
+          "texture": "#cr_orange"
+        },
+        "west": {
+          "uv": [
+            11.4,
+            9.5,
+            12,
+            15.4
+          ],
+          "texture": "#cr_orange"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            11.4,
+            13.5,
+            12
+          ],
+          "texture": "#cr_orange"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            4,
+            13.5,
+            4.6
+          ],
+          "texture": "#cr_orange"
+        }
+      }
+    },
+    {
+      "name": "lado_o",
+      "from": [
+        2.5,
+        0.6,
+        4.6
+      ],
+      "to": [
+        3.1,
+        6.5,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.9,
+            9.5,
+            13.5,
+            15.4
+          ],
+          "texture": "#cr_orange"
+        },
+        "east": {
+          "uv": [
+            4.6,
+            9.5,
+            11.4,
+            15.4
+          ],
+          "texture": "#cr_inner"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            9.5,
+            3.1,
+            15.4
+          ],
+          "texture": "#cr_orange"
+        },
+        "west": {
+          "uv": [
+            4.6,
+            9.5,
+            11.4,
+            15.4
+          ],
+          "texture": "#cr_orange"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            4.6,
+            3.1,
+            11.4
+          ],
+          "texture": "#cr_orange"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            4.6,
+            3.1,
+            11.4
+          ],
+          "texture": "#cr_orange"
+        }
+      }
+    },
+    {
+      "name": "lado_l",
+      "from": [
+        12.9,
+        0.6,
+        4.6
+      ],
+      "to": [
+        13.5,
+        6.5,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            9.5,
+            3.1,
+            15.4
+          ],
+          "texture": "#cr_orange"
+        },
+        "east": {
+          "uv": [
+            4.6,
+            9.5,
+            11.4,
+            15.4
+          ],
+          "texture": "#cr_orange"
+        },
+        "south": {
+          "uv": [
+            12.9,
+            9.5,
+            13.5,
+            15.4
+          ],
+          "texture": "#cr_orange"
+        },
+        "west": {
+          "uv": [
+            4.6,
+            9.5,
+            11.4,
+            15.4
+          ],
+          "texture": "#cr_inner"
+        },
+        "up": {
+          "uv": [
+            12.9,
+            4.6,
+            13.5,
+            11.4
+          ],
+          "texture": "#cr_orange"
+        },
+        "down": {
+          "uv": [
+            12.9,
+            4.6,
+            13.5,
+            11.4
+          ],
+          "texture": "#cr_orange"
+        }
+      }
+    },
+    {
+      "name": "faixa",
+      "from": [
+        2.45,
+        3.9,
+        3.95
+      ],
+      "to": [
+        13.55,
+        5.1,
+        12.05
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.45,
+            10.9,
+            13.55,
+            12.1
+          ],
+          "texture": "#cr_orange_stripe"
+        },
+        "east": {
+          "uv": [
+            3.95,
+            10.9,
+            12.05,
+            12.1
+          ],
+          "texture": "#cr_orange_stripe"
+        },
+        "south": {
+          "uv": [
+            2.45,
+            10.9,
+            13.55,
+            12.1
+          ],
+          "texture": "#cr_orange_stripe"
+        },
+        "west": {
+          "uv": [
+            3.95,
+            10.9,
+            12.05,
+            12.1
+          ],
+          "texture": "#cr_orange_stripe"
+        }
+      }
+    },
+    {
+      "name": "placa",
+      "from": [
+        6,
+        1.4,
+        3.85
+      ],
+      "to": [
+        10,
+        3.6,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cr_plate"
+        },
+        "east": {
+          "uv": [
+            12,
+            12.4,
+            12.15,
+            14.6
+          ],
+          "texture": "#cr_plate"
+        },
+        "south": {
+          "uv": [
+            6,
+            12.4,
+            10,
+            14.6
+          ],
+          "texture": "#cr_plate"
+        },
+        "west": {
+          "uv": [
+            3.85,
+            12.4,
+            4,
+            14.6
+          ],
+          "texture": "#cr_plate"
+        },
+        "up": {
+          "uv": [
+            6,
+            3.85,
+            10,
+            4
+          ],
+          "texture": "#cr_plate"
+        },
+        "down": {
+          "uv": [
+            6,
+            12,
+            10,
+            12.15
+          ],
+          "texture": "#cr_plate"
+        }
+      }
+    },
+    {
+      "name": "placa_o",
+      "from": [
+        2.35,
+        1.2,
+        6.4
+      ],
+      "to": [
+        2.5,
+        3.4,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            12.6,
+            13.65,
+            14.8
+          ],
+          "texture": "#cr_plate"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            12.6,
+            9.6,
+            14.8
+          ],
+          "texture": "#cr_plate"
+        },
+        "south": {
+          "uv": [
+            2.35,
+            12.6,
+            2.5,
+            14.8
+          ],
+          "texture": "#cr_plate"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cr_plate"
+        },
+        "up": {
+          "uv": [
+            2.35,
+            6.4,
+            2.5,
+            9.6
+          ],
+          "texture": "#cr_plate"
+        },
+        "down": {
+          "uv": [
+            2.35,
+            6.4,
+            2.5,
+            9.6
+          ],
+          "texture": "#cr_plate"
+        }
+      }
+    },
+    {
+      "name": "placa_l",
+      "from": [
+        13.5,
+        1.2,
+        6.4
+      ],
+      "to": [
+        13.65,
+        3.4,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.35,
+            12.6,
+            2.5,
+            14.8
+          ],
+          "texture": "#cr_plate"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cr_plate"
+        },
+        "south": {
+          "uv": [
+            13.5,
+            12.6,
+            13.65,
+            14.8
+          ],
+          "texture": "#cr_plate"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            12.6,
+            9.6,
+            14.8
+          ],
+          "texture": "#cr_plate"
+        },
+        "up": {
+          "uv": [
+            13.5,
+            6.4,
+            13.65,
+            9.6
+          ],
+          "texture": "#cr_plate"
+        },
+        "down": {
+          "uv": [
+            13.5,
+            6.4,
+            13.65,
+            9.6
+          ],
+          "texture": "#cr_plate"
+        }
+      }
+    },
+    {
+      "name": "pega_o",
+      "from": [
+        2,
+        4.6,
+        6.4
+      ],
+      "to": [
+        2.5,
+        5.4,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            10.6,
+            14,
+            11.4
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            10.6,
+            9.6,
+            11.4
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "south": {
+          "uv": [
+            2,
+            10.6,
+            2.5,
+            11.4
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            10.6,
+            9.6,
+            11.4
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "up": {
+          "uv": [
+            2,
+            6.4,
+            2.5,
+            9.6
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "down": {
+          "uv": [
+            2,
+            6.4,
+            2.5,
+            9.6
+          ],
+          "texture": "#cr_orange_rim"
+        }
+      }
+    },
+    {
+      "name": "pega_l",
+      "from": [
+        13.5,
+        4.6,
+        6.4
+      ],
+      "to": [
+        14,
+        5.4,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            10.6,
+            2.5,
+            11.4
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            10.6,
+            9.6,
+            11.4
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "south": {
+          "uv": [
+            13.5,
+            10.6,
+            14,
+            11.4
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            10.6,
+            9.6,
+            11.4
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "up": {
+          "uv": [
+            13.5,
+            6.4,
+            14,
+            9.6
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "down": {
+          "uv": [
+            13.5,
+            6.4,
+            14,
+            9.6
+          ],
+          "texture": "#cr_orange_rim"
+        }
+      }
+    },
+    {
+      "name": "canto_2.3_3.8",
+      "from": [
+        2.3,
+        0,
+        3.8
+      ],
+      "to": [
+        3.0,
+        6.5,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.0,
+            9.5,
+            13.7,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "east": {
+          "uv": [
+            11.5,
+            9.5,
+            12.2,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "south": {
+          "uv": [
+            2.3,
+            9.5,
+            3.0,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "west": {
+          "uv": [
+            3.8,
+            9.5,
+            4.5,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "up": {
+          "uv": [
+            2.3,
+            3.8,
+            3.0,
+            4.5
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "down": {
+          "uv": [
+            2.3,
+            11.5,
+            3.0,
+            12.2
+          ],
+          "texture": "#cr_orange_rim"
+        }
+      }
+    },
+    {
+      "name": "canto_2.3_11.5",
+      "from": [
+        2.3,
+        0,
+        11.5
+      ],
+      "to": [
+        3.0,
+        6.5,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.0,
+            9.5,
+            13.7,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "east": {
+          "uv": [
+            3.8,
+            9.5,
+            4.5,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "south": {
+          "uv": [
+            2.3,
+            9.5,
+            3.0,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            9.5,
+            12.2,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "up": {
+          "uv": [
+            2.3,
+            11.5,
+            3.0,
+            12.2
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "down": {
+          "uv": [
+            2.3,
+            3.8,
+            3.0,
+            4.5
+          ],
+          "texture": "#cr_orange_rim"
+        }
+      }
+    },
+    {
+      "name": "canto_13_3.8",
+      "from": [
+        13,
+        0,
+        3.8
+      ],
+      "to": [
+        13.7,
+        6.5,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.3,
+            9.5,
+            3,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "east": {
+          "uv": [
+            11.5,
+            9.5,
+            12.2,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "south": {
+          "uv": [
+            13,
+            9.5,
+            13.7,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "west": {
+          "uv": [
+            3.8,
+            9.5,
+            4.5,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "up": {
+          "uv": [
+            13,
+            3.8,
+            13.7,
+            4.5
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "down": {
+          "uv": [
+            13,
+            11.5,
+            13.7,
+            12.2
+          ],
+          "texture": "#cr_orange_rim"
+        }
+      }
+    },
+    {
+      "name": "canto_13_11.5",
+      "from": [
+        13,
+        0,
+        11.5
+      ],
+      "to": [
+        13.7,
+        6.5,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.3,
+            9.5,
+            3,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "east": {
+          "uv": [
+            3.8,
+            9.5,
+            4.5,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "south": {
+          "uv": [
+            13,
+            9.5,
+            13.7,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            9.5,
+            12.2,
+            16.0
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "up": {
+          "uv": [
+            13,
+            11.5,
+            13.7,
+            12.2
+          ],
+          "texture": "#cr_orange_rim"
+        },
+        "down": {
+          "uv": [
+            13,
+            3.8,
+            13.7,
+            4.5
+          ],
+          "texture": "#cr_orange_rim"
+        }
+      }
+    }
+  ]
+}

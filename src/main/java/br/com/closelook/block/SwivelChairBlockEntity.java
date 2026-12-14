@@ -58,4 +58,10 @@ public class SwivelChairBlockEntity extends BlockEntity {
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
+
+    /** O encosto passa do bloco: sem isto a cadeira sumia na beira da tela (ou era desenhada até fora dela). */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition).inflate(0.4, 0, 0.4).expandTowards(0, 1, 0);
+    }
 }

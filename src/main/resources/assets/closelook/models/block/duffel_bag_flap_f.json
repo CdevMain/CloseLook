@@ -1,0 +1,156 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "cs_canvas": "closelook:block/cs_canvas",
+    "cs_strap": "closelook:block/cs_strap",
+    "cs_dark": "closelook:block/cs_dark",
+    "cs_zip": "closelook:block/cs_zip",
+    "particle": "closelook:block/cs_canvas"
+  },
+  "elements": [
+    {
+      "name": "aba_f0",
+      "from": [
+        2.0,
+        5.6,
+        4.8
+      ],
+      "to": [
+        3.5,
+        6.2,
+        7.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            9.8,
+            14.0,
+            10.4
+          ],
+          "texture": "#cs_canvas",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            8.2,
+            9.8,
+            11.2,
+            10.4
+          ],
+          "texture": "#cs_canvas",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            2.0,
+            9.8,
+            3.5,
+            10.4
+          ],
+          "texture": "#cs_strap",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            4.8,
+            9.8,
+            7.8,
+            10.4
+          ],
+          "texture": "#cs_canvas",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            2.0,
+            4.8,
+            3.5,
+            7.8
+          ],
+          "texture": "#cs_canvas",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            2.0,
+            8.2,
+            3.5,
+            11.2
+          ],
+          "texture": "#cs_dark"
+        }
+      }
+    },
+    {
+      "name": "dentes_f0",
+      "from": [
+        2.0,
+        5.85,
+        7.8
+      ],
+      "to": [
+        3.5,
+        6.28,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            9.72,
+            14.0,
+            10.15
+          ],
+          "texture": "#cs_zip"
+        },
+        "east": {
+          "uv": [
+            8,
+            9.72,
+            8.2,
+            10.15
+          ],
+          "texture": "#cs_zip"
+        },
+        "south": {
+          "uv": [
+            2.0,
+            9.72,
+            3.5,
+            10.15
+          ],
+          "texture": "#cs_zip"
+        },
+        "west": {
+          "uv": [
+            7.8,
+            9.72,
+            8,
+            10.15
+          ],
+          "texture": "#cs_zip"
+        },
+        "up": {
+          "uv": [
+            2.0,
+            7.8,
+            3.5,
+            8
+          ],
+          "texture": "#cs_zip"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            8,
+            3.5,
+            8.2
+          ],
+          "texture": "#cs_dark"
+        }
+      }
+    }
+  ]
+}

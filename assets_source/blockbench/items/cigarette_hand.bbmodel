@@ -1,0 +1,488 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "cigarette_hand",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "papel",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.6,
+        7.6,
+        2.4
+      ],
+      "to": [
+        8.4,
+        8.4,
+        9.6
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6.4,
+            7.6,
+            13.6,
+            8.4
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2.4,
+            7.6,
+            9.6,
+            8.4
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.6,
+            2.4,
+            8.4,
+            9.6
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.6,
+            6.4,
+            8.4,
+            13.6
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "62b7057a-2197-5160-b33c-eee11775c824"
+    },
+    {
+      "name": "piteira",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.64,
+        7.64,
+        9.6
+      ],
+      "to": [
+        8.36,
+        8.36,
+        10.6
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.64,
+            7.64,
+            8.36,
+            8.36
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            5.4,
+            7.64,
+            6.4,
+            8.36
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            7.64,
+            7.64,
+            8.36,
+            8.36
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            9.6,
+            7.64,
+            10.6,
+            8.36
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            7.64,
+            9.6,
+            8.36,
+            10.6
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            7.64,
+            5.4,
+            8.36,
+            6.4
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "6ee0194b-9cca-54ab-8c50-ab7f09ddfcaa"
+    },
+    {
+      "name": "fumo",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.7,
+        7.7,
+        2.1999999999999997
+      ],
+      "to": [
+        8.3,
+        8.3,
+        2.4
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.7,
+            7.7,
+            8.3,
+            8.3
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            13.6,
+            7.7,
+            13.8,
+            8.3
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            7.7,
+            7.7,
+            8.3,
+            8.3
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            2.2,
+            7.7,
+            2.4,
+            8.3
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            7.7,
+            2.2,
+            8.3,
+            2.4
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            7.7,
+            13.6,
+            8.3,
+            13.8
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "c4302dc7-d1bd-54eb-a4a9-f70f77ebd5d3"
+    }
+  ],
+  "outliner": [
+    "62b7057a-2197-5160-b33c-eee11775c824",
+    "6ee0194b-9cca-54ab-8c50-ab7f09ddfcaa",
+    "c4302dc7-d1bd-54eb-a4a9-f70f77ebd5d3"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "joint_paper.png",
+      "folder": "item",
+      "namespace": "bobeffects",
+      "id": "joint_paper",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "3353cc93-2436-5062-89ad-8a3bb1ca45a9",
+      "relative_path": "../../../src/main/resources/assets/bobeffects/textures/item/joint_paper.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhklEQVR4nLVS0QqAIAx0IQZh0P9/YM9FEtRLseBgjixJuxe9m8jdNgrzeJgCNLi4tosK4Ck9+iAsk9m3NSow1zo4nwAVR3CZVlPvLCx5IWouI+l3VC0CkBsJoGp7wMB45JjedMvWMGvfD5dV2SjwlE6/RDAKT5HsnVW5vto6Q0atE+FL94ETgjlvY/crYCYAAAAASUVORK5CYII="
+    },
+    {
+      "path": "",
+      "name": "joint_tip.png",
+      "folder": "item",
+      "namespace": "bobeffects",
+      "id": "joint_tip",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "c630cd2e-9c42-565f-aacf-5a984c8d20fd",
+      "relative_path": "../../../src/main/resources/assets/bobeffects/textures/item/joint_tip.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAi0lEQVR4nK1TQQ6AIAyThbMxHHyuj/IhPsQDIX5AswNmFGYA6YGlJSFrx8yxb/f0A8TH7NZE1HhJt8H7RETOuPyZ6ZHT4lxygVzTI6faVktgnbBVWVFHsE7oSfOq6VZ6akk/VjPkH2jjq7FksSUZWCl9tEq96b8PhM70I8aE2Do+iWyZGF/Lw1XuxQO/eWtjodIyQAAAAABJRU5ErkJggg=="
+    },
+    {
+      "path": "",
+      "name": "joint_filling.png",
+      "folder": "item",
+      "namespace": "bobeffects",
+      "id": "joint_filling",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "1872b84d-78d8-5e1f-b7d2-26a3d2ecf028",
+      "relative_path": "../../../src/main/resources/assets/bobeffects/textures/item/joint_filling.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoUlEQVR4nGNc0OTx/9adVwxqKmIMIBoG3gnxMAi9+wLn33rwgUFNQQBOwwBjVZzRfwYKABPMdGQAcg02AHIVMgDpYwEJqqEJIjsZ2VBkL4LFFASo5AV0J2JzKjKN7CpGqroAWwASchULNkFkAEoL2NKIGpRmpJoX3hFwKroXYTQLjIMrOSOnEbCBd16hGMpINS8Qciqyq5ABdVxASspDdxUAdNVir3T2vq8AAAAASUVORK5CYII="
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -12,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        12,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -6
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

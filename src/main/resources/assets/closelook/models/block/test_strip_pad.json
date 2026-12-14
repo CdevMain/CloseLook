@@ -1,0 +1,79 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "lb_pad": "closelook:block/lb_pad",
+    "particle": "closelook:block/lb_pad"
+  },
+  "elements": [
+    {
+      "name": "quadradinho",
+      "from": [
+        7.35,
+        0.12,
+        7.4
+      ],
+      "to": [
+        8.65,
+        0.24,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.35,
+            15.76,
+            8.65,
+            15.88
+          ],
+          "texture": "#lb_pad"
+        },
+        "east": {
+          "uv": [
+            7.4,
+            15.76,
+            8.6,
+            15.88
+          ],
+          "texture": "#lb_pad"
+        },
+        "south": {
+          "uv": [
+            7.35,
+            15.76,
+            8.65,
+            15.88
+          ],
+          "texture": "#lb_pad"
+        },
+        "west": {
+          "uv": [
+            7.4,
+            15.76,
+            8.6,
+            15.88
+          ],
+          "texture": "#lb_pad"
+        },
+        "up": {
+          "uv": [
+            7.35,
+            7.4,
+            8.65,
+            8.6
+          ],
+          "texture": "#lb_pad"
+        },
+        "down": {
+          "uv": [
+            7.35,
+            7.4,
+            8.65,
+            8.6
+          ],
+          "texture": "#lb_pad"
+        }
+      }
+    }
+  ]
+}

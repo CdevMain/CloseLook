@@ -1,0 +1,34 @@
+{
+  "loader": "forge:separate_transforms",
+  "base": {
+    "parent": "bobeffects:item/cigarette_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "bobeffects:item/cigarette"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "bobeffects:item/cigarette"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "bobeffects:item/cigarette"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "bobeffects:lit": 1
+      },
+      "model": "bobeffects:item/cigarette_lit"
+    }
+  ]
+}

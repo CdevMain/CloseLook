@@ -119,7 +119,13 @@ public final class DocumentRenderer {
         Font font = Minecraft.getInstance().font;
         int w = type.pageWidth(), h = type.pageHeight();
         RenderSystem.enableBlend();
-        if (!type.isNotes()) g.blit(paper(type), 0, 0, w, h, 0, 0, paperTexW(type), paperTexH(type), paperTexW(type), paperTexH(type));
+        if (page.book != null) br.com.closelook.client.book.BookPageRender.loose(g, page.book, page.bookMarks, page.edge == DocumentPage.CUT);
+        else if (!type.isNotes()) {
+            DocumentType look = page.paper.isEmpty() ? type : DocumentType.byName(page.paper);
+            if (page.edge != DocumentPage.WHOLE && look != DocumentType.PHOTO)
+                br.com.closelook.client.book.BookPageRender.looseEdge(g, paper(look), paperTexW(look), paperTexH(look), w, h, page.edge == DocumentPage.CUT);
+            else g.blit(paper(look), 0, 0, w, h, 0, 0, paperTexW(look), paperTexH(look), paperTexW(look), paperTexH(look));
+        }
         if (page.isNoteGroup()) {
             for (int s = 0; s < page.notes; s++) {
                 int nx = DocumentRules.noteX(s, page.notes), ny = DocumentRules.noteY(s, page.notes);
@@ -131,6 +137,10 @@ public final class DocumentRenderer {
         boolean clip = !type.isNotes() && clipToPage(g, w, h);
         for (DocumentLayer l : page.layers) if (l.kind == DocumentLayer.Kind.IMAGE && l.watermark) drawWatermark(g, page, l, ctx, w, h);
         for (DocumentLayer l : page.layers) if (!(l.kind == DocumentLayer.Kind.IMAGE && l.watermark)) drawLayer(g, font, page, l, ctx);
+        if (!page.strokes.isEmpty()) {
+            prepareBlend(g);
+            StrokeTools.draw(g, page.strokes);
+        }
         if (page.crumpled) {
             // Depois de texto o lote desliga a transparência; sem religar, as dobras viram borrões opacos.
             prepareBlend(g);

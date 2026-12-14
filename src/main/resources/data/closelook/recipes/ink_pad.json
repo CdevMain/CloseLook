@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "W",
+    "I",
+    "N"
+  ],
+  "key": {
+    "W": {
+      "tag": "minecraft:wool_carpets"
+    },
+    "I": {
+      "item": "minecraft:ink_sac"
+    },
+    "N": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "closelook:ink_pad",
+    "count": 1
+  }
+}

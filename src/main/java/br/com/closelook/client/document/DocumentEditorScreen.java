@@ -47,6 +47,9 @@ public class DocumentEditorScreen extends Screen implements BoardChild {
     private int stable;
     private int activeSlot;
     private boolean sprites;
+    private int spriteScroll;
+    /** Os PNGs da pasta do servidor, pedidos ao abrir a grade de marcas. */
+    public static List<br.com.closelook.core.Markers.Marker> markers = List.of();
     private boolean dirty, saving, conflict;
     private boolean dragging;
     private double dragOffX, dragOffY;
@@ -147,15 +150,27 @@ public class DocumentEditorScreen extends Screen implements BoardChild {
         select(page.layers.size() - 1);
     }
 
+    /** Até oito desenhos diferentes. */
+    /** Procurados no inventário só ao montar a tela, não a cada quadro. */
+    private List<net.minecraft.world.item.ItemStack> icons = List.of();
+
+    private static List<net.minecraft.world.item.ItemStack> heldIcons() {
+        List<net.minecraft.world.item.ItemStack> out = new java.util.ArrayList<>();
+        var p = Minecraft.getInstance().player;
+        if (p == null) return out;
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (var s : br.com.closelook.core.DeskTools.all(p, s -> !br.com.closelook.item.PaperIconItem.image(s).isEmpty()))
+            if (out.size() < 8 && seen.add(br.com.closelook.item.PaperIconItem.image(s))) out.add(s);
+        return out;
+    }
+
     /** Carimbos gerados no inventário do jogador (o servidor confere de novo ao salvar). */
     private static List<br.com.closelook.document.StampDesign> heldStamps() {
         List<br.com.closelook.document.StampDesign> out = new java.util.ArrayList<>();
         var p = Minecraft.getInstance().player;
         if (p == null) return out;
         java.util.Set<java.util.UUID> seen = new java.util.HashSet<>();
-        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-            var st = p.getInventory().getItem(i);
-            if (!(st.getItem() instanceof br.com.closelook.item.StampItem)) continue;
+        for (var st : br.com.closelook.core.DeskTools.all(p, s -> s.getItem() instanceof br.com.closelook.item.StampItem)) {
             var d = br.com.closelook.document.StampDesign.of(st);
             if (d != null && seen.add(d.id())) out.add(d);
         }
@@ -286,6 +301,16 @@ public class DocumentEditorScreen extends Screen implements BoardChild {
             addRenderableWidget(sb);
         }
 
+        // Papelzinhos com desenho no inventário: um clique põe o ícone na página (depois pode virar marca d'água).
+        icons = heldIcons();
+        for (int i = 0; i < icons.size(); i++) {
+            String hash = br.com.closelook.item.PaperIconItem.image(icons.get(i));
+            Button ib = br.com.closelook.client.screen.CloseLookButton.builder(Component.empty(), b -> addImage(hash, 64, 64))
+                    .bounds(width - RIGHT_W - 26, 52 + i * 22, 20, 20).build();
+            ib.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("closelook.icon.insert")));
+            addRenderableWidget(ib);
+        }
+
         int x = 6, y = 30, w = LEFT_W - 12;
         addRenderableWidget(br.com.closelook.client.screen.CloseLookButton.builder(Component.translatable("closelook.button.add_text"), b -> addText()).bounds(x, y, w, 18).build());
         y += 21;
@@ -294,6 +319,8 @@ public class DocumentEditorScreen extends Screen implements BoardChild {
         y += 21;
         addRenderableWidget(br.com.closelook.client.screen.CloseLookButton.builder(Component.translatable(sprites ? "closelook.button.hide_sprites" : "closelook.button.add_sprite"), b -> {
             sprites = !sprites;
+            spriteScroll = 0;
+            if (sprites) NetworkHandler.sendToServer(new br.com.closelook.network.packets.C2SMarkers());
             rebuildWidgets();
         }).bounds(x, y, w, 18).build());
         y += 21;
@@ -383,12 +410,13 @@ public class DocumentEditorScreen extends Screen implements BoardChild {
                     l.watermark, () -> l.watermark = !l.watermark);
             py += 20;
         }
-        if (l.kind == DocumentLayer.Kind.SPRITE && l.sprite == br.com.closelook.document.DocumentSprite.FINGERPRINT) {
+        if (l.kind == DocumentLayer.Kind.SPRITE && l.sprite != null && l.sprite.evidence()) {
+            String hint = "closelook.field." + (l.sprite.blood() ? "blood_name" : "print_name");
             net.minecraft.client.gui.components.EditBox name = new net.minecraft.client.gui.components.EditBox(font, rx, py, rw, 16,
-                    Component.translatable("closelook.field.print_name"));
+                    Component.translatable(hint));
             name.setMaxLength(32);
             name.setValue(l.printName);
-            name.setHint(Component.translatable("closelook.field.print_name"));
+            name.setHint(Component.translatable(hint));
             name.setResponder(v -> {
                 l.printName = v;
                 dirty = true;
@@ -396,9 +424,10 @@ public class DocumentEditorScreen extends Screen implements BoardChild {
             addRenderableWidget(name);
             py += 18;
             if (!l.printName.isEmpty()) {
-                addRenderableWidget(new net.minecraft.client.gui.components.StringWidget(rx, py, rw, 10,
-                        Component.translatable(l.printReal ? "closelook.field.print_real" : "closelook.field.print_fake"), font).alignLeft());
-                py += 12;
+                var note = new net.minecraft.client.gui.components.MultiLineTextWidget(rx, py,
+                        Component.translatable(l.printReal ? "closelook.field.print_real" : "closelook.field.print_fake"), font).setMaxWidth(rw);
+                addRenderableWidget(note);
+                py += note.getHeight() + 3;
             }
         }
         if (l.kind == DocumentLayer.Kind.TEXT || (l.kind == DocumentLayer.Kind.SPRITE && l.sprite != null && l.sprite.tintable())) {
@@ -487,51 +516,96 @@ public class DocumentEditorScreen extends Screen implements BoardChild {
         else if (saving) g.drawString(font, Component.translatable("closelook.board.saving"), LEFT_W + 8, height - 17, CloseLookUi.MUTED, false);
         if (error != null) g.drawString(font, error, LEFT_W + 8, height - 17, 0xFFE07A5F, false);
         super.render(g, mx, my, pt);
+        for (int i = 0; i < icons.size(); i++)
+            PaperIconArt.draw(g, br.com.closelook.item.PaperIconItem.pixels(icons.get(i)), width - RIGHT_W - 24, 54 + i * 22, 16);
         if (stampMenu != null) stampMenu.render(g, font, mx, my);
         if (stamping != null)
             g.drawString(font, Component.translatable("closelook.stamp.placing", stamping.serial()), LEFT_W + 8, height - 17, CloseLookUi.LABEL, false);
         if (sprites) {
-            DocumentSprite hover = spriteAt(mx, my);
-            if (hover != null) g.renderTooltip(font, Component.translatable(hover.translationKey()), mx, my);
+            int at = cellAt(mx, my), own = at - DocumentSprite.values().length;
+            if (at >= 0) g.renderTooltip(font, own < 0 ? Component.translatable(DocumentSprite.values()[at].translationKey())
+                    : own < markers.size() ? Component.literal(markers.get(own).name()) : Component.translatable("closelook.editor.markers.folder"), mx, my);
         }
     }
 
-    private static final int SP = 28;
+    /** As marcas do mod, as da pasta e, no próprio mundo, o quadrinho que abre a pasta. */
+    private int cells() {
+        return DocumentSprite.values().length + markers.size() + (minecraft.hasSingleplayerServer() ? 1 : 0);
+    }
+
+    /** Em tela baixa, quatro colunas de quadrinhos menores. */
+    private int spriteCols() {
+        return spritesY() + (cells() + 2) / 3 * 28 > height - 4 ? 4 : 3;
+    }
+
+    private int spriteSize() {
+        return spriteCols() == 3 ? 28 : 21;
+    }
 
     private int spritesY() {
         return 30 + 21 * 4 + (page.isNoteGroup() && page.notes > 1 ? 21 : 0) + 4;
     }
 
-    private DocumentSprite spriteAt(double mx, double my) {
-        DocumentSprite[] all = DocumentSprite.values();
-        for (int i = 0; i < all.length; i++) {
-            int sx = 6 + (i % 3) * SP, sy = spritesY() + (i / 3) * SP;
-            if (CloseLookUi.inside(mx, my, sx, sy, SP - 2, SP - 2)) return all[i];
-        }
+    /** Quanto a grade passa da tela: é o que a roda do mouse rola. */
+    private int spriteOverflow() {
+        return Math.max(0, spritesY() + (cells() + spriteCols() - 1) / spriteCols() * spriteSize() - (height - 4));
+    }
+
+    private static br.com.closelook.core.Markers.Marker marker(String hash) {
+        for (var m : markers) if (m.hash().equals(hash)) return m;
         return null;
+    }
+
+    private int cellAt(double mx, double my) {
+        if (my < spritesY() || my > height - 4) return -1;
+        for (int i = 0; i < cells(); i++) {
+            int sx = 6 + (i % spriteCols()) * spriteSize(), sy = spritesY() + (i / spriteCols()) * spriteSize() - spriteScroll;
+            if (CloseLookUi.inside(mx, my, sx, sy, spriteSize() - 2, spriteSize() - 2)) return i;
+        }
+        return -1;
+    }
+
+    private void pickCell(int i) {
+        int own = i - DocumentSprite.values().length;
+        if (own < 0) addSprite(DocumentSprite.values()[i]);
+        else if (own < markers.size()) addImage(markers.get(own).hash(), markers.get(own).width(), markers.get(own).height());
+        else net.minecraft.Util.getPlatform().openFile(br.com.closelook.core.Markers.folder().toFile());
     }
 
     private void renderSprites(GuiGraphics g, int mx, int my) {
         DocumentSprite[] all = DocumentSprite.values();
-        for (int i = 0; i < all.length; i++) {
-            DocumentSprite s = all[i];
-            int sx = 6 + (i % 3) * SP, sy = spritesY() + (i / 3) * SP;
-            boolean hover = CloseLookUi.inside(mx, my, sx, sy, SP - 2, SP - 2);
-            g.fill(sx, sy, sx + SP - 2, sy + SP - 2, hover ? CloseLookUi.PAPER_HOVER : CloseLookUi.PAPER);
-            float f = Math.min(22f / s.width(), 22f / s.height());
-            int w = Math.max(1, Math.round(s.width() * f)), h = Math.max(1, Math.round(s.height() * f));
-            if (s.tintable()) g.setColor(0.15f, 0.2f, 0.4f, 1);
+        spriteScroll = Math.min(spriteScroll, spriteOverflow());
+        int cols = spriteCols(), size = spriteSize(), over = cellAt(mx, my);
+        g.enableScissor(0, spritesY(), LEFT_W, height - 4);
+        for (int i = 0; i < cells(); i++) {
+            int sx = 6 + (i % cols) * size, sy = spritesY() + (i / cols) * size - spriteScroll, own = i - all.length;
+            if (sy + size < spritesY() || sy > height) continue;
+            g.fill(sx, sy, sx + size - 2, sy + size - 2, over == i ? CloseLookUi.PAPER_HOVER : CloseLookUi.PAPER);
+            if (own >= markers.size()) {
+                g.drawCenteredString(font, "+", sx + size / 2 - 1, sy + size / 2 - 5, 0xFF5A4636);
+                continue;
+            }
+            int iw = own < 0 ? all[i].width() : markers.get(own).width(), ih = own < 0 ? all[i].height() : markers.get(own).height();
+            float f = Math.min((size - 6f) / iw, (size - 6f) / ih);
+            int w = Math.max(1, Math.round(iw * f)), h = Math.max(1, Math.round(ih * f)), x = sx + (size - 2 - w) / 2, y = sy + (size - 2 - h) / 2;
             com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-            g.blit(DocumentRenderer.sprite(s), sx + (SP - 2 - w) / 2, sy + (SP - 2 - h) / 2, w, h, 0, 0, s.width(), s.height(),
-                    s.width(), s.height());
-            g.setColor(1, 1, 1, 1);
+            if (own < 0) {
+                if (all[i].tintable()) g.setColor(0.15f, 0.2f, 0.4f, 1);
+                g.blit(DocumentRenderer.sprite(all[i]), x, y, w, h, 0, 0, iw, ih, iw, ih);
+                g.setColor(1, 1, 1, 1);
+            } else {
+                var e = ClientImages.get(markers.get(own).hash(), view.context());
+                if (e.state == ClientImages.State.READY && e.texture != null) g.blit(e.texture, x, y, w, h, 0, 0, iw, ih, iw, ih);
+                else g.drawCenteredString(font, e.state == ClientImages.State.FAILED ? "✕" : "…", sx + size / 2 - 1, sy + size / 2 - 5, 0xFF5A4636);
+            }
         }
+        g.disableScissor();
     }
 
     private String layerLabel(DocumentLayer l) {
         return switch (l.kind) {
             case TEXT -> "T  " + (l.text.isBlank() ? "…" : l.text.replace('\n', ' '));
-            case IMAGE -> l.watermark ? "◌  " + Component.translatable("closelook.editor.watermark").getString()
+            case IMAGE -> marker(l.image) != null ? "✦  " + marker(l.image).name() : l.watermark ? "◌  " + Component.translatable("closelook.editor.watermark").getString()
                     : "▣  " + Component.translatable("closelook.editor.image").getString();
             case SPRITE -> "✦  " + (l.sprite == null ? "?" : Component.translatable(l.sprite.translationKey()).getString());
             case STAMP -> "◉  " + Component.translatable("closelook.stamp.layer", l.stampDesign().serial()).getString();
@@ -588,9 +662,9 @@ public class DocumentEditorScreen extends Screen implements BoardChild {
             return true;
         }
         if (sprites) {
-            DocumentSprite s = spriteAt(mx, my);
-            if (s != null) {
-                addSprite(s);
+            int cell = cellAt(mx, my);
+            if (cell >= 0) {
+                pickCell(cell);
                 return true;
             }
         }
@@ -647,6 +721,10 @@ public class DocumentEditorScreen extends Screen implements BoardChild {
         if (mx >= rx && my >= listY && my < listY + LIST_ROWS * ROW) {
             int max = Math.max(0, page.layers.size() * ROW - LIST_ROWS * ROW);
             listScroll = (int) Math.max(0, Math.min(max, listScroll - delta * ROW));
+            return true;
+        }
+        if (sprites && mx < LEFT_W && my >= spritesY()) {
+            spriteScroll = (int) Math.max(0, Math.min(spriteOverflow(), spriteScroll - delta * spriteSize()));
             return true;
         }
         DocumentLayer l = sel();

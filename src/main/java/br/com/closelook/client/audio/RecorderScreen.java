@@ -14,7 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
-/** Tela do gravador: fita, etiqueta escrita à mão, contador e (no gravador colocado) os botões. */
+/** Tela do gravador: fita, etiqueta escrita à mão, contador e botões. */
 public class RecorderScreen extends AbstractContainerScreen<RecorderMenu> {
     private EditBox label;
     private Button save;
@@ -43,10 +43,9 @@ public class RecorderScreen extends AbstractContainerScreen<RecorderMenu> {
             final int a = i;
             controls[i] = addRenderableWidget(br.com.closelook.client.screen.CloseLookButton.builder(Component.literal(icons[i]),
                             b -> NetworkHandler.sendToServer(new C2SRecorderAction(a, "")))
-                    .bounds(leftPos + 8 + i * 26 + (i >= 2 ? 64 : 0), topPos + 66, 24, 18)
+                    .bounds(leftPos + 8 + i * 26 + (i >= 2 ? 58 : 0), topPos + 66, 24, 18)
                     .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("closelook.recorder." + keys[i])))
                     .build());
-            controls[i].visible = menu.placed();
         }
     }
 
@@ -71,9 +70,9 @@ public class RecorderScreen extends AbstractContainerScreen<RecorderMenu> {
         g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF2B2B30);
         g.fill(x + 1, y + 1, x + imageWidth - 1, y + imageHeight - 1, 0xFF3C3C43);
         // janela da fita
-        g.fill(x + 60, y + 40, x + 116, y + 64, 0xFF1A1A1E);
-        g.fill(x + 79, y + 45, x + 97, y + 63, 0xFF55555E);
-        g.fill(x + 80, y + 46, x + 96, y + 62, 0xFF26262B);
+        g.fill(x + 130, y + 40, x + 168, y + 64, 0xFF1A1A1E);
+        g.fill(x + 140, y + 43, x + 158, y + 61, 0xFF55555E);
+        g.fill(x + 141, y + 44, x + 157, y + 60, 0xFF26262B);
         for (var s : menu.slots) {
             if (s.index == 0) continue;
             g.fill(x + s.x - 1, y + s.y - 1, x + s.x + 17, y + s.y + 17, 0xFF55555E);
@@ -96,17 +95,30 @@ public class RecorderScreen extends AbstractContainerScreen<RecorderMenu> {
         g.drawString(font, playerInventoryTitle, 8, inventoryLabelY, 0xB0B0B0, false);
         int head = menu.get(RecorderMenu.D_HEAD) * 100, len = menu.get(RecorderMenu.D_LEN) * 100, cap = menu.get(RecorderMenu.D_CAP) * 100;
         if (menu.hasTape()) {
-            String time = CassetteTier.clock(head) + " / " + CassetteTier.clock(len) + "  (" + CassetteTier.clock(cap) + ")";
-            g.drawString(font, time, 8, 42, 0xD8D8D8, false);
-        } else g.drawString(font, Component.translatable("closelook.recorder.insert_tape"), 8, 42, 0x9A9AA6, false);
+            String time = CassetteTier.clock(head) + " / " + CassetteTier.clock(len) + " (" + CassetteTier.clock(cap) + ")";
+            line(g, time, 42, 0xD8D8D8);
+        } else line(g, Component.translatable("closelook.recorder.insert_tape").getString(), 42, 0x9A9AA6);
         boolean rewinding = menu.get(RecorderMenu.D_MODE) == 3;
         RecorderMode mode = RecorderMode.values()[Math.max(0, Math.min(2, menu.get(RecorderMenu.D_MODE)))];
         if (rewinding) g.drawString(font, Component.translatable("closelook.recorder.mode.rewinding"), 8, 54, 0xE0B040, false);
-        if (menu.placed()) {
+        if (!rewinding) {
             boolean blink = mode != RecorderMode.RECORDING || (System.currentTimeMillis() / 500) % 2 == 0;
             int c = mode == RecorderMode.RECORDING ? 0xFF4040 : mode == RecorderMode.PLAYING ? 0x50D070 : 0x9A9AA6;
-            if (blink && !rewinding) g.drawString(font, Component.translatable("closelook.recorder.mode." + mode.getSerializedName()), 8, 54, c, false);
-        } else g.drawString(font, Component.translatable("closelook.recorder.place_hint"), 8, 54, 0x9A9AA6, false);
+            if (blink) g.drawString(font, Component.translatable("closelook.recorder.mode." + mode.getSerializedName()), 8, 54, c, false);
+        }
+    }
+
+    /** Espaço do texto, até a janela da fita. */
+    private static final int TEXT_W = 118;
+
+    /** Uma linha ao lado da janela da fita; a que não couber encolhe em vez de passar por cima dela. */
+    private void line(GuiGraphics g, String text, int y, int color) {
+        float k = Math.min(1, TEXT_W / (float) Math.max(1, font.width(text)));
+        g.pose().pushPose();
+        g.pose().translate(8, y + 4 * (1 - k), 0);
+        g.pose().scale(k, k, 1);
+        g.drawString(font, text, 0, 0, color, false);
+        g.pose().popPose();
     }
 
     @Override

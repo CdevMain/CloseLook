@@ -35,6 +35,10 @@ public final class CloseLook {
         ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
+        br.com.closelook.lab.Lab.register(modBus);
+        br.com.closelook.carry.Carry.register(modBus);
+        br.com.closelook.money.Cash.register(modBus);
+        br.com.closelook.gametest.JackStandIn.register(modBus);
         br.com.closelook.registry.ModEntities.ENTITY_TYPES.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
         ModRecipes.SERIALIZERS.register(modBus);

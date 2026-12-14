@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "R",
+    "G",
+    "G"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:slime_ball"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    }
+  },
+  "result": {
+    "item": "closelook:dropper",
+    "count": 2
+  }
+}

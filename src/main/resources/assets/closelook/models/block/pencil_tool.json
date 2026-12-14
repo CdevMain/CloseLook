@@ -1,0 +1,219 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "dk_yellow": "closelook:block/dk_yellow",
+    "dk_pale": "closelook:block/dk_pale",
+    "dk_lead": "closelook:block/dk_lead",
+    "particle": "closelook:block/dk_yellow"
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "from": [
+        7.6,
+        0,
+        7.6
+      ],
+      "to": [
+        8.4,
+        5.8,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            10.2,
+            8.4,
+            16.0
+          ],
+          "texture": "#dk_yellow"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            10.2,
+            8.4,
+            16.0
+          ],
+          "texture": "#dk_yellow"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            10.2,
+            8.4,
+            16.0
+          ],
+          "texture": "#dk_yellow"
+        },
+        "west": {
+          "uv": [
+            7.6,
+            10.2,
+            8.4,
+            16.0
+          ],
+          "texture": "#dk_yellow"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": "#dk_yellow"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": "#dk_yellow"
+        }
+      }
+    },
+    {
+      "name": "madeira",
+      "from": [
+        7.7,
+        5.8,
+        7.7
+      ],
+      "to": [
+        8.3,
+        6.5,
+        8.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.7,
+            9.5,
+            8.3,
+            10.2
+          ],
+          "texture": "#dk_pale"
+        },
+        "east": {
+          "uv": [
+            7.7,
+            9.5,
+            8.3,
+            10.2
+          ],
+          "texture": "#dk_pale"
+        },
+        "south": {
+          "uv": [
+            7.7,
+            9.5,
+            8.3,
+            10.2
+          ],
+          "texture": "#dk_pale"
+        },
+        "west": {
+          "uv": [
+            7.7,
+            9.5,
+            8.3,
+            10.2
+          ],
+          "texture": "#dk_pale"
+        },
+        "up": {
+          "uv": [
+            7.7,
+            7.7,
+            8.3,
+            8.3
+          ],
+          "texture": "#dk_pale"
+        },
+        "down": {
+          "uv": [
+            7.7,
+            7.7,
+            8.3,
+            8.3
+          ],
+          "texture": "#dk_pale"
+        }
+      }
+    },
+    {
+      "name": "grafite",
+      "from": [
+        7.87,
+        6.5,
+        7.87
+      ],
+      "to": [
+        8.13,
+        7,
+        8.13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.87,
+            9,
+            8.13,
+            9.5
+          ],
+          "texture": "#dk_lead"
+        },
+        "east": {
+          "uv": [
+            7.87,
+            9,
+            8.13,
+            9.5
+          ],
+          "texture": "#dk_lead"
+        },
+        "south": {
+          "uv": [
+            7.87,
+            9,
+            8.13,
+            9.5
+          ],
+          "texture": "#dk_lead"
+        },
+        "west": {
+          "uv": [
+            7.87,
+            9,
+            8.13,
+            9.5
+          ],
+          "texture": "#dk_lead"
+        },
+        "up": {
+          "uv": [
+            7.87,
+            7.87,
+            8.13,
+            8.13
+          ],
+          "texture": "#dk_lead"
+        },
+        "down": {
+          "uv": [
+            7.87,
+            7.87,
+            8.13,
+            8.13
+          ],
+          "texture": "#dk_lead"
+        }
+      }
+    }
+  ]
+}

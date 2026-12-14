@@ -1,0 +1,58 @@
+{
+  "loader": "forge:separate_transforms",
+  "base": {
+    "parent": "bobeffects:item/rolling_paper_0"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "bobeffects:item/rolling_paper"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "bobeffects:item/rolling_paper"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "bobeffects:item/rolling_paper"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "bobeffects:roll": 0.19
+      },
+      "model": "bobeffects:item/rolling_paper_use_1"
+    },
+    {
+      "predicate": {
+        "bobeffects:roll": 0.39
+      },
+      "model": "bobeffects:item/rolling_paper_use_2"
+    },
+    {
+      "predicate": {
+        "bobeffects:roll": 0.59
+      },
+      "model": "bobeffects:item/rolling_paper_use_3"
+    },
+    {
+      "predicate": {
+        "bobeffects:roll": 0.79
+      },
+      "model": "bobeffects:item/rolling_paper_use_4"
+    },
+    {
+      "predicate": {
+        "bobeffects:roll": 0.99
+      },
+      "model": "bobeffects:item/rolling_paper_use_5"
+    }
+  ]
+}

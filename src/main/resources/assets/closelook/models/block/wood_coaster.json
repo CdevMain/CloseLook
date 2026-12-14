@@ -1,0 +1,357 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "dk_wood": "closelook:block/dk_wood",
+    "dk_cork": "closelook:block/dk_cork",
+    "dk_wood_dark": "closelook:block/dk_wood_dark",
+    "particle": "closelook:block/dk_wood"
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "from": [
+        5.2,
+        0,
+        5.2
+      ],
+      "to": [
+        10.8,
+        0.42,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2,
+            15.58,
+            10.8,
+            16.0
+          ],
+          "texture": "#dk_wood"
+        },
+        "east": {
+          "uv": [
+            5.2,
+            15.58,
+            10.8,
+            16.0
+          ],
+          "texture": "#dk_wood"
+        },
+        "south": {
+          "uv": [
+            5.2,
+            15.58,
+            10.8,
+            16.0
+          ],
+          "texture": "#dk_wood"
+        },
+        "west": {
+          "uv": [
+            5.2,
+            15.58,
+            10.8,
+            16.0
+          ],
+          "texture": "#dk_wood"
+        },
+        "up": {
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            10.8
+          ],
+          "texture": "#dk_cork"
+        },
+        "down": {
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            10.8
+          ],
+          "texture": "#dk_wood"
+        }
+      }
+    },
+    {
+      "name": "beirada_n",
+      "from": [
+        5.2,
+        0.42,
+        5.2
+      ],
+      "to": [
+        10.8,
+        0.62,
+        5.65
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "east": {
+          "uv": [
+            10.35,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "south": {
+          "uv": [
+            5.2,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "west": {
+          "uv": [
+            5.2,
+            15.38,
+            5.65,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "up": {
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            5.65
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "down": {
+          "uv": [
+            5.2,
+            10.35,
+            10.8,
+            10.8
+          ],
+          "texture": "#dk_wood_dark"
+        }
+      }
+    },
+    {
+      "name": "beirada_s",
+      "from": [
+        5.2,
+        0.42,
+        10.350000000000001
+      ],
+      "to": [
+        10.8,
+        0.62,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "east": {
+          "uv": [
+            5.2,
+            15.38,
+            5.65,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "south": {
+          "uv": [
+            5.2,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "west": {
+          "uv": [
+            10.35,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "up": {
+          "uv": [
+            5.2,
+            10.35,
+            10.8,
+            10.8
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "down": {
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            5.65
+          ],
+          "texture": "#dk_wood_dark"
+        }
+      }
+    },
+    {
+      "name": "beirada_o",
+      "from": [
+        5.2,
+        0.42,
+        5.65
+      ],
+      "to": [
+        5.65,
+        0.62,
+        10.350000000000001
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.35,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "east": {
+          "uv": [
+            5.65,
+            15.38,
+            10.35,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "south": {
+          "uv": [
+            5.2,
+            15.38,
+            5.65,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "west": {
+          "uv": [
+            5.65,
+            15.38,
+            10.35,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "up": {
+          "uv": [
+            5.2,
+            5.65,
+            5.65,
+            10.35
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "down": {
+          "uv": [
+            5.2,
+            5.65,
+            5.65,
+            10.35
+          ],
+          "texture": "#dk_wood_dark"
+        }
+      }
+    },
+    {
+      "name": "beirada_l",
+      "from": [
+        10.350000000000001,
+        0.42,
+        5.65
+      ],
+      "to": [
+        10.8,
+        0.62,
+        10.350000000000001
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2,
+            15.38,
+            5.65,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "east": {
+          "uv": [
+            5.65,
+            15.38,
+            10.35,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "south": {
+          "uv": [
+            10.35,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "west": {
+          "uv": [
+            5.65,
+            15.38,
+            10.35,
+            15.58
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "up": {
+          "uv": [
+            10.35,
+            5.65,
+            10.8,
+            10.35
+          ],
+          "texture": "#dk_wood_dark"
+        },
+        "down": {
+          "uv": [
+            10.35,
+            5.65,
+            10.8,
+            10.35
+          ],
+          "texture": "#dk_wood_dark"
+        }
+      }
+    }
+  ]
+}

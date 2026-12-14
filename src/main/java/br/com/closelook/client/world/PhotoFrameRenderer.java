@@ -27,6 +27,11 @@ public class PhotoFrameRenderer extends EntityRenderer<PhotoFrameEntity> {
 
     @Override
     public void render(PhotoFrameEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (!StaticMeshes.submit(pose, e, light, e.displays(), null, 0, (p, b, l) -> draw(e, p, b, l))) draw(e, pose, buffers, light);
+        super.render(e, yaw, pt, pose, buffers, light);
+    }
+
+    private static void draw(PhotoFrameEntity e, PoseStack pose, MultiBufferSource buffers, int light) {
         boolean wall = e.isWall();
         pose.pushPose();
         pose.mulPoseMatrix(FrameLayout.frame(e.getYRot(), wall));
@@ -35,7 +40,7 @@ public class PhotoFrameRenderer extends EntityRenderer<PhotoFrameEntity> {
             float hw = FrameLayout.wallOuterW() / 2, hh = FrameLayout.wallOuterH() / 2, b = FrameLayout.WALL_BORDER, d = FrameLayout.WALL_DEPTH;
             drawFrame(pose, buffers, light, hw, hh, b, d);
             // divisórias finas entre as células
-            VertexConsumer w = buffers.getBuffer(RenderType.entitySolid(WOOD));
+            VertexConsumer w = WorldBatch.buffer(WorldBatch.OPAQUE, buffers, RenderType.entitySolid(WOOD));
             box(pose, w, -0.012f, -hh + b, -d * 0.6f, 0.012f, hh - b, -0.004f, light);
             box(pose, w, -hw + b, -0.012f, -d * 0.6f, hw - b, 0.012f, -0.004f, light);
             for (int i = 0; i < photos.length; i++) {
@@ -53,7 +58,7 @@ public class PhotoFrameRenderer extends EntityRenderer<PhotoFrameEntity> {
             pose.pushPose();
             pose.translate(0, -hh * 0.2f, d);
             pose.mulPose(Axis.XP.rotationDegrees(-22));
-            box(pose, buffers.getBuffer(RenderType.entitySolid(WOOD)), -0.03f, -hh * 0.85f, 0, 0.03f, 0, 0.012f, light);
+            box(pose, WorldBatch.buffer(WorldBatch.OPAQUE, buffers, RenderType.entitySolid(WOOD)), -0.03f, -hh * 0.85f, 0, 0.03f, 0, 0.012f, light);
             pose.popPose();
             if (photos.length > 0 && photos[0] != null) {
                 pose.pushPose();
@@ -63,13 +68,12 @@ public class PhotoFrameRenderer extends EntityRenderer<PhotoFrameEntity> {
             }
         }
         pose.popPose();
-        super.render(e, yaw, pt, pose, buffers, light);
     }
 
     /** Fundo de feltro e as quatro réguas da moldura (a frente fica em z = -d). */
     private static void drawFrame(PoseStack pose, MultiBufferSource buffers, int light, float hw, float hh, float b, float d) {
-        box(pose, buffers.getBuffer(RenderType.entitySolid(BACK)), -hw + b, -hh + b, -0.001f, hw - b, hh - b, d * 0.5f, light);
-        VertexConsumer w = buffers.getBuffer(RenderType.entitySolid(WOOD));
+        box(pose, WorldBatch.buffer(WorldBatch.OPAQUE, buffers, RenderType.entitySolid(BACK)), -hw + b, -hh + b, -0.001f, hw - b, hh - b, d * 0.5f, light);
+        VertexConsumer w = WorldBatch.buffer(WorldBatch.OPAQUE, buffers, RenderType.entitySolid(WOOD));
         box(pose, w, -hw, hh - b, -d, hw, hh, d, light);
         box(pose, w, -hw, -hh, -d, hw, -hh + b, d, light);
         box(pose, w, -hw, -hh + b, -d, -hw + b, hh - b, d, light);

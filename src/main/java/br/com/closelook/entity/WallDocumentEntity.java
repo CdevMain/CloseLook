@@ -70,10 +70,32 @@ public class WallDocumentEntity extends HangingEntity implements PaperHolder, IE
 
     /** Dados de exibição sincronizados de cada papel (lado cliente), na ordem de desenho. */
     public List<CompoundTag> displays() {
-        List<CompoundTag> out = new ArrayList<>();
-        ListTag l = entityData.get(DATA_SHEET).getList("sheets", Tag.TAG_COMPOUND);
-        for (int i = 0; i < l.size(); i++) out.add(l.getCompound(i));
-        return out;
+        CompoundTag t = entityData.get(DATA_SHEET);
+        if (t != shownOf) {
+            List<CompoundTag> out = new ArrayList<>();
+            ListTag l = t.getList("sheets", Tag.TAG_COMPOUND);
+            for (int i = 0; i < l.size(); i++) out.add(l.getCompound(i));
+            shown = java.util.Collections.unmodifiableList(out);
+            shownOf = t;
+            places = null;
+        }
+        return shown;
+    }
+
+    private CompoundTag shownOf;
+    private List<CompoundTag> shown;
+    private org.joml.Matrix4f[] places;
+    private float placesYaw;
+
+    /** Posição de desenho de cada papel, calculada uma vez por mudança. */
+    public org.joml.Matrix4f place(int i) {
+        List<CompoundTag> d = displays();
+        if (places == null || placesYaw != getYRot()) {
+            placesYaw = getYRot();
+            places = new org.joml.Matrix4f[Math.min(d.size(), WallLayout.MAX)];
+            for (int k = 0; k < places.length; k++) places[k] = WallLayout.local(placesYaw, d, k);
+        }
+        return places[i];
     }
 
     /** Primeiro papel (compatibilidade com quem só conhece um papel por parede). */

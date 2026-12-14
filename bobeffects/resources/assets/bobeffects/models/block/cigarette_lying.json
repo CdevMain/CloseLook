@@ -1,0 +1,219 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "joint_paper": "bobeffects:item/joint_paper",
+    "joint_tip": "bobeffects:item/joint_tip",
+    "joint_filling": "bobeffects:item/joint_filling",
+    "particle": "bobeffects:item/joint_paper"
+  },
+  "elements": [
+    {
+      "name": "papel",
+      "from": [
+        7.6,
+        0.0,
+        6.199999999999999
+      ],
+      "to": [
+        8.4,
+        0.8,
+        10.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": "#joint_paper"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            15.2,
+            10.4,
+            16.0
+          ],
+          "texture": "#joint_paper"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": "#joint_paper"
+        },
+        "west": {
+          "uv": [
+            5.6,
+            15.2,
+            9.6,
+            16.0
+          ],
+          "texture": "#joint_paper"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            5.6,
+            8.4,
+            9.6
+          ],
+          "texture": "#joint_paper"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            6.4,
+            8.4,
+            10.4
+          ],
+          "texture": "#joint_paper"
+        }
+      }
+    },
+    {
+      "name": "piteira",
+      "from": [
+        7.64,
+        0.040000000000000036,
+        10.2
+      ],
+      "to": [
+        8.36,
+        0.76,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.64,
+            15.24,
+            8.36,
+            15.96
+          ],
+          "texture": "#joint_tip"
+        },
+        "east": {
+          "uv": [
+            5.4,
+            15.24,
+            6.4,
+            15.96
+          ],
+          "texture": "#joint_tip"
+        },
+        "south": {
+          "uv": [
+            7.64,
+            15.24,
+            8.36,
+            15.96
+          ],
+          "texture": "#joint_tip"
+        },
+        "west": {
+          "uv": [
+            9.6,
+            15.24,
+            10.6,
+            15.96
+          ],
+          "texture": "#joint_tip"
+        },
+        "up": {
+          "uv": [
+            7.64,
+            9.6,
+            8.36,
+            10.6
+          ],
+          "texture": "#joint_tip"
+        },
+        "down": {
+          "uv": [
+            7.64,
+            5.4,
+            8.36,
+            6.4
+          ],
+          "texture": "#joint_tip"
+        }
+      }
+    },
+    {
+      "name": "fumo",
+      "from": [
+        7.7,
+        0.10000000000000003,
+        5.999999999999999
+      ],
+      "to": [
+        8.3,
+        0.7,
+        6.199999999999999
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.7,
+            15.3,
+            8.3,
+            15.9
+          ],
+          "texture": "#joint_filling"
+        },
+        "east": {
+          "uv": [
+            10.4,
+            15.3,
+            10.6,
+            15.9
+          ],
+          "texture": "#joint_filling"
+        },
+        "south": {
+          "uv": [
+            7.7,
+            15.3,
+            8.3,
+            15.9
+          ],
+          "texture": "#joint_filling"
+        },
+        "west": {
+          "uv": [
+            5.4,
+            15.3,
+            5.6,
+            15.9
+          ],
+          "texture": "#joint_filling"
+        },
+        "up": {
+          "uv": [
+            7.7,
+            5.4,
+            8.3,
+            5.6
+          ],
+          "texture": "#joint_filling"
+        },
+        "down": {
+          "uv": [
+            7.7,
+            10.4,
+            8.3,
+            10.6
+          ],
+          "texture": "#joint_filling"
+        }
+      }
+    }
+  ]
+}

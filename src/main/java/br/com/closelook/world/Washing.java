@@ -40,8 +40,9 @@ public final class Washing {
     }
 
     public static boolean washable(ItemStack s) {
+        if (s.getItem() instanceof br.com.closelook.lab.SlideItem) return !br.com.closelook.lab.SlideItem.isEmpty(s) && br.com.closelook.lab.SlideItem.stacked(s).isEmpty();
         if (!Drink.dirty(s)) return false;
-        if (s.getItem() instanceof DrinkwareItem) return true;
+        if (s.getItem() instanceof DrinkwareItem || s.getItem() instanceof br.com.closelook.lab.SyringeItem) return true;
         TablewareItem.Kind k = TablewareItem.kind(s);
         return k != null && k.washable();
     }
@@ -64,7 +65,13 @@ public final class Washing {
 
     /** Limpa a louça (sai o resto e o DNA de quem usou). */
     public static void wash(Player p, ItemStack s, BlockPos at) {
+        if (s.getItem() instanceof br.com.closelook.lab.SlideItem) br.com.closelook.lab.SlideItem.clean(s);
         Drink.wash(s);
+        ItemStack cutlery = TablewareItem.setPart(s, TablewareItem.SET_CUTLERY);
+        if (!cutlery.isEmpty()) {
+            Drink.wash(cutlery);
+            TablewareItem.setPart(s, TablewareItem.SET_CUTLERY, cutlery);
+        }
         Level level = p.level();
         level.playSound(null, at, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.5f, 1.4f);
         if (level instanceof ServerLevel sl)

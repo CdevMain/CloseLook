@@ -1,0 +1,480 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "cigarette_lit_lying",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "papel",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.6,
+        0.0,
+        6.799999999999999
+      ],
+      "to": [
+        8.4,
+        0.8,
+        10.2
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6.4,
+            15.2,
+            9.8,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6.2,
+            15.2,
+            9.6,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.6,
+            6.2,
+            8.4,
+            9.6
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.6,
+            6.4,
+            8.4,
+            9.8
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "9f14b8d3-2c92-56ea-a77f-9b3867781119"
+    },
+    {
+      "name": "piteira",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.64,
+        0.040000000000000036,
+        10.2
+      ],
+      "to": [
+        8.36,
+        0.76,
+        11.2
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.64,
+            15.24,
+            8.36,
+            15.96
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            5.4,
+            15.24,
+            6.4,
+            15.96
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            7.64,
+            15.24,
+            8.36,
+            15.96
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            9.6,
+            15.24,
+            10.6,
+            15.96
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            7.64,
+            9.6,
+            8.36,
+            10.6
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            7.64,
+            5.4,
+            8.36,
+            6.4
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "8b6eeb18-9eb2-51fd-876d-b1efafaee92d"
+    },
+    {
+      "name": "cinza",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.63,
+        0.030000000000000027,
+        6.299999999999999
+      ],
+      "to": [
+        8.37,
+        0.77,
+        6.799999999999999
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.63,
+            15.23,
+            8.37,
+            15.97
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            9.8,
+            15.23,
+            10.3,
+            15.97
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            7.63,
+            15.23,
+            8.37,
+            15.97
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            5.7,
+            15.23,
+            6.2,
+            15.97
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            7.63,
+            5.7,
+            8.37,
+            6.2
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            7.63,
+            9.8,
+            8.37,
+            10.3
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "723bc2f6-91d2-5cf4-add0-4a5750cba940"
+    },
+    {
+      "name": "brasa",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.67,
+        0.07,
+        5.999999999999999
+      ],
+      "to": [
+        8.33,
+        0.73,
+        6.299999999999999
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.67,
+            15.27,
+            8.33,
+            15.93
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            10.3,
+            15.27,
+            10.6,
+            15.93
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            7.67,
+            15.27,
+            8.33,
+            15.93
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            5.4,
+            15.27,
+            5.7,
+            15.93
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            7.67,
+            5.4,
+            8.33,
+            5.7
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            7.67,
+            10.3,
+            8.33,
+            10.6
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "6504dbd4-7c9d-554d-99e2-0c9de7f7d4ee"
+    }
+  ],
+  "outliner": [
+    "9f14b8d3-2c92-56ea-a77f-9b3867781119",
+    "8b6eeb18-9eb2-51fd-876d-b1efafaee92d",
+    "723bc2f6-91d2-5cf4-add0-4a5750cba940",
+    "6504dbd4-7c9d-554d-99e2-0c9de7f7d4ee"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "joint_paper.png",
+      "folder": "item",
+      "namespace": "bobeffects",
+      "id": "joint_paper",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "3353cc93-2436-5062-89ad-8a3bb1ca45a9",
+      "relative_path": "../../../src/main/resources/assets/bobeffects/textures/item/joint_paper.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhklEQVR4nLVS0QqAIAx0IQZh0P9/YM9FEtRLseBgjixJuxe9m8jdNgrzeJgCNLi4tosK4Ck9+iAsk9m3NSow1zo4nwAVR3CZVlPvLCx5IWouI+l3VC0CkBsJoGp7wMB45JjedMvWMGvfD5dV2SjwlE6/RDAKT5HsnVW5vto6Q0atE+FL94ETgjlvY/crYCYAAAAASUVORK5CYII="
+    },
+    {
+      "path": "",
+      "name": "joint_tip.png",
+      "folder": "item",
+      "namespace": "bobeffects",
+      "id": "joint_tip",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "c630cd2e-9c42-565f-aacf-5a984c8d20fd",
+      "relative_path": "../../../src/main/resources/assets/bobeffects/textures/item/joint_tip.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAi0lEQVR4nK1TQQ6AIAyThbMxHHyuj/IhPsQDIX5AswNmFGYA6YGlJSFrx8yxb/f0A8TH7NZE1HhJt8H7RETOuPyZ6ZHT4lxygVzTI6faVktgnbBVWVFHsE7oSfOq6VZ6akk/VjPkH2jjq7FksSUZWCl9tEq96b8PhM70I8aE2Do+iWyZGF/Lw1XuxQO/eWtjodIyQAAAAABJRU5ErkJggg=="
+    },
+    {
+      "path": "",
+      "name": "joint_ash.png",
+      "folder": "item",
+      "namespace": "bobeffects",
+      "id": "joint_ash",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "6e9a5b1c-ad22-5fdb-90e0-2170a556b9ec",
+      "relative_path": "../../../src/main/resources/assets/bobeffects/textures/item/joint_ash.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAg0lEQVR4nGPsaKn7zwAFKipKDHfu3GNA5+MSBwFGZAPIAUwwxoMHj1AkYHxC4iwwJ6E7TUFBDi6O7HRkmjpeeEDAqegAXZyFkFPRQx8dMFLNC6SGPgwwUi0dIANiog/GZwE5CRSQ+EIfFJC4vMRIVS/gcyoudeCkjOwkYhIUspco9gIAVJZqs4OnYdgAAAAASUVORK5CYII="
+    },
+    {
+      "path": "",
+      "name": "joint_ember.png",
+      "folder": "item",
+      "namespace": "bobeffects",
+      "id": "joint_ember",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "e2a1aa9f-711b-562b-9593-f665864a699d",
+      "relative_path": "../../../src/main/resources/assets/bobeffects/textures/item/joint_ember.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhElEQVR4nGP8nyf3nwEKVl/5wxCqwwKn0cXRAUicEdkAcgATnBVghEoTKc5IPRcwQPyEjY9LHNWAACOMgALz0cVhfKp6YTURTsWljvH/voD/DBvOQZwEopGcisLHIc5IVS/AALFeopILAkhLeejiTKAAQXEajI8UUDA+NnEaegEd4FAHAFmFZzhaYUmdAAAAAElFTkSuQmCC"
+    }
+  ]
+}

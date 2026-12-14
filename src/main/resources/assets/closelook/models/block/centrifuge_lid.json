@@ -1,0 +1,150 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "lb_glass": "closelook:block/lb_glass",
+    "lb_black": "closelook:block/lb_black",
+    "particle": "closelook:block/lb_glass"
+  },
+  "elements": [
+    {
+      "name": "tampa",
+      "from": [
+        2,
+        8,
+        13.4
+      ],
+      "to": [
+        14,
+        19.4,
+        13.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0.0,
+            14,
+            8
+          ],
+          "texture": "#lb_glass"
+        },
+        "east": {
+          "uv": [
+            2.1,
+            0.0,
+            2.6,
+            8
+          ],
+          "texture": "#lb_glass"
+        },
+        "south": {
+          "uv": [
+            2,
+            0.0,
+            14,
+            8
+          ],
+          "texture": "#lb_glass"
+        },
+        "west": {
+          "uv": [
+            13.4,
+            0.0,
+            13.9,
+            8
+          ],
+          "texture": "#lb_glass"
+        },
+        "up": {
+          "uv": [
+            2,
+            13.4,
+            14,
+            13.9
+          ],
+          "texture": "#lb_glass"
+        },
+        "down": {
+          "uv": [
+            2,
+            2.1,
+            14,
+            2.6
+          ],
+          "texture": "#lb_glass"
+        }
+      }
+    },
+    {
+      "name": "puxador",
+      "from": [
+        7,
+        18.4,
+        13.9
+      ],
+      "to": [
+        9,
+        18.9,
+        14.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.0,
+            9,
+            0.0
+          ],
+          "texture": "#lb_black"
+        },
+        "east": {
+          "uv": [
+            1.7,
+            0.0,
+            2.1,
+            0.0
+          ],
+          "texture": "#lb_black"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.0,
+            9,
+            0.0
+          ],
+          "texture": "#lb_black"
+        },
+        "west": {
+          "uv": [
+            13.9,
+            0.0,
+            14.3,
+            0.0
+          ],
+          "texture": "#lb_black"
+        },
+        "up": {
+          "uv": [
+            7,
+            13.9,
+            9,
+            14.3
+          ],
+          "texture": "#lb_black"
+        },
+        "down": {
+          "uv": [
+            7,
+            1.7,
+            9,
+            2.1
+          ],
+          "texture": "#lb_black"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

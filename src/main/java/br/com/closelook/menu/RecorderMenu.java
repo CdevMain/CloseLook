@@ -26,8 +26,8 @@ import net.minecraftforge.network.NetworkHooks;
 import javax.annotation.Nullable;
 
 /**
- * Tela do gravador: o slot da fita, a etiqueta da fita e (no gravador colocado) os botões e o contador. No item, só
- * troca a fita e escreve a etiqueta: ele não grava nem toca fora do chão.
+ * Tela do gravador: o slot da fita, a etiqueta da fita, os botões e o contador. Colocado no chão, comanda
+ * o bloco; na mão ou no slot do Curios, o aparelho que a pessoa leva ({@link br.com.closelook.audio.WornRecorder}).
  */
 public class RecorderMenu extends AbstractContainerMenu {
     /** Dados sincronizados (em décimos de segundo, cabem no short do pacote): modo, cabeça, gravado, capacidade. */
@@ -49,7 +49,7 @@ public class RecorderMenu extends AbstractContainerMenu {
         this.pos = pos;
         this.hand = hand;
         this.be = be;
-        addSlot(new Slot(tape, 0, 80, 46) {
+        addSlot(new Slot(tape, 0, 141, 44) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return Cassette.is(stack);
@@ -77,11 +77,13 @@ public class RecorderMenu extends AbstractContainerMenu {
 
     /** Lado cliente. */
     public static RecorderMenu client(int id, Inventory inv, FriendlyByteBuf buf) {
-        boolean block = buf.readBoolean();
-        BlockPos pos = block ? buf.readBlockPos() : null;
-        InteractionHand hand = block ? null : buf.readEnum(InteractionHand.class);
+        int where = buf.readByte();
+        BlockPos pos = where == BLOCK ? buf.readBlockPos() : null;
+        InteractionHand hand = where == HAND ? buf.readEnum(InteractionHand.class) : null;
         return new RecorderMenu(id, inv, new SimpleContainer(1), new SimpleContainerData(4), pos, hand, null);
     }
+
+    private static final int BLOCK = 0, HAND = 1, WORN = 2;
 
     public boolean placed() {
         return pos != null;
@@ -135,22 +137,33 @@ public class RecorderMenu extends AbstractContainerMenu {
         };
         NetworkHooks.openScreen(p, new SimpleMenuProvider((id, inv, pl) -> new RecorderMenu(id, inv, c, d, pos, null, be),
                 Component.translatable("item.closelook.portable_recorder")), buf -> {
-            buf.writeBoolean(true);
+            buf.writeByte(BLOCK);
             buf.writeBlockPos(pos);
         });
     }
 
-    public static void openItem(ServerPlayer p, InteractionHand hand) {
-        Container c = new ItemTape(p, hand);
+    /** A tecla: abre o gravador que a pessoa leva, no slot ou na mochila. */
+    public static void openWorn(ServerPlayer p) {
+        if (br.com.closelook.audio.WornRecorder.of(p).isEmpty()) {
+            p.displayClientMessage(Component.translatable("closelook.recorder.none"), true);
+            return;
+        }
+        openItem(p, null);
+    }
+
+    public static void openItem(ServerPlayer p, @Nullable InteractionHand hand) {
+        ItemTape c = new ItemTape(p, hand);
         ContainerData d = new ContainerData() {
             @Override
             public int get(int i) {
                 ItemStack t = c.getItem(0);
                 if (t.isEmpty()) return 0;
                 var tier = Cassette.tier(t);
+                int mode = br.com.closelook.audio.WornRecorder.state(p, c.recorder()), head = br.com.closelook.audio.WornRecorder.head(p, c.recorder());
                 return switch (i) {
-                    case D_HEAD -> Cassette.head(t) / 100;
-                    case D_LEN -> Cassette.length(t) / 100;
+                    case D_MODE -> mode;
+                    case D_HEAD -> head / 100;
+                    case D_LEN -> Math.max(Cassette.length(t), mode == 1 ? head : 0) / 100;
                     case D_CAP -> tier == null ? 0 : tier.capacityMs / 100;
                     default -> 0;
                 };
@@ -167,8 +180,8 @@ public class RecorderMenu extends AbstractContainerMenu {
         };
         NetworkHooks.openScreen(p, new SimpleMenuProvider((id, inv, pl) -> new RecorderMenu(id, inv, c, d, null, hand, null),
                 Component.translatable("item.closelook.portable_recorder")), buf -> {
-            buf.writeBoolean(false);
-            buf.writeEnum(hand);
+            buf.writeByte(hand == null ? WORN : HAND);
+            if (hand != null) buf.writeEnum(hand);
         });
     }
 
@@ -182,7 +195,13 @@ public class RecorderMenu extends AbstractContainerMenu {
             ItemStack t = tape.getItem(0);
             if (t.isEmpty()) return;
             Cassette.setLabel(t, label);
-            tape.setItem(0, t); // grava de volta no item/bloco
+            // grava de volta no item, sem parar o que estiver rodando
+            if (tape instanceof ItemTape worn) PortableRecorderItem.setTape(worn.recorder(), t);
+            else tape.setItem(0, t);
+            return;
+        }
+        if (tape instanceof ItemTape worn) {
+            br.com.closelook.audio.WornRecorder.press(p, worn.recorder(), RecorderBlock.Button.values()[Math.max(0, Math.min(3, action))]);
             return;
         }
         if (be == null || be.isRemoved()) return;
@@ -209,7 +228,7 @@ public class RecorderMenu extends AbstractContainerMenu {
     public boolean stillValid(Player player) {
         if (be != null) return !be.isRemoved() && player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64;
         if (hand != null) return player.getItemInHand(hand).getItem() instanceof PortableRecorderItem;
-        return true;
+        return tape.stillValid(player);
     }
 
     /** Fita do gravador colocado (troca sempre com ele parado). */
@@ -263,15 +282,17 @@ public class RecorderMenu extends AbstractContainerMenu {
     /** Fita guardada no item na mão (BlockEntityTag, para ir junto quando o gravador é colocado). */
     private static final class ItemTape implements Container {
         private final Player player;
+        /** Nulo: o que a pessoa leva no slot ou na mochila. */
+        @Nullable
         private final InteractionHand hand;
 
-        ItemTape(Player player, InteractionHand hand) {
+        ItemTape(Player player, @Nullable InteractionHand hand) {
             this.player = player;
             this.hand = hand;
         }
 
         private ItemStack recorder() {
-            ItemStack s = player.getItemInHand(hand);
+            ItemStack s = hand != null ? player.getItemInHand(hand) : player instanceof ServerPlayer sp ? br.com.closelook.audio.WornRecorder.of(sp) : ItemStack.EMPTY;
             return s.getItem() instanceof PortableRecorderItem ? s : ItemStack.EMPTY;
         }
 
@@ -294,7 +315,9 @@ public class RecorderMenu extends AbstractContainerMenu {
         @Override
         public ItemStack removeItem(int i, int n) {
             ItemStack t = getItem(i);
-            if (!t.isEmpty() && n > 0) PortableRecorderItem.setTape(recorder(), ItemStack.EMPTY);
+            if (t.isEmpty() || n <= 0) return t;
+            t = halt();
+            PortableRecorderItem.setTape(recorder(), ItemStack.EMPTY);
             return t;
         }
 
@@ -306,7 +329,16 @@ public class RecorderMenu extends AbstractContainerMenu {
         @Override
         public void setItem(int i, ItemStack stack) {
             ItemStack r = recorder();
-            if (i == 0 && !r.isEmpty()) PortableRecorderItem.setTape(r, stack);
+            if (i != 0 || r.isEmpty()) return;
+            halt();
+            PortableRecorderItem.setTape(r, stack);
+        }
+
+        /** Mexer na fita para o aparelho, que antes guarda nela o que gravou. */
+        private ItemStack halt() {
+            ItemStack r = recorder();
+            if (player instanceof ServerPlayer sp && br.com.closelook.audio.WornRecorder.state(sp, r) != 0) br.com.closelook.audio.WornRecorder.stop(sp);
+            return PortableRecorderItem.tape(r);
         }
 
         @Override

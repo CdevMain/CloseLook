@@ -1,0 +1,218 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "dk_neon": "closelook:block/dk_neon",
+    "dk_black": "closelook:block/dk_black",
+    "particle": "closelook:block/dk_neon"
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "from": [
+        7.4,
+        0,
+        7.4
+      ],
+      "to": [
+        8.6,
+        4,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.4,
+            12,
+            8.6,
+            16.0
+          ],
+          "texture": "#dk_neon"
+        },
+        "east": {
+          "uv": [
+            7.4,
+            12,
+            8.6,
+            16.0
+          ],
+          "texture": "#dk_neon"
+        },
+        "south": {
+          "uv": [
+            7.4,
+            12,
+            8.6,
+            16.0
+          ],
+          "texture": "#dk_neon"
+        },
+        "west": {
+          "uv": [
+            7.4,
+            12,
+            8.6,
+            16.0
+          ],
+          "texture": "#dk_neon"
+        },
+        "up": {
+          "uv": [
+            7.4,
+            7.4,
+            8.6,
+            8.6
+          ],
+          "texture": "#dk_neon"
+        },
+        "down": {
+          "uv": [
+            7.4,
+            7.4,
+            8.6,
+            8.6
+          ],
+          "texture": "#dk_neon"
+        }
+      }
+    },
+    {
+      "name": "tampa",
+      "from": [
+        7.35,
+        4,
+        7.35
+      ],
+      "to": [
+        8.65,
+        6,
+        8.65
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.35,
+            10,
+            8.65,
+            12
+          ],
+          "texture": "#dk_black"
+        },
+        "east": {
+          "uv": [
+            7.35,
+            10,
+            8.65,
+            12
+          ],
+          "texture": "#dk_black"
+        },
+        "south": {
+          "uv": [
+            7.35,
+            10,
+            8.65,
+            12
+          ],
+          "texture": "#dk_black"
+        },
+        "west": {
+          "uv": [
+            7.35,
+            10,
+            8.65,
+            12
+          ],
+          "texture": "#dk_black"
+        },
+        "up": {
+          "uv": [
+            7.35,
+            7.35,
+            8.65,
+            8.65
+          ],
+          "texture": "#dk_black"
+        },
+        "down": {
+          "uv": [
+            7.35,
+            7.35,
+            8.65,
+            8.65
+          ],
+          "texture": "#dk_black"
+        }
+      }
+    },
+    {
+      "name": "clipe",
+      "from": [
+        7.8,
+        4.2,
+        7.15
+      ],
+      "to": [
+        8.2,
+        5.8,
+        7.35
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.8,
+            10.2,
+            8.2,
+            11.8
+          ],
+          "texture": "#dk_black"
+        },
+        "east": {
+          "uv": [
+            8.65,
+            10.2,
+            8.85,
+            11.8
+          ],
+          "texture": "#dk_black"
+        },
+        "south": {
+          "uv": [
+            7.8,
+            10.2,
+            8.2,
+            11.8
+          ],
+          "texture": "#dk_black"
+        },
+        "west": {
+          "uv": [
+            7.15,
+            10.2,
+            7.35,
+            11.8
+          ],
+          "texture": "#dk_black"
+        },
+        "up": {
+          "uv": [
+            7.8,
+            7.15,
+            8.2,
+            7.35
+          ],
+          "texture": "#dk_black"
+        },
+        "down": {
+          "uv": [
+            7.8,
+            8.65,
+            8.2,
+            8.85
+          ],
+          "texture": "#dk_black"
+        }
+      }
+    }
+  ]
+}

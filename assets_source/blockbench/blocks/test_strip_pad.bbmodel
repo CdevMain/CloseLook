@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "test_strip_pad",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "quadradinho",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.35,
+        0.12,
+        7.4
+      ],
+      "to": [
+        8.65,
+        0.24,
+        8.6
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.35,
+            15.76,
+            8.65,
+            15.88
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7.4,
+            15.76,
+            8.6,
+            15.88
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.35,
+            15.76,
+            8.65,
+            15.88
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7.4,
+            15.76,
+            8.6,
+            15.88
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.35,
+            7.4,
+            8.65,
+            8.6
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.35,
+            7.4,
+            8.65,
+            8.6
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7d061955-9d15-537f-a6c6-60ee0d998485"
+    }
+  ],
+  "outliner": [
+    "7d061955-9d15-537f-a6c6-60ee0d998485"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "lb_pad.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "lb_pad",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "7c430e3e-ee0f-57f2-9509-7268069360d0",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/lb_pad.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABP0lEQVR4nE2TCw6EIAwFAXHV+x8WFYXNkIyhiUpL3+vXWErpOecQYwzv+wbO932H1lpA0Dn/fr/wPE9Y1zWUUsYdmCRwKCmFWutwOo5j2JDe+wB7z5c77AkH2FEUCM/z/MAIoGVZhr5t25ddrLV2jCiAiE4UdO1EkxAiHjPK1EsGCMzXdX1RyWTOAHJ0AuALSWytdQykp9A0wUQHaNMIsO/7uOOcSA12owC0L4IUIhKZrCVPvIjIl0zsLkQQzhOgH3Nj0RNg08EgCQTuhU3TDwwPmUR7gFgrF57n2s2W8tDpW3a7MAieG+jXrjsFe5QxzKMEDDMPwDkAJC6TfUk4WTNOrLBklmIvLBU/tzdxAauTQNw65m3t+BAVPzD8UGNS1uTqOh6iS2RfIHEHyGyUgNPMjoP1k4GOEJil/wO//B8muWIFNx0V1wAAAABJRU5ErkJggg=="
+    }
+  ]
+}

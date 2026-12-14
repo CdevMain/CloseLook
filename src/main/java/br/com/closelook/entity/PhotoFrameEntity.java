@@ -88,15 +88,22 @@ public class PhotoFrameEntity extends Entity implements PaperHolder {
 
     /** Fotos para o desenho, por célula (tag vazia = célula livre). */
     public CompoundTag[] displays() {
-        ListTag l = entityData.get(DATA_SLOTS).getList("s", Tag.TAG_COMPOUND);
+        CompoundTag t0 = entityData.get(DATA_SLOTS);
+        if (t0 == shownOf && shown.length == capacity()) return shown;
+        ListTag l = t0.getList("s", Tag.TAG_COMPOUND);
         CompoundTag[] out = new CompoundTag[capacity()];
         for (int i = 0; i < l.size(); i++) {
             CompoundTag t = l.getCompound(i);
             int slot = t.getByte("slot");
             if (slot >= 0 && slot < out.length) out[slot] = t;
         }
+        shown = out;
+        shownOf = t0;
         return out;
     }
+
+    private CompoundTag shownOf;
+    private CompoundTag[] shown;
 
     @Nullable
     public PaperSheet slot(int i) {
@@ -306,8 +313,7 @@ public class PhotoFrameEntity extends Entity implements PaperHolder {
 
     @Override
     public void tick() {
-        super.tick();
-        if (level().isClientSide || tickCount % 20 != 0) return;
+        if (level().isClientSide || (tickCount + getId()) % 20 != 0) return;
         if (!survives()) dropAll();
     }
 
@@ -365,7 +371,7 @@ public class PhotoFrameEntity extends Entity implements PaperHolder {
 
     @Override
     public boolean isPickable() {
-        return !isRemoved();
+        return !isRemoved() && br.com.closelook.world.InteractionMode.allows(this, isWall());
     }
 
     @Override

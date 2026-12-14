@@ -53,6 +53,11 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("typewriter", () -> BlockEntityType.Builder
                     .of(br.com.closelook.block.TypewriterBlockEntity::new, ModBlocks.TYPEWRITER.get()).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<br.com.closelook.block.BookShelfBlockEntity>> BOOK_SHELF =
+            BLOCK_ENTITIES.register("book_shelf", () -> BlockEntityType.Builder.of(br.com.closelook.block.BookShelfBlockEntity::new,
+                    ModBlocks.BOOK_SHELVES.values().stream().map(RegistryObject::get).toArray(net.minecraft.world.level.block.Block[]::new)).build(null));
+
     private ModBlockEntities() {
     }
 }

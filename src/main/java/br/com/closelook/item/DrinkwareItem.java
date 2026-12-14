@@ -51,7 +51,7 @@ public class DrinkwareItem extends Item {
         ItemStack cup = player.getItemInHand(hand);
         InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
         ItemStack other = player.getItemInHand(otherHand);
-        if (other.getItem() instanceof LiquidVesselItem v && v.vial && Drink.filled(cup) && Drink.filled(other)) {
+        if (LiquidVesselItem.pours(other) && Drink.filled(cup)) {
             if (!level.isClientSide) LiquidVesselItem.seasonFrom(player, other, cup);
             return InteractionResultHolder.sidedSuccess(cup, level.isClientSide);
         }

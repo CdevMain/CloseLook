@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_forest",
+  "features": "bobeffects:wild_mist_bush",
+  "step": "vegetal_decoration"
+}

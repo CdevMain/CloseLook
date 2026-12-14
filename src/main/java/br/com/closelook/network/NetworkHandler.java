@@ -53,7 +53,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
  * Pacotes C2S são apenas pedidos: o servidor sempre revalida identidade e permissões.
  */
 public final class NetworkHandler {
-    public static final String PROTOCOL = "17";
+    public static final String PROTOCOL = "24";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(CloseLook.id("main"),
             () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
@@ -247,6 +247,41 @@ public final class NetworkHandler {
         CHANNEL.messageBuilder(br.com.closelook.network.packets.C2SSampleFingerprint.class, nextId++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(br.com.closelook.network.packets.C2SSampleFingerprint::encode).decoder(br.com.closelook.network.packets.C2SSampleFingerprint::decode)
                 .consumerMainThread(br.com.closelook.network.packets.C2SSampleFingerprint::handle).add();
+        // Livros importados
+        CHANNEL.messageBuilder(br.com.closelook.network.packets.C2SBookOp.class, nextId++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(br.com.closelook.network.packets.C2SBookOp::encode).decoder(br.com.closelook.network.packets.C2SBookOp::decode)
+                .consumerMainThread(br.com.closelook.network.packets.C2SBookOp::handle).add();
+        CHANNEL.messageBuilder(br.com.closelook.network.packets.S2CBook.class, nextId++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(br.com.closelook.network.packets.S2CBook::encode).decoder(br.com.closelook.network.packets.S2CBook::decode)
+                .consumerMainThread(br.com.closelook.network.packets.S2CBook::handle).add();
+        CHANNEL.messageBuilder(br.com.closelook.network.packets.S2CTapeSound.class, nextId++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(br.com.closelook.network.packets.S2CTapeSound::encode).decoder(br.com.closelook.network.packets.S2CTapeSound::decode)
+                .consumerMainThread(br.com.closelook.network.packets.S2CTapeSound::handle).add();
+        CHANNEL.messageBuilder(br.com.closelook.network.packets.S2CRecorderHud.class, nextId++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(br.com.closelook.network.packets.S2CRecorderHud::encode).decoder(br.com.closelook.network.packets.S2CRecorderHud::decode)
+                .consumerMainThread(br.com.closelook.network.packets.S2CRecorderHud::handle).add();
+        CHANNEL.messageBuilder(br.com.closelook.network.packets.C2SMarkers.class, nextId++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(br.com.closelook.network.packets.C2SMarkers::encode).decoder(br.com.closelook.network.packets.C2SMarkers::decode)
+                .consumerMainThread(br.com.closelook.network.packets.C2SMarkers::handle).add();
+        CHANNEL.messageBuilder(br.com.closelook.network.packets.S2CMarkers.class, nextId++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(br.com.closelook.network.packets.S2CMarkers::encode).decoder(br.com.closelook.network.packets.S2CMarkers::decode)
+                .consumerMainThread(br.com.closelook.network.packets.S2CMarkers::handle).add();
+        // Laboratório: microscópio e montagem de vírus
+        CHANNEL.messageBuilder(br.com.closelook.lab.C2SLabOp.class, nextId++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(br.com.closelook.lab.C2SLabOp::encode).decoder(br.com.closelook.lab.C2SLabOp::decode)
+                .consumerMainThread(br.com.closelook.lab.C2SLabOp::handle).add();
+        CHANNEL.messageBuilder(br.com.closelook.lab.C2SMedicineLabel.class, nextId++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(br.com.closelook.lab.C2SMedicineLabel::encode).decoder(br.com.closelook.lab.C2SMedicineLabel::decode)
+                .consumerMainThread(br.com.closelook.lab.C2SMedicineLabel::handle).add();
+        CHANNEL.messageBuilder(br.com.closelook.carry.C2SCaseCode.class, nextId++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(br.com.closelook.carry.C2SCaseCode::encode).decoder(br.com.closelook.carry.C2SCaseCode::decode)
+                .consumerMainThread(br.com.closelook.carry.C2SCaseCode::handle).add();
+        CHANNEL.messageBuilder(br.com.closelook.carry.C2SCaseName.class, nextId++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(br.com.closelook.carry.C2SCaseName::encode).decoder(br.com.closelook.carry.C2SCaseName::decode)
+                .consumerMainThread(br.com.closelook.carry.C2SCaseName::handle).add();
+        CHANNEL.messageBuilder(br.com.closelook.network.packets.C2SPaperIcon.class, nextId++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(br.com.closelook.network.packets.C2SPaperIcon::encode).decoder(br.com.closelook.network.packets.C2SPaperIcon::decode)
+                .consumerMainThread(br.com.closelook.network.packets.C2SPaperIcon::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object msg) {

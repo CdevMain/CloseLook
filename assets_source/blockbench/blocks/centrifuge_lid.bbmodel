@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "centrifuge_lid",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "tampa",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        2,
+        8,
+        13.4
+      ],
+      "to": [
+        14,
+        19.4,
+        13.9
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0.0,
+            14,
+            8
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2.1,
+            0.0,
+            2.6,
+            8
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            0.0,
+            14,
+            8
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            13.4,
+            0.0,
+            13.9,
+            8
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            13.4,
+            14,
+            13.9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            2.1,
+            14,
+            2.6
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c47fa5d1-d8cb-51d5-8e13-79fe0eadf2f9"
+    },
+    {
+      "name": "puxador",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7,
+        18.4,
+        13.9
+      ],
+      "to": [
+        9,
+        18.9,
+        14.3
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.0,
+            9,
+            0.0
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            1.7,
+            0.0,
+            2.1,
+            0.0
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            7,
+            0.0,
+            9,
+            0.0
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            13.9,
+            0.0,
+            14.3,
+            0.0
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            7,
+            13.9,
+            9,
+            14.3
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            7,
+            1.7,
+            9,
+            2.1
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "860ffda3-9fe3-53c5-8efd-0fdf612c43a8"
+    }
+  ],
+  "outliner": [
+    "c47fa5d1-d8cb-51d5-8e13-79fe0eadf2f9",
+    "860ffda3-9fe3-53c5-8efd-0fdf612c43a8"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "lb_glass.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "lb_glass",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "4be4d8e0-9c59-5903-ac20-89e0abb7bbf1",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/lb_glass.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMklEQVR4nGN88+vPKgYKAAuIePTuyzZyNMsJ8XgxMVAImEYNYBg1gGHUAAYGBkZKszMAkTMLOZ4HI2sAAAAASUVORK5CYII="
+    },
+    {
+      "path": "",
+      "name": "lb_black.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "lb_black",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "f4d34c37-f53e-5f4f-a79f-a42824a4d5b2",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/lb_black.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABIUlEQVR4nF1T0RLDIAgDdf+yh/3/z63oLqRROu+8ViAhIPr7/VlmZnNO671bRJi77w37WhmSfpyxYMO5KVDO1lpu/IOstZ4AxFRyrIjLBozKDCCYRcTM3PiFrarFar2PDQazvsrC4NdNssydfpXR4PgHVBXYEd+bhLLhR9JUYOYboFpBSmDsPqw1t11x2IM1coFIMtUbkRPAvrB+JhopY2c411MJlVFl1asc9VADqYR90Y3Ip5lInzt7oNoEqCCRQyWAj1tYt2QFCUjw6U2dAfpTrzUB0AdJVFbduQatqrupLSeRDg3NsDmf06nJO6UcdalA70AzoEUlBLN5UBhpUzMHDAw+NXLiNN4AKwZ+Xjtn5eJbwJa8OmV8gdejgbJL2Q+VJR/np2JTiQAAAABJRU5ErkJggg=="
+    }
+  ]
+}

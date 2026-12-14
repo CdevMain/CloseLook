@@ -1,0 +1,340 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "joint_paper": "bobeffects:item/joint_paper",
+    "joint_tip": "bobeffects:item/joint_tip",
+    "joint_ash": "bobeffects:item/joint_ash",
+    "particle": "bobeffects:item/joint_paper"
+  },
+  "elements": [
+    {
+      "name": "papel",
+      "from": [
+        7.6,
+        7.6,
+        8.2
+      ],
+      "to": [
+        8.4,
+        8.4,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": "#joint_paper"
+        },
+        "east": {
+          "uv": [
+            6.8,
+            7.6,
+            7.8,
+            8.4
+          ],
+          "texture": "#joint_paper"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            7.6,
+            8.4,
+            8.4
+          ],
+          "texture": "#joint_paper"
+        },
+        "west": {
+          "uv": [
+            8.2,
+            7.6,
+            9.2,
+            8.4
+          ],
+          "texture": "#joint_paper"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            8.2,
+            8.4,
+            9.2
+          ],
+          "texture": "#joint_paper"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            6.8,
+            8.4,
+            7.8
+          ],
+          "texture": "#joint_paper"
+        }
+      }
+    },
+    {
+      "name": "piteira",
+      "from": [
+        7.64,
+        7.64,
+        9.2
+      ],
+      "to": [
+        8.36,
+        8.36,
+        10.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.64,
+            7.64,
+            8.36,
+            8.36
+          ],
+          "texture": "#joint_tip"
+        },
+        "east": {
+          "uv": [
+            5.8,
+            7.64,
+            6.8,
+            8.36
+          ],
+          "texture": "#joint_tip"
+        },
+        "south": {
+          "uv": [
+            7.64,
+            7.64,
+            8.36,
+            8.36
+          ],
+          "texture": "#joint_tip"
+        },
+        "west": {
+          "uv": [
+            9.2,
+            7.64,
+            10.2,
+            8.36
+          ],
+          "texture": "#joint_tip"
+        },
+        "up": {
+          "uv": [
+            7.64,
+            9.2,
+            8.36,
+            10.2
+          ],
+          "texture": "#joint_tip"
+        },
+        "down": {
+          "uv": [
+            7.64,
+            5.8,
+            8.36,
+            6.8
+          ],
+          "texture": "#joint_tip"
+        }
+      }
+    },
+    {
+      "name": "cinza",
+      "from": [
+        7.63,
+        7.63,
+        7.9
+      ],
+      "to": [
+        8.37,
+        8.37,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.63,
+            7.63,
+            8.37,
+            8.37
+          ],
+          "texture": "#joint_ash"
+        },
+        "east": {
+          "uv": [
+            7.8,
+            7.63,
+            8.1,
+            8.37
+          ],
+          "texture": "#joint_ash"
+        },
+        "south": {
+          "uv": [
+            7.63,
+            7.63,
+            8.37,
+            8.37
+          ],
+          "texture": "#joint_ash"
+        },
+        "west": {
+          "uv": [
+            7.9,
+            7.63,
+            8.2,
+            8.37
+          ],
+          "texture": "#joint_ash"
+        },
+        "up": {
+          "uv": [
+            7.63,
+            7.9,
+            8.37,
+            8.2
+          ],
+          "texture": "#joint_ash"
+        },
+        "down": {
+          "uv": [
+            7.63,
+            7.8,
+            8.37,
+            8.1
+          ],
+          "texture": "#joint_ash"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -12,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        12,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -6
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

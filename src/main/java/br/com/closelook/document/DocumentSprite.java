@@ -21,7 +21,12 @@ public enum DocumentSprite {
     SEAL(48, 48, true),
     STAMP(80, 48, true),
     SIGNATURE(80, 32, true),
-    CENSOR(96, 14, false);
+    CENSOR(96, 14, false),
+    // Sangue, do mais novo ao mais velho: esconde tudo; meio transparente; seco que esconde; seco que deixa ler.
+    BLOOD_VERY_FRESH(96, 72, false),
+    BLOOD_FRESH(96, 72, false),
+    BLOOD_DRY_DARK(96, 72, false),
+    BLOOD_DRY_LIGHT(96, 72, false);
 
     private final int width, height;
     private final boolean tintable;
@@ -30,6 +35,20 @@ public enum DocumentSprite {
         this.width = width;
         this.height = height;
         this.tintable = tintable;
+    }
+
+    public boolean blood() {
+        return ordinal() >= BLOOD_VERY_FRESH.ordinal();
+    }
+
+    /** Sangue seco só solta amostra amolecido pela solução da química. */
+    public boolean dry() {
+        return this == BLOOD_DRY_DARK || this == BLOOD_DRY_LIGHT;
+    }
+
+    /** Digital ou sangue: pode ter o nome de alguém vinculado. */
+    public boolean evidence() {
+        return this == FINGERPRINT || blood();
     }
 
     public int width() { return width; }

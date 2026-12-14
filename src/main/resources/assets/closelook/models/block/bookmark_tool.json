@@ -1,0 +1,217 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "dk_red": "closelook:block/dk_red",
+    "particle": "closelook:block/dk_red"
+  },
+  "elements": [
+    {
+      "name": "fita",
+      "from": [
+        7.2,
+        0,
+        7.9
+      ],
+      "to": [
+        8.8,
+        6,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.2,
+            10,
+            8.8,
+            16.0
+          ],
+          "texture": "#dk_red"
+        },
+        "east": {
+          "uv": [
+            7.9,
+            10,
+            8.1,
+            16.0
+          ],
+          "texture": "#dk_red"
+        },
+        "south": {
+          "uv": [
+            7.2,
+            10,
+            8.8,
+            16.0
+          ],
+          "texture": "#dk_red"
+        },
+        "west": {
+          "uv": [
+            7.9,
+            10,
+            8.1,
+            16.0
+          ],
+          "texture": "#dk_red"
+        },
+        "up": {
+          "uv": [
+            7.2,
+            7.9,
+            8.8,
+            8.1
+          ],
+          "texture": "#dk_red"
+        },
+        "down": {
+          "uv": [
+            7.2,
+            7.9,
+            8.8,
+            8.1
+          ],
+          "texture": "#dk_red"
+        }
+      }
+    },
+    {
+      "name": "ponta",
+      "from": [
+        7.2,
+        6,
+        7.9
+      ],
+      "to": [
+        7.7,
+        6.6,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.3,
+            9.4,
+            8.8,
+            10
+          ],
+          "texture": "#dk_red"
+        },
+        "east": {
+          "uv": [
+            7.9,
+            9.4,
+            8.1,
+            10
+          ],
+          "texture": "#dk_red"
+        },
+        "south": {
+          "uv": [
+            7.2,
+            9.4,
+            7.7,
+            10
+          ],
+          "texture": "#dk_red"
+        },
+        "west": {
+          "uv": [
+            7.9,
+            9.4,
+            8.1,
+            10
+          ],
+          "texture": "#dk_red"
+        },
+        "up": {
+          "uv": [
+            7.2,
+            7.9,
+            7.7,
+            8.1
+          ],
+          "texture": "#dk_red"
+        },
+        "down": {
+          "uv": [
+            7.2,
+            7.9,
+            7.7,
+            8.1
+          ],
+          "texture": "#dk_red"
+        }
+      }
+    },
+    {
+      "name": "ponta2",
+      "from": [
+        8.3,
+        6,
+        7.9
+      ],
+      "to": [
+        8.8,
+        6.6,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.2,
+            9.4,
+            7.7,
+            10
+          ],
+          "texture": "#dk_red"
+        },
+        "east": {
+          "uv": [
+            7.9,
+            9.4,
+            8.1,
+            10
+          ],
+          "texture": "#dk_red"
+        },
+        "south": {
+          "uv": [
+            8.3,
+            9.4,
+            8.8,
+            10
+          ],
+          "texture": "#dk_red"
+        },
+        "west": {
+          "uv": [
+            7.9,
+            9.4,
+            8.1,
+            10
+          ],
+          "texture": "#dk_red"
+        },
+        "up": {
+          "uv": [
+            8.3,
+            7.9,
+            8.8,
+            8.1
+          ],
+          "texture": "#dk_red"
+        },
+        "down": {
+          "uv": [
+            8.3,
+            7.9,
+            8.8,
+            8.1
+          ],
+          "texture": "#dk_red"
+        }
+      }
+    }
+  ]
+}

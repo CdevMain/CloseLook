@@ -7,6 +7,20 @@
     "closelook:office_swivel_chair",
     "closelook:leather_swivel_chair",
     "closelook:lab_analyzer",
-    "closelook:typewriter"
+    "closelook:typewriter",
+    "closelook:microscope",
+    "closelook:centrifuge",
+    "closelook:burner",
+    "closelook:lab_bin",
+    "closelook:metal_shelf",
+    "closelook:secure_case",
+    "closelook:gray_crate",
+    "closelook:blue_crate",
+    "closelook:red_crate",
+    "closelook:orange_crate",
+    "closelook:beige_crate",
+    "closelook:chip_exchanger",
+    "closelook:pill_press",
+    "closelook:stirrer"
   ]
 }

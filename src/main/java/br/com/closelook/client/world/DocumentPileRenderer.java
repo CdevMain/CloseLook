@@ -24,16 +24,20 @@ public class DocumentPileRenderer extends EntityRenderer<DocumentPileEntity> {
 
     @Override
     public void render(DocumentPileEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (!StaticMeshes.submit(pose, e, light, e.display(), null, 0, (p, b, l) -> draw(e, p, b, l))) draw(e, pose, buffers, light);
+        super.render(e, yaw, pt, pose, buffers, light);
+    }
+
+    private static void draw(DocumentPileEntity e, PoseStack pose, MultiBufferSource buffers, int light) {
         List<CompoundTag> sheets = e.display();
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-e.getYRot()));
-        float[] bases = br.com.closelook.world.PileLayout.bases(sheets);
         for (int i = 0; i < sheets.size(); i++) {
             CompoundTag s = sheets.get(i);
             pose.pushPose();
             boolean book = br.com.closelook.world.PileLayout.isBook(s);
             // Livros ficam mais alinhados (giram menos) e têm volume; papéis ficam quase planos.
-            float[] pl = br.com.closelook.world.PileLayout.place(sheets, bases, i);
+            float[] pl = e.place(i);
             pose.translate(pl[0], pl[3], pl[1]);
             pose.mulPose(Axis.YP.rotationDegrees(pl[2]));
             pose.mulPose(Axis.XP.rotationDegrees(90));
@@ -44,7 +48,6 @@ public class DocumentPileRenderer extends EntityRenderer<DocumentPileEntity> {
             pose.popPose();
         }
         pose.popPose();
-        super.render(e, yaw, pt, pose, buffers, light);
     }
 
     @Override

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "closelook:item/glass_slide",
+    "layer1": "closelook:item/glass_slide_spot"
+  }
+}

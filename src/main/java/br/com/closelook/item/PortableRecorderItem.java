@@ -23,8 +23,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /**
- * Gravador portátil. Na mão, o botão direito abre a telinha da fita; agachado (Shift + botão direito) coloca o
- * gravador no chão, o único lugar onde ele grava e toca. Tingível com corantes.
+ * Gravador portátil. Na mão, o botão direito abre a tela; agachado (Shift + botão direito) coloca no chão. Grava e toca
+ * nos dois casos, e também no slot do Curios, acompanhando quem o leva. Tingível com corantes.
  */
 public class PortableRecorderItem extends BlockItem implements DyeableLeatherItem {
     public static final int DEFAULT_COLOR = 0x3A3A3E;
@@ -54,6 +54,12 @@ public class PortableRecorderItem extends BlockItem implements DyeableLeatherIte
             return;
         }
         recorder.getOrCreateTagElement("BlockEntityTag").put("Tape", tape.save(new CompoundTag()));
+    }
+
+    /** A fita andando muda o item todo segundo: a mão não fica subindo e descendo por isso. */
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack old, ItemStack now, boolean slotChanged) {
+        return slotChanged || old.getItem() != now.getItem();
     }
 
     @Override

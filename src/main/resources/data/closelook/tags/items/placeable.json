@@ -1,0 +1,89 @@
+{
+  "replace": false,
+  "values": [
+    "closelook:money_bundle",
+    "closelook:chip_1",
+    "closelook:chip_5",
+    "closelook:chip_10",
+    "closelook:chip_25",
+    "closelook:chip_100",
+    "closelook:chip_500",
+    "closelook:chip_1000",
+    "closelook:chip_2000",
+    "closelook:chip_5000",
+    "closelook:chip_10000",
+    "closelook:chip_100000",
+    {
+      "id": "jackseconomy:thousand_dollar_bill",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:hundred_dollar_bill",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:fifty_dollar_bill",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:twenty_dollar_bill",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:ten_dollar_bill",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:five_dollar_bill",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:dollar_bill",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:quarter",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:dime",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:nickel",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:penny",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:check",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:coin_pouch",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:wallet",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:basic_wallet",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:intermediate_wallet",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:advanced_wallet",
+      "required": false
+    },
+    {
+      "id": "jackseconomy:the_phat_wallet",
+      "required": false
+    }
+  ]
+}

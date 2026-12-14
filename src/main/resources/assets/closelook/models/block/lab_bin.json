@@ -1,0 +1,497 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "lb_black": "closelook:block/lb_black",
+    "lb_white": "closelook:block/lb_white",
+    "lb_steel": "closelook:block/lb_steel",
+    "lb_bin_sign": "closelook:block/lb_bin_sign",
+    "lb_yellow": "closelook:block/lb_yellow",
+    "particle": "closelook:block/lb_white"
+  },
+  "elements": [
+    {
+      "name": "pe",
+      "from": [
+        4.2,
+        0,
+        4.2
+      ],
+      "to": [
+        11.8,
+        0.6,
+        11.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.2,
+            15.4,
+            11.8,
+            16.0
+          ],
+          "texture": "#lb_black"
+        },
+        "east": {
+          "uv": [
+            4.2,
+            15.4,
+            11.8,
+            16.0
+          ],
+          "texture": "#lb_black"
+        },
+        "south": {
+          "uv": [
+            4.2,
+            15.4,
+            11.8,
+            16.0
+          ],
+          "texture": "#lb_black"
+        },
+        "west": {
+          "uv": [
+            4.2,
+            15.4,
+            11.8,
+            16.0
+          ],
+          "texture": "#lb_black"
+        },
+        "up": {
+          "uv": [
+            4.2,
+            4.2,
+            11.8,
+            11.8
+          ],
+          "texture": "#lb_black"
+        },
+        "down": {
+          "uv": [
+            4.2,
+            4.2,
+            11.8,
+            11.8
+          ],
+          "texture": "#lb_black"
+        }
+      }
+    },
+    {
+      "name": "corpo",
+      "from": [
+        4,
+        0.6,
+        4
+      ],
+      "to": [
+        12,
+        10.4,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            5.6,
+            12,
+            15.4
+          ],
+          "texture": "#lb_white"
+        },
+        "east": {
+          "uv": [
+            4,
+            5.6,
+            12,
+            15.4
+          ],
+          "texture": "#lb_white"
+        },
+        "south": {
+          "uv": [
+            4,
+            5.6,
+            12,
+            15.4
+          ],
+          "texture": "#lb_white"
+        },
+        "west": {
+          "uv": [
+            4,
+            5.6,
+            12,
+            15.4
+          ],
+          "texture": "#lb_white"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#lb_black"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#lb_white"
+        }
+      }
+    },
+    {
+      "name": "faixa",
+      "from": [
+        3.9,
+        8.6,
+        3.9
+      ],
+      "to": [
+        12.1,
+        9.4,
+        12.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.9,
+            6.6,
+            12.1,
+            7.4
+          ],
+          "texture": "#lb_steel"
+        },
+        "east": {
+          "uv": [
+            3.9,
+            6.6,
+            12.1,
+            7.4
+          ],
+          "texture": "#lb_steel"
+        },
+        "south": {
+          "uv": [
+            3.9,
+            6.6,
+            12.1,
+            7.4
+          ],
+          "texture": "#lb_steel"
+        },
+        "west": {
+          "uv": [
+            3.9,
+            6.6,
+            12.1,
+            7.4
+          ],
+          "texture": "#lb_steel"
+        },
+        "up": {
+          "uv": [
+            3.9,
+            3.9,
+            12.1,
+            12.1
+          ],
+          "texture": "#lb_steel"
+        },
+        "down": {
+          "uv": [
+            3.9,
+            3.9,
+            12.1,
+            12.1
+          ],
+          "texture": "#lb_steel"
+        }
+      }
+    },
+    {
+      "name": "placa",
+      "from": [
+        5.6,
+        3.2,
+        3.85
+      ],
+      "to": [
+        10.4,
+        8,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#lb_bin_sign"
+        },
+        "east": {
+          "uv": [
+            12,
+            8,
+            12.15,
+            12.8
+          ],
+          "texture": "#lb_bin_sign"
+        },
+        "south": {
+          "uv": [
+            5.6,
+            8,
+            10.4,
+            12.8
+          ],
+          "texture": "#lb_bin_sign"
+        },
+        "west": {
+          "uv": [
+            3.85,
+            8,
+            4,
+            12.8
+          ],
+          "texture": "#lb_bin_sign"
+        },
+        "up": {
+          "uv": [
+            5.6,
+            3.85,
+            10.4,
+            4
+          ],
+          "texture": "#lb_bin_sign"
+        },
+        "down": {
+          "uv": [
+            5.6,
+            12,
+            10.4,
+            12.15
+          ],
+          "texture": "#lb_bin_sign"
+        }
+      }
+    },
+    {
+      "name": "pedal",
+      "from": [
+        6.8,
+        0.2,
+        2.9
+      ],
+      "to": [
+        9.2,
+        0.7,
+        4.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.8,
+            15.3,
+            9.2,
+            15.8
+          ],
+          "texture": "#lb_steel"
+        },
+        "east": {
+          "uv": [
+            11.8,
+            15.3,
+            13.1,
+            15.8
+          ],
+          "texture": "#lb_steel"
+        },
+        "south": {
+          "uv": [
+            6.8,
+            15.3,
+            9.2,
+            15.8
+          ],
+          "texture": "#lb_steel"
+        },
+        "west": {
+          "uv": [
+            2.9,
+            15.3,
+            4.2,
+            15.8
+          ],
+          "texture": "#lb_steel"
+        },
+        "up": {
+          "uv": [
+            6.8,
+            2.9,
+            9.2,
+            4.2
+          ],
+          "texture": "#lb_steel"
+        },
+        "down": {
+          "uv": [
+            6.8,
+            11.8,
+            9.2,
+            13.1
+          ],
+          "texture": "#lb_steel"
+        }
+      }
+    },
+    {
+      "name": "tampa",
+      "from": [
+        3.7,
+        10.4,
+        3.7
+      ],
+      "to": [
+        12.3,
+        11.2,
+        12.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.7,
+            4.8,
+            12.3,
+            5.6
+          ],
+          "texture": "#lb_yellow"
+        },
+        "east": {
+          "uv": [
+            3.7,
+            4.8,
+            12.3,
+            5.6
+          ],
+          "texture": "#lb_yellow"
+        },
+        "south": {
+          "uv": [
+            3.7,
+            4.8,
+            12.3,
+            5.6
+          ],
+          "texture": "#lb_yellow"
+        },
+        "west": {
+          "uv": [
+            3.7,
+            4.8,
+            12.3,
+            5.6
+          ],
+          "texture": "#lb_yellow"
+        },
+        "up": {
+          "uv": [
+            3.7,
+            3.7,
+            12.3,
+            12.3
+          ],
+          "texture": "#lb_yellow"
+        },
+        "down": {
+          "uv": [
+            3.7,
+            3.7,
+            12.3,
+            12.3
+          ],
+          "texture": "#lb_yellow"
+        }
+      }
+    },
+    {
+      "name": "topo",
+      "from": [
+        5,
+        11.2,
+        5
+      ],
+      "to": [
+        11,
+        11.6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            4.4,
+            11,
+            4.8
+          ],
+          "texture": "#lb_yellow"
+        },
+        "east": {
+          "uv": [
+            5,
+            4.4,
+            11,
+            4.8
+          ],
+          "texture": "#lb_yellow"
+        },
+        "south": {
+          "uv": [
+            5,
+            4.4,
+            11,
+            4.8
+          ],
+          "texture": "#lb_yellow"
+        },
+        "west": {
+          "uv": [
+            5,
+            4.4,
+            11,
+            4.8
+          ],
+          "texture": "#lb_yellow"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#lb_yellow"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#lb_yellow"
+        }
+      }
+    }
+  ]
+}

@@ -28,6 +28,8 @@ import java.util.List;
  */
 public class AdminScreen extends Screen implements BoardChild {
     private static final int ROW = 22, TAB_H = 18;
+    /** Altura das abas, em uma ou duas linhas. */
+    private int tabsH = TAB_H;
     /** Abas de objetos/documentos mostram cards (ícone ou foto, nome e estado) em vez de linhas. */
     private static final int CARD_W = 68, CARD_H = 62;
     private static AdminScreen active;
@@ -118,7 +120,7 @@ public class AdminScreen extends Screen implements BoardChild {
 
     /** Quantos itens cabem na lista visível (linhas, ou cards em grade). */
     private int visibleRows() {
-        int area = py + ph - 8 - (py + TAB_H + 34);
+        int area = py + ph - 8 - (py + tabsH + 34);
         return cards() ? Math.max(1, area / CARD_H) * cols() : Math.max(1, area / ROW);
     }
 
@@ -139,23 +141,31 @@ public class AdminScreen extends Screen implements BoardChild {
         py = (height - ph) / 2;
         listW = Math.min(220, pw * 2 / 5);
 
-        AdminService.Tab[] tabs = AdminService.Tab.values();
+        AdminService.Tab[] tabs = java.util.Arrays.stream(AdminService.Tab.values()).filter(AdminService.Tab::shown).toArray(AdminService.Tab[]::new);
         // Abas com largura proporcional ao nome: os nomes compridos ("Investigações") não ficam cortados.
         int[] tw = new int[tabs.length];
         int total = 0;
         for (int i = 0; i < tabs.length; i++) total += tw[i] = font.width(Component.translatable("closelook.admin.tab." + tabs[i].name().toLowerCase())) + 12;
-        int spare = Math.max(0, pw - 8 - total - 2 * tabs.length);
-        int tx = px + 4;
-        for (int i = 0; i < tabs.length; i++) {
-            AdminService.Tab t = tabs[i];
-            int w = tw[i] + spare / tabs.length;
-            Button b = addRenderableWidget(br.com.closelook.client.screen.CloseLookButton.builder(Component.translatable("closelook.admin.tab." + t.name().toLowerCase()),
-                    x -> switchTab(t)).bounds(tx, py + 4, w, TAB_H).build());
-            tx += w + 2;
-            b.active = t != tab;
+        // Não coube numa linha: duas, com a metade das larguras em cada.
+        int rows = total + 2 * tabs.length > pw - 8 ? 2 : 1, from = 0;
+        for (int row = 0; row < rows; row++) {
+            int to = from, used = 0;
+            while (to < tabs.length && (row == rows - 1 || used + tw[to] / 2 <= total / 2)) used += tw[to++];
+            int n = Math.max(1, to - from), spare = Math.max(0, pw - 8 - used - 2 * n);
+            int tx = px + 4;
+            for (int i = from; i < to; i++) {
+                AdminService.Tab t = tabs[i];
+                int w = tw[i] + spare / n;
+                Button b = addRenderableWidget(br.com.closelook.client.screen.CloseLookButton.builder(Component.translatable("closelook.admin.tab." + t.name().toLowerCase()),
+                        x -> switchTab(t)).bounds(tx, py + 4 + row * (TAB_H + 2), w, TAB_H).build());
+                tx += w + 2;
+                b.active = t != tab;
+            }
+            from = to;
         }
+        tabsH = rows * (TAB_H + 2) - 2;
 
-        int ly = py + TAB_H + 10;
+        int ly = py + tabsH + 10;
         if (tab != AdminService.Tab.DASHBOARD) {
             search = new EditBox(font, px + 6, ly, listW - 30, 16, Component.translatable("closelook.admin.search"));
             search.setMaxLength(64);
@@ -232,7 +242,7 @@ public class AdminScreen extends Screen implements BoardChild {
     }
 
     private int rowAt(double mx, double my) {
-        int top = py + TAB_H + 32;
+        int top = py + tabsH + 32;
         if (mx < px + 6 || mx >= px + listW || my < top) return -1;
         if (cards()) {
             int c = (int) ((mx - px - 6) / CARD_W), r = (int) ((my - top) / CARD_H);
@@ -275,12 +285,15 @@ public class AdminScreen extends Screen implements BoardChild {
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
         g.fill(0, 0, width, height, CloseLookUi.BACKDROP);
-        CloseLookUi.folder(g, px, py, pw, ph);
+        // Com duas fileiras de abas, a faixa de cima da pasta desce junto (o traço vermelho fica embaixo das duas).
+        int extra = tabsH - TAB_H;
+        if (extra > 0) CloseLookUi.folder(g, px, py, pw, 60);
+        CloseLookUi.folder(g, px, py + extra, pw, ph - extra);
 
         // Lista
         if (tab != AdminService.Tab.DASHBOARD) {
             ListTag rows = rows();
-            int top = py + TAB_H + 32;
+            int top = py + tabsH + 32;
             int vis = visibleRows();
             String sel = selected();
             for (int i = 0; cards() && i < vis && listScroll + i < rows.size(); i++) {
@@ -296,8 +309,8 @@ public class AdminScreen extends Screen implements BoardChild {
                 boolean hover = CloseLookUi.inside(mx, my, px + 6, y, listW - 6, ROW - 3);
                 CloseLookUi.paper(g, px + 6, y, listW - 6, ROW - 3, hover || isSel);
                 if (isSel) g.fill(px + 6, y, px + 9, y + ROW - 3, CloseLookUi.INK);
-                g.drawString(font, CloseLookUi.ellipsize(font, comp(r.getString("l")).getString(), listW - 18), px + 12, y + 1, CloseLookUi.INK, false);
-                g.drawString(font, CloseLookUi.ellipsize(font, comp(r.getString("s")).getString(), listW - 18), px + 12, y + 10, CloseLookUi.INK_SOFT, false);
+                g.drawString(font, CloseLookUi.ellipsize(font, comp(r.getString("l")).getString(), listW - 18), px + 12, y + 2, CloseLookUi.INK, false);
+                g.drawString(font, CloseLookUi.ellipsize(font, comp(r.getString("s")).getString(), listW - 18), px + 12, y + 11, CloseLookUi.INK_SOFT, false);
             }
             int total = data.getInt("total");
             if (rows.isEmpty())
@@ -309,7 +322,7 @@ public class AdminScreen extends Screen implements BoardChild {
         // Detalhes
         int rx = tab == AdminService.Tab.DASHBOARD ? px + 8 : px + listW + 8;
         int rw = px + pw - 8 - rx;
-        int top = py + TAB_H + 12, bottom = actionsTop - 4;
+        int top = py + tabsH + 12, bottom = actionsTop - 4;
         List<FormattedCharSequence> lines = new ArrayList<>();
         ListTag detail = data.getList("detail", Tag.TAG_STRING);
         for (int i = 0; i < detail.size(); i++) {
@@ -320,7 +333,7 @@ public class AdminScreen extends Screen implements BoardChild {
         }
         int maxLines = Math.max(1, (bottom - top) / 10);
         detailScroll = Math.max(0, Math.min(detailScroll, Math.max(0, lines.size() - maxLines)));
-        g.enableScissor(rx, top, rx + rw, bottom);
+        g.enableScissor(rx, top - 2, rx + rw, bottom); // folga para o acento das maiúsculas
         for (int i = 0; i < maxLines && detailScroll + i < lines.size(); i++)
             g.drawString(font, lines.get(detailScroll + i), rx, top + i * 10, i == 0 && detailScroll == 0 ? CloseLookUi.PAPER : CloseLookUi.LABEL, false);
         g.disableScissor();

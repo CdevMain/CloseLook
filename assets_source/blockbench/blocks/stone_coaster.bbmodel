@@ -1,0 +1,497 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "stone_coaster",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        5.2,
+        0,
+        5.2
+      ],
+      "to": [
+        10.8,
+        0.42,
+        10.8
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2,
+            15.58,
+            10.8,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            5.2,
+            15.58,
+            10.8,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.2,
+            15.58,
+            10.8,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.2,
+            15.58,
+            10.8,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            10.8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            10.8
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "bb600c28-35de-5580-8b86-cb153d585546"
+    },
+    {
+      "name": "beirada_n",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        5.2,
+        0.42,
+        5.2
+      ],
+      "to": [
+        10.8,
+        0.62,
+        5.65
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10.35,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.2,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.2,
+            15.38,
+            5.65,
+            15.58
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            5.65
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            5.2,
+            10.35,
+            10.8,
+            10.8
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "6f26e059-8d32-503f-b639-a26da60c1539"
+    },
+    {
+      "name": "beirada_s",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        5.2,
+        0.42,
+        10.350000000000001
+      ],
+      "to": [
+        10.8,
+        0.62,
+        10.8
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            5.2,
+            15.38,
+            5.65,
+            15.58
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.2,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10.35,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5.2,
+            10.35,
+            10.8,
+            10.8
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            5.65
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "89a27ed3-186b-5a54-a1b6-feea5fe56640"
+    },
+    {
+      "name": "beirada_o",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        5.2,
+        0.42,
+        5.65
+      ],
+      "to": [
+        5.65,
+        0.62,
+        10.350000000000001
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.35,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            5.65,
+            15.38,
+            10.35,
+            15.58
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.2,
+            15.38,
+            5.65,
+            15.58
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.65,
+            15.38,
+            10.35,
+            15.58
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5.2,
+            5.65,
+            5.65,
+            10.35
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            5.2,
+            5.65,
+            5.65,
+            10.35
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c2ff266e-f739-5c23-a409-161ff10fa0eb"
+    },
+    {
+      "name": "beirada_l",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        10.350000000000001,
+        0.42,
+        5.65
+      ],
+      "to": [
+        10.8,
+        0.62,
+        10.350000000000001
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2,
+            15.38,
+            5.65,
+            15.58
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            5.65,
+            15.38,
+            10.35,
+            15.58
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            10.35,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.65,
+            15.38,
+            10.35,
+            15.58
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10.35,
+            5.65,
+            10.8,
+            10.35
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            10.35,
+            5.65,
+            10.8,
+            10.35
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d28c931e-0646-5c26-9563-e53fe9be00cf"
+    }
+  ],
+  "outliner": [
+    "bb600c28-35de-5580-8b86-cb153d585546",
+    "6f26e059-8d32-503f-b639-a26da60c1539",
+    "89a27ed3-186b-5a54-a1b6-feea5fe56640",
+    "c2ff266e-f739-5c23-a409-161ff10fa0eb",
+    "d28c931e-0646-5c26-9563-e53fe9be00cf"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "dk_stone.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "dk_stone",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "a0dea22b-906a-5759-89f5-949c6a6b8ef6",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/dk_stone.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB5klEQVR4nE2Ti46qYAyE+5ebCyKicc+TbvaZjUZXud9PvhI2S4LA32lnOq3u6+t7yfOTLMssqiqv10t835e+7yVNU+m6Tna7nXAty2Lf4OZ5Xt/3+714nsowDFIUhZxOZwty3jSNJdZ1Lc45K0TxJNlbscPhIFpVlQUpQNIw9PZdloVEUSRJkkgQBJZwvV4NN8+TJXueL/6aNBiY6u/32xKyLJPn82lqiHueJ5+f/6RtG8OAbdtWNAwjk8oBYApxkTSOg4RhaD2jSmSRcRx/ySDRaRrNDNjwAFlVVVqiiLNk2tiM5Y7j2OIUVaTRz+VysT5hSdODqTkej7J5hGyIOCvL0gqRqziMJNqAiW9YH4+HsQByTiXLjtJ17e80UNE0tSisJP2dNWz0N02TAZkI0/n4iO0MDAqDIFxbiCKSnblPIRQgHU9QRkucYyxkFLjf7/b0kUWAmwO8QDLFMBOCuq6sHeJsZ1G85Xw+y8/Pcx3jtgd5ngs+Mj5WG3bGRhFmHseJebOZClYJbmOiL8YNYJNKIq7TLz7QHi2DYSI+AIyhgKoz1r7vbN8xEi/YVjAoBbeOHpNHUdsmVTucZ/ZA7A+F48ya1pg/z03t5gvK1H5UjQEQTwB4QAu8c3Fuu68qt9vNTCbwH6kOaFfojwzeAAAAAElFTkSuQmCC"
+    }
+  ]
+}

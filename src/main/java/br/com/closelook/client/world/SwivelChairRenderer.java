@@ -33,13 +33,13 @@ public class SwivelChairRenderer implements BlockEntityRenderer<SwivelChairBlock
         // O assento do modelo olha para o norte (yaw 180).
         pose.mulPose(Axis.YP.rotationDegrees(180f - yaw));
         pose.translate(-0.5, 0, -0.5);
-        Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(RenderType.cutout()),
+        Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(pose.last(), WorldBatch.buffer(WorldBatch.OPAQUE, buffers, RenderType.cutout()),
                 be.getBlockState(), model, 1f, 1f, 1f, light, overlay, ModelData.EMPTY, RenderType.cutout());
         pose.popPose();
     }
 
     @Override
-    public boolean shouldRenderOffScreen(SwivelChairBlockEntity be) {
-        return true;
+    public int getViewDistance() {
+        return 48;
     }
 }

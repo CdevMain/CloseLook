@@ -128,7 +128,7 @@ public final class DocumentRules {
                 }
                 case SPRITE -> {
                     if (l.sprite == null) return null;
-                    l.printName = l.sprite == DocumentSprite.FINGERPRINT ? BoardRules.clean(l.printName, 32, false) : "";
+                    l.printName = l.sprite.evidence() ? BoardRules.clean(l.printName, 32, false) : "";
                     // Só a administração torna uma digital "verdadeira"; quem salva decide em DocumentManager.
                     l.printReal = false;
                 }

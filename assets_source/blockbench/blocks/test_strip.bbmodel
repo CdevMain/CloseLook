@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "test_strip",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "papel",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.1,
+        0,
+        5
+      ],
+      "to": [
+        8.9,
+        0.12,
+        11.4
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.1,
+            15.88,
+            8.9,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4.6,
+            15.88,
+            11,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.1,
+            15.88,
+            8.9,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5,
+            15.88,
+            11.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.1,
+            5,
+            8.9,
+            11.4
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.1,
+            4.6,
+            8.9,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "2ce490c3-a003-54d2-bbbf-a077c9c52594"
+    }
+  ],
+  "outliner": [
+    "2ce490c3-a003-54d2-bbbf-a077c9c52594"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "lb_paper.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "lb_paper",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "75d08bc3-8fc5-5a48-a7d6-c546cd3fd26d",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/lb_paper.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABn0lEQVR4nE2Ta7akIAyEw0Nw/+u6i5hfs4UWQZjzVaTv2KdVsFKpSkL4++dnmZnlnK33wavFGLQOIdjn89FzLbOUkq01jYAYHBPZnHPaGI+ZLUspimStZfd923meCoTkeR69wwautdscbbBHK6W8CqIITJmXyFFVa1GyWquFEIWLMLMIwbPm7IogDC85mOM4pADZKHOV0zLMx5EFnmvanPH13vSEDOLeu3t+1bEPaUYpzGwSkJNbQMnObvYITGZfe0HHGBa5oYAgiO4+VBx8ux0n/rXi2K+ClKLAKIA1U+U3wPfc0tWavoEFd9/dSlkWn2cqM088PnNK6nU17XMBPmv5BpP9PCuaLCLDL+87RLQJ+ap4J9PxWnEkFsDrfa0lL7tVtXq7JPu6LPB7Ixkq1KAAQhG01jQkmjBaOd2SdyKraOyx9v6v73d14Tyreu7FHLKwybY1DdtL7mPNGDepyBvEQfIp6//1X2NPqK3gNdmFhQh1GqTfQprmnbrw31IhL8UJKah3LKlTkXnefvDIyOqUxaDDtSeU9Vbko+2K/wEPhjD3/UlCTgAAAABJRU5ErkJggg=="
+    }
+  ]
+}

@@ -12,12 +12,16 @@ import javax.annotation.Nullable;
 public final class VoiceBridge {
     public interface Playback {
         void stop();
+
+        /** O aparelho andou. */
+        default void move(net.minecraft.world.phys.Vec3 to) {
+        }
     }
 
     public interface Backend {
-        /** Toca de {@code fromMs} até {@code toMs} na posição do bloco; {@code onEnd} roda na thread do áudio. */
+        /** Toca de {@code fromMs} até {@code toMs} neste ponto; {@code onEnd} roda na thread do áudio. */
         @Nullable
-        Playback play(ServerLevel level, BlockPos pos, Recording rec, int fromMs, int toMs, Runnable onEnd);
+        Playback play(ServerLevel level, net.minecraft.world.phys.Vec3 at, Recording rec, int fromMs, int toMs, Runnable onEnd);
     }
 
     private static volatile Backend backend;
@@ -35,10 +39,15 @@ public final class VoiceBridge {
 
     @Nullable
     public static Playback play(ServerLevel level, BlockPos pos, Recording rec, int fromMs, int toMs, Runnable onEnd) {
+        return play(level, net.minecraft.world.phys.Vec3.atCenterOf(pos), rec, fromMs, toMs, onEnd);
+    }
+
+    @Nullable
+    public static Playback play(ServerLevel level, net.minecraft.world.phys.Vec3 at, Recording rec, int fromMs, int toMs, Runnable onEnd) {
         Backend b = backend;
         if (b == null) return null;
         try {
-            return b.play(level, pos, rec, fromMs, toMs, onEnd);
+            return b.play(level, at, rec, fromMs, toMs, onEnd);
         } catch (RuntimeException | LinkageError e) {
             com.mojang.logging.LogUtils.getLogger().warn("[CloseLook] falha ao tocar a fita: {}", e.toString());
             return null;

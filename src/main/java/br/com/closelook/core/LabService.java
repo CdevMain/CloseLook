@@ -9,6 +9,10 @@ import br.com.closelook.item.DocumentItem;
 import br.com.closelook.item.DrinkwareItem;
 import br.com.closelook.item.LabReportItem;
 import br.com.closelook.item.LiquidVesselItem;
+import br.com.closelook.item.LiquorItem;
+import br.com.closelook.item.TablewareItem;
+import br.com.closelook.lab.PillItem;
+import br.com.closelook.lab.SyringeItem;
 import br.com.closelook.item.MagnifierItem;
 import br.com.closelook.item.SampleCollectorItem;
 import br.com.closelook.item.SampleItem;
@@ -26,6 +30,13 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CakeBlock;
+import net.minecraft.world.level.block.CandleCakeBlock;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -40,46 +51,103 @@ public final class LabService {
     private LabService() {
     }
 
+    /** Dá para passar o coletor neste item (mesmo que esteja limpo). */
+    public static boolean collectable(ItemStack s) {
+        return s.getItem() instanceof DrinkwareItem || s.getItem() instanceof LiquidVesselItem || s.getItem() instanceof LiquorItem
+                || s.getItem() instanceof SyringeItem || s.getItem() instanceof PillItem
+                || s.getItem() instanceof br.com.closelook.lab.MedicineItem && br.com.closelook.lab.MedicineItem.count(s) > 0
+                || s.getItem() instanceof TablewareItem t && (t.kind.holdsFood() || t.kind == TablewareItem.Kind.CUTLERY || t.kind == TablewareItem.Kind.JUG)
+                || Drink.pourable(s) || TablewareItem.isFood(s) || !br.com.closelook.money.Money.blood(s).isEmpty();
+    }
+
     /** O que uma amostra deste recipiente teria; nulo se não houver nada para coletar. */
     @Nullable
     public static SampleItem.Data sampleOf(ItemStack target, net.minecraft.util.RandomSource random) {
         List<SampleItem.Liquid> liquids = new ArrayList<>();
         String dna = "";
         SampleItem.Source src;
-        if (target.getItem() instanceof DrinkwareItem) {
-            src = SampleItem.Source.CUP;
-            Drink.Residue r = Drink.residue(target);
-            if (r != null && !Drink.filled(target)) {
-                liquids.add(liquid(r.coffee(), r.drink()));
-                for (Drink.Additive a : r.additives()) liquids.add(liquid(false, a.drink()));
-                dna = r.drinker();
-            } else if (Drink.filled(target)) {
-                // Bebida intacta: só o líquido (ninguém bebeu ainda).
-                liquids.add(liquid(Drink.isCoffee(target), Drink.contents(target)));
-                for (Drink.Additive a : Drink.additives(target)) liquids.add(liquid(false, a.drink()));
-            }
-        } else if (target.getItem() instanceof br.com.closelook.item.TablewareItem t && (t.kind.holdsFood()
-                || t.kind == br.com.closelook.item.TablewareItem.Kind.CUTLERY)) {
-            // Prato, pote ou talher: a comida (e o veneno) vira a primeira fileira, de quadrados no laudo.
-            src = SampleItem.Source.FOOD;
-            Drink.Residue r = Drink.residue(target);
-            if (r != null && !Drink.filled(target)) {
-                if (!r.drink().isEmpty()) liquids.add(liquid(false, r.drink()));
-                for (Drink.Additive a : r.additives()) liquids.add(liquid(false, a.drink()));
-                dna = r.drinker();
-            } else if (Drink.filled(target)) {
-                liquids.add(liquid(false, Drink.contents(target)));
-                for (Drink.Additive a : Drink.additives(target)) liquids.add(liquid(false, a.drink()));
-            }
+        if (!collectable(target)) return null;
+        // da embalagem colhe-se o remédio que está dentro
+        if (target.getItem() instanceof br.com.closelook.lab.MedicineItem) return sampleOf(br.com.closelook.lab.MedicineItem.pill(target), random);
+        String stain = br.com.closelook.money.Money.blood(target);
+        if (!stain.isEmpty()) return new SampleItem.Data(SampleItem.newCode(random), SampleItem.Source.BLOOD, List.of(), stain);
+        if (target.getItem() instanceof LiquorItem) {
+            src = SampleItem.Source.BOTTLE;
+            if (LiquorItem.doses(target) > 0) add(liquids, false, new ItemStack(target.getItem()));
         } else if (target.getItem() instanceof LiquidVesselItem v) {
             src = v.vial ? SampleItem.Source.VIAL : SampleItem.Source.TUBE;
             if (Drink.filled(target)) {
-                liquids.add(liquid(Drink.isCoffee(target), Drink.contents(target)));
-                if (v.vial) dna = Drink.filler(target);
+                add(liquids, Drink.isCoffee(target), Drink.contents(target));
+                dna = br.com.closelook.lab.Chemistry.donor(Drink.contents(target));
+                if (dna.isEmpty() && v.vial) dna = Drink.filler(target);
             }
-        } else return null;
+        } else if (target.getItem() instanceof DrinkwareItem || target.getItem() instanceof TablewareItem || target.getItem() instanceof SyringeItem) {
+            // Copo, prato, talher, jarra e seringa: o que está dentro ou, vazios, o resto e quem usou.
+            src = target.getItem() instanceof DrinkwareItem ? SampleItem.Source.CUP : target.getItem() instanceof SyringeItem ? SampleItem.Source.SYRINGE
+                    : TablewareItem.is(target, TablewareItem.Kind.JUG) ? SampleItem.Source.JUG : SampleItem.Source.FOOD;
+            Drink.Residue r = Drink.residue(target);
+            if (Drink.filled(target)) {
+                add(liquids, Drink.isCoffee(target), Drink.contents(target));
+                for (Drink.Additive a : Drink.additives(target)) add(liquids, false, a.drink());
+                dna = br.com.closelook.lab.Chemistry.donor(Drink.contents(target));
+            } else if (r != null) {
+                if (r.coffee() || !r.drink().isEmpty()) add(liquids, r.coffee(), r.drink());
+                for (Drink.Additive a : r.additives()) add(liquids, false, a.drink());
+                dna = r.drinker();
+            }
+        } else if (target.getItem() instanceof PillItem) {
+            src = SampleItem.Source.FOOD;
+            add(liquids, false, Drink.contents(target));
+        } else {
+            // A própria bebida ou comida, e o que alguém pôs nela.
+            src = Drink.pourable(target) ? SampleItem.Source.BOTTLE : SampleItem.Source.FOOD;
+            SampleItem.Liquid l = br.com.closelook.lab.SlideItem.liquidOf(target);
+            if (l != null) liquids.add(l);
+            else add(liquids, false, target);
+        }
+        // sangue é amostra de sangue, venha do tubo, da seringa ou do copo: limpo, é só o DNA
+        if (br.com.closelook.lab.Chemistry.kind(Drink.contents(target)) == br.com.closelook.lab.Chemistry.Kind.BLOOD) {
+            src = SampleItem.Source.BLOOD;
+            liquids.removeIf(l -> l.key().equals("closelook:blood"));
+        }
         if (liquids.isEmpty() && dna.isEmpty()) return null;
         return new SampleItem.Data(SampleItem.newCode(random), src, liquids, dna);
+    }
+
+    /** A bebida ou comida e, se puseram algo nela, isso também (sem repetir). */
+    private static void add(List<SampleItem.Liquid> out, boolean coffee, ItemStack what) {
+        if (!coffee && what.isEmpty()) return;
+        SampleItem.Liquid l = liquid(coffee, what);
+        if (out.stream().noneMatch(o -> o.key().equals(l.key()))) out.add(l);
+        if (!coffee) for (Drink.Additive a : Drink.additives(what)) add(out, false, a.drink());
+    }
+
+    /**
+     * Comida servida como bloco (bolo, tortas e banquetes de outros mods) ou líquido de caldeirão neste lugar; vazio se
+     * não há. Tortas valem pela fatia, que é onde ficam os efeitos.
+     */
+    public static ItemStack dishAt(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos) {
+        var state = level.getBlockState(pos);
+        if (state.is(Blocks.WATER_CAULDRON)) return PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.WATER);
+        if (state.is(Blocks.LAVA_CAULDRON)) return new ItemStack(Items.LAVA_BUCKET);
+        var id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        if (id == null) return ItemStack.EMPTY;
+        String path = id.getPath();
+        for (String name : new String[]{path + "_slice", path.endsWith("_block") ? path.substring(0, path.length() - 6) : path, path}) {
+            var item = ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(id.getNamespace(), name));
+            if (item != null && item != Items.AIR && item.isEdible()) return new ItemStack(item);
+        }
+        boolean served = state.getBlock() instanceof CakeBlock || state.getBlock() instanceof CandleCakeBlock
+                || state.getProperties().stream().anyMatch(x -> x.getName().equals("bites") || x.getName().equals("servings"));
+        if (!served) return ItemStack.EMPTY;
+        var item = state.getBlock().asItem();
+        return new ItemStack(item == Items.AIR ? Items.CAKE : item);
+    }
+
+    /** Coleta de um bloco de comida ou de um líquido do mundo. */
+    public static void collectFrom(ServerPlayer p, ItemStack collector, ItemStack what, SampleItem.Source src) {
+        p.level().playSound(null, p.blockPosition(), SoundEvents.BRUSH_GENERIC, SoundSource.PLAYERS, 0.7f, 1.4f);
+        give(p, collector, new SampleItem.Data(SampleItem.newCode(p.getRandom()), src, List.of(liquid(false, what)), ""));
     }
 
     private static SampleItem.Liquid liquid(boolean coffee, ItemStack drink) {
@@ -101,6 +169,7 @@ public final class LabService {
     private static void give(ServerPlayer p, ItemStack collector, SampleItem.Data d) {
         ItemStack sample = new ItemStack(ModItems.SAMPLE.get());
         SampleItem.write(sample, d);
+        SampleItem.stamp(sample, p.level().getGameTime());
         if (!p.getAbilities().instabuild) collector.shrink(1);
         if (!p.getInventory().add(sample)) p.drop(sample, false);
         p.displayClientMessage(Component.translatable("closelook.sample.collected", d.code()).withStyle(ChatFormatting.GOLD), true);
@@ -117,7 +186,7 @@ public final class LabService {
         return null;
     }
 
-    public enum PrintResult {OK, NO_TOOLS, NO_ACCESS, NOT_LORE, NO_PRINT, ILLUSTRATIVE}
+    public enum PrintResult {OK, NO_TOOLS, NO_ACCESS, NOT_LORE, NO_PRINT, ILLUSTRATIVE, NEEDS_SOFTENER}
 
     /**
      * Amostra de uma digital num papel: só em documentos de lore (marcados pela administração) e só digitais cujo nome
@@ -132,12 +201,26 @@ public final class LabService {
         if (!isLore(p, d)) return PrintResult.NOT_LORE;
         DocumentLayer print = null;
         for (DocumentLayer l : d.pages().get(page).layers)
-            if (l.id.equals(layerId) && l.kind == DocumentLayer.Kind.SPRITE && l.sprite == DocumentSprite.FINGERPRINT) print = l;
+            if (l.id.equals(layerId) && l.kind == DocumentLayer.Kind.SPRITE && l.sprite != null && l.sprite.evidence()) print = l;
         if (print == null) return PrintResult.NO_PRINT;
         if (!print.printReal || print.printName.isEmpty()) return PrintResult.ILLUSTRATIVE;
+        if (print.sprite.dry() && !soften(p)) return PrintResult.NEEDS_SOFTENER;
         p.level().playSound(null, p.blockPosition(), SoundEvents.BRUSH_GENERIC, SoundSource.PLAYERS, 0.7f, 1.6f);
-        give(p, collector, new SampleItem.Data(SampleItem.newCode(p.getRandom()), SampleItem.Source.PRINT, List.of(), print.printName));
+        give(p, collector, new SampleItem.Data(SampleItem.newCode(p.getRandom()), print.sprite.blood() ? SampleItem.Source.BLOOD : SampleItem.Source.PRINT, List.of(), print.printName));
         return PrintResult.OK;
+    }
+
+    /** Gasta um tubo ou frasco da solução que amolece sangue seco. */
+    private static boolean soften(ServerPlayer p) {
+        var inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (!(s.getItem() instanceof LiquidVesselItem) || br.com.closelook.lab.Chemistry.kind(Drink.contents(s)) != br.com.closelook.lab.Chemistry.Kind.SOFTENER) continue;
+            if (!p.getAbilities().instabuild) Drink.empty(s);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.6f, 1.4f);
+            return true;
+        }
+        return false;
     }
 
     /** Documento de lore: algum objeto de lore aponta para ele (ou para o original de que ele é cópia). */
@@ -173,7 +256,7 @@ public final class LabService {
         String hash = null;
         int imgW = 1, imgH = 1;
         try {
-            byte[] png = LabVisualizer.png(server, r.colors(), r.dna(), r.source() == SampleItem.Source.FOOD);
+            byte[] png = LabVisualizer.png(server, r.colors(), r.dna(), r.source().solid());
             br.com.closelook.document.ImageStore.Prepared img = br.com.closelook.document.ImageStore.prepare(png);
             var info = docs.storeImage(img, owner, now);
             hash = info.hash();
@@ -201,6 +284,12 @@ public final class LabService {
             case VIAL -> pt ? "frasco pequeno" : "small vial";
             case TUBE -> pt ? "tubo de ensaio" : "test tube";
             case PRINT -> pt ? "digital" : "fingerprint";
+            case JUG -> pt ? "jarra" : "jug";
+            case BOTTLE -> pt ? "garrafa" : "bottle";
+            case DISH -> pt ? "comida servida" : "served food";
+            case POOL -> pt ? "líquido do ambiente" : "liquid from the surroundings";
+            case SYRINGE -> pt ? "seringa" : "syringe";
+            case BLOOD -> pt ? "mancha de sangue" : "blood stain";
         };
         page.layers.add(DocumentLayer.text((pt ? "Amostra: " : "Sample: ") + r.code() + "\n" + (pt ? "Origem: " : "Source: ") + src + "\n"
                 + (pt ? "Análise: " : "Analyzed: ") + date, 10, 40, 172, false));
@@ -219,7 +308,7 @@ public final class LabService {
         if (r.colors().isEmpty() && !genetic) body.append(pt ? "Nenhum líquido." : "No liquid.");
         for (int i = 0; i < r.colors().size(); i++) {
             if (i > 0) body.append("\n");
-            body.append(i == 0 ? (r.source() == SampleItem.Source.FOOD ? (pt ? "Comida: " : "Food: ") : (pt ? "Líquido: " : "Liquid: ")) : (pt ? "Mistura " + i + ": " : "Mixed in " + i + ": "))
+            body.append(i == 0 ? (r.source().solid() ? (pt ? "Comida: " : "Food: ") : (pt ? "Líquido: " : "Liquid: ")) : (pt ? "Mistura " + i + ": " : "Mixed in " + i + ": "))
                     .append(colors(r.colors().get(i), pt));
         }
         if (genetic) body.append(r.colors().isEmpty() ? "" : "\n\n").append("DNA: ").append(Liquids.dnaPretty(r.dna()));

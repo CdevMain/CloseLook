@@ -14,7 +14,8 @@ import java.util.UUID;
  */
 public final class Recording {
     public static final int MAGIC = 0x434C5243; // "CLRC"
-    private static final int VERSION = 1;
+    /** 2: os sons do ambiente, depois dos quadros de voz. Fitas da versão 1 continuam tocando. */
+    private static final int VERSION = 2;
     /** Teto de bytes de áudio por fita (20 min de várias vozes cabem com folga). */
     public static final int MAX_BYTES = 48 * 1024 * 1024;
     public static final int MAX_SPEAKERS = 64;
@@ -22,12 +23,20 @@ public final class Recording {
     public record Frame(int timeMs, int speaker, int gain, byte[] opus) {
     }
 
+    /** Som do ambiente: o nome dele, o volume já com a distância até o gravador (0 = esse som parou) e o tom. */
+    public record Sound(int timeMs, String id, float volume, float pitch) {
+    }
+
+    /** Teto de sons por fita (cerca de 50 por segundo na fita grande). */
+    public static final int MAX_SOUNDS = 60_000;
+
     private final UUID id;
     private final int capacityMs;
     private int lengthMs;
     private long bytes;
     private final List<UUID> speakers = new ArrayList<>();
     private final List<Frame> frames = new ArrayList<>();
+    private final List<Sound> sounds = new ArrayList<>();
     private boolean dirty;
 
     public Recording(UUID id, int capacityMs) {
@@ -63,6 +72,10 @@ public final class Recording {
         return dirty;
     }
 
+    synchronized void touch() {
+        dirty = true;
+    }
+
     synchronized void clean() {
         dirty = false;
     }
@@ -88,6 +101,25 @@ public final class Recording {
         return true;
     }
 
+    /** Guarda um som do ambiente; as mesmas regras de trecho e capacidade dos quadros de voz. */
+    public synchronized boolean appendSound(int timeMs, String sound, float volume, float pitch, int sessionStartMs) {
+        if (timeMs < sessionStartMs || timeMs >= capacityMs || sounds.size() >= MAX_SOUNDS || sound.isEmpty() || sound.length() > 200) return false;
+        sounds.add(new Sound(timeMs, sound, Math.max(0, Math.min(1, volume)), Math.max(0, Math.min(4, pitch))));
+        dirty = true;
+        return true;
+    }
+
+    public synchronized int soundCount() {
+        return sounds.size();
+    }
+
+    /** Sons do ambiente em ordem de tempo. */
+    public synchronized Sound[] sounds() {
+        Sound[] out = sounds.toArray(new Sound[0]);
+        java.util.Arrays.sort(out, java.util.Comparator.comparingInt(Sound::timeMs));
+        return out;
+    }
+
     /** Fim do trecho gravado (o silêncio também ocupa fita). Nunca diminui. */
     public synchronized void extendTo(int ms) {
         int v = Math.min(capacityMs, ms);
@@ -111,6 +143,7 @@ public final class Recording {
         r.bytes = bytes;
         r.speakers.addAll(speakers);
         r.frames.addAll(frames);
+        r.sounds.addAll(sounds);
         r.dirty = true;
         return r;
     }
@@ -135,12 +168,27 @@ public final class Recording {
             out.writeShort(f.opus().length);
             out.write(f.opus());
         }
+        // nomes repetem muito: cada um vai uma vez só
+        List<String> names = new ArrayList<>(new java.util.LinkedHashSet<>(sounds.stream().map(Sound::id).toList()));
+        java.util.Map<String, Integer> at = new java.util.HashMap<>();
+        out.writeInt(names.size());
+        for (String n : names) {
+            at.put(n, at.size());
+            out.writeUTF(n);
+        }
+        out.writeInt(sounds.size());
+        for (Sound s : sounds) {
+            out.writeInt(s.timeMs());
+            out.writeInt(at.get(s.id()));
+            out.writeFloat(s.volume());
+            out.writeFloat(s.pitch());
+        }
     }
 
     public static Recording read(DataInputStream in) throws IOException {
         if (in.readInt() != MAGIC) throw new IOException("not a recording");
         int version = in.readInt();
-        if (version != VERSION) throw new IOException("unknown version " + version);
+        if (version < 1 || version > VERSION) throw new IOException("unknown version " + version);
         UUID id = new UUID(in.readLong(), in.readLong());
         int cap = in.readInt();
         if (cap <= 0 || cap > CassetteTier.LARGE.capacityMs) throw new IOException("bad capacity");
@@ -162,6 +210,20 @@ public final class Recording {
             r.frames.add(new Frame(t, s, g, data));
             r.bytes += len;
             if (r.bytes > MAX_BYTES) throw new IOException("too large");
+        }
+        if (version >= 2) {
+            int names = in.readInt();
+            if (names < 0 || names > MAX_SOUNDS) throw new IOException("bad sound names");
+            String[] name = new String[names];
+            for (int i = 0; i < names; i++) name[i] = in.readUTF();
+            int count = in.readInt();
+            if (count < 0 || count > MAX_SOUNDS) throw new IOException("bad sound count");
+            for (int i = 0; i < count; i++) {
+                int t = in.readInt(), k = in.readInt();
+                float vol = in.readFloat(), pitch = in.readFloat();
+                if (k < 0 || k >= names) throw new IOException("bad sound");
+                r.sounds.add(new Sound(t, name[k], vol, pitch));
+            }
         }
         return r;
     }

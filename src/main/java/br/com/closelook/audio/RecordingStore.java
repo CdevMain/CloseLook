@@ -64,7 +64,8 @@ public final class RecordingStore {
         Iterator<Map.Entry<UUID, Recording>> it = cache.entrySet().iterator();
         while (cache.size() > CACHE && it.hasNext()) {
             Recording r = it.next().getValue();
-            if (r.dirty() && !save(r)) continue; // sem conseguir gravar: fica na memória
+            // sem conseguir gravar, ou ainda gravando: fica na memória
+            if (writing.containsKey(r.id()) || r.dirty() && !save(r)) continue;
             it.remove();
         }
     }
@@ -97,28 +98,83 @@ public final class RecordingStore {
         return c;
     }
 
+    /** Número da última versão entregue para gravar e da última que chegou ao disco, por fita. */
+    private final Map<UUID, Long> writing = new HashMap<>();
+    private final Map<UUID, Long> onDisk = new HashMap<>();
+    private final Object disk = new Object();
+    private long version;
+
+    private static byte[] bytes(Recording r) throws IOException {
+        ByteArrayOutputStream buf = new ByteArrayOutputStream((int) Math.min(Recording.MAX_BYTES, r.bytes() + 4096));
+        r.write(new DataOutputStream(buf));
+        return buf.toByteArray();
+    }
+
+    /** Grava já: quem chama só segue com a fita no disco. */
     public synchronized boolean save(Recording r) {
         try {
-            Files.createDirectories(dir);
-            Path tmp = dir.resolve(r.id() + ".tmp");
-            try (DataOutputStream out = new DataOutputStream(new BufferedOutputStream(Files.newOutputStream(tmp)))) {
-                r.write(out);
-            }
-            try {
-                Files.move(tmp, file(r.id()), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            } catch (AtomicMoveNotSupportedException e) {
-                Files.move(tmp, file(r.id()), StandardCopyOption.REPLACE_EXISTING);
-            }
+            byte[] data = bytes(r);
+            long v = ++version;
             r.clean();
+            writing.remove(r.id());
+            write(r.id(), data, v);
             return true;
         } catch (IOException e) {
+            r.touch();
             LOG.error("[CloseLook] falha ao gravar a fita {}: {}", r.id(), e.toString());
             return false;
         }
     }
 
+    private void write(UUID id, byte[] data, long v) throws IOException {
+        synchronized (disk) {
+            // uma versão mais nova já chegou ao disco: esta ficou para trás
+            if (onDisk.getOrDefault(id, 0L) > v) return;
+            Files.createDirectories(dir);
+            Path tmp = dir.resolve(id + ".tmp");
+            Files.write(tmp, data);
+            try {
+                Files.move(tmp, file(id), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(tmp, file(id), StandardCopyOption.REPLACE_EXISTING);
+            }
+            onDisk.put(id, v);
+        }
+    }
+
+    /** Ao desligar: tudo que mudou, e o que o salvamento automático ainda não terminou, vai para o disco agora. */
     public synchronized void flush() {
-        for (Recording r : cache.values()) if (r.dirty()) save(r);
+        for (Recording r : new ArrayList<>(cache.values())) if (r.dirty() || writing.containsKey(r.id())) save(r);
+    }
+
+    /** Salvamento automático: o disco trabalha em outra thread (uma fita longa tem vários megabytes). */
+    public synchronized void flushLater() {
+        for (Recording r : cache.values()) {
+            if (!r.dirty()) continue;
+            byte[] data;
+            try {
+                data = bytes(r);
+            } catch (IOException e) {
+                LOG.error("[CloseLook] falha ao gravar a fita {}: {}", r.id(), e.toString());
+                continue;
+            }
+            long v = ++version;
+            r.clean();
+            writing.put(r.id(), v);
+            net.minecraft.Util.ioPool().execute(() -> {
+                boolean ok = true;
+                try {
+                    write(r.id(), data, v);
+                } catch (IOException e) {
+                    ok = false;
+                    LOG.error("[CloseLook] falha ao gravar a fita {}: {}", r.id(), e.toString());
+                }
+                synchronized (this) {
+                    if (!ok) r.touch(); // tenta de novo no próximo salvamento
+                    writing.remove(r.id(), v);
+                }
+            });
+        }
     }
 
     /** Ids de todas as gravações no disco e no cache (painel admin). */

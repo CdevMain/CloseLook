@@ -20,16 +20,22 @@ public class WallDocumentRenderer extends EntityRenderer<WallDocumentEntity> {
 
     @Override
     public void render(WallDocumentEntity e, float yaw, float pt, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (!StaticMeshes.submit(pose, e, light, e.displays(), null, 0, (p, b, l) -> draw(e, p, b, l))) draw(e, pose, buffers, light);
+        super.render(e, yaw, pt, pose, buffers, light);
+    }
+
+    private static void draw(WallDocumentEntity e, PoseStack pose, MultiBufferSource buffers, int light) {
         List<CompoundTag> sheets = e.displays();
-        for (int i = 0; i < sheets.size(); i++) {
+        // a letra do título não se lê de longe, e é a parte mais cara de desenhar
+        boolean near = Detail.within(e.position(), 14);
+        for (int i = 0; i < Math.min(sheets.size(), WallLayout.MAX); i++) {
             CompoundTag sheet = sheets.get(i);
             if (!sheet.hasUUID("doc")) continue;
             pose.pushPose();
-            pose.mulPoseMatrix(WallLayout.local(e.getYRot(), sheets, i));
-            PaperRender.draw(pose, buffers, light, sheet, e.getUUID(), 1f, true);
+            pose.mulPoseMatrix(e.place(i));
+            PaperRender.draw(pose, buffers, light, sheet, e.getUUID(), 1f, near);
             pose.popPose();
         }
-        super.render(e, yaw, pt, pose, buffers, light);
     }
 
     @Override

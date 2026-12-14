@@ -1,0 +1,566 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "gd_leather": "closelook:block/gd_leather",
+    "gd_pages": "closelook:block/gd_pages",
+    "gd_cover": "closelook:block/gd_cover",
+    "gd_ribbon": "closelook:block/gd_ribbon",
+    "gd_cross": "closelook:block/gd_cross",
+    "particle": "closelook:block/gd_leather"
+  },
+  "elements": [
+    {
+      "name": "capa_baixo",
+      "from": [
+        4,
+        0,
+        3
+      ],
+      "to": [
+        12,
+        0.35,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            15.65,
+            12,
+            16.0
+          ],
+          "texture": "#gd_leather"
+        },
+        "east": {
+          "uv": [
+            3,
+            15.65,
+            13,
+            16.0
+          ],
+          "texture": "#gd_leather"
+        },
+        "south": {
+          "uv": [
+            4,
+            15.65,
+            12,
+            16.0
+          ],
+          "texture": "#gd_leather"
+        },
+        "west": {
+          "uv": [
+            3,
+            15.65,
+            13,
+            16.0
+          ],
+          "texture": "#gd_leather"
+        },
+        "up": {
+          "uv": [
+            4,
+            3,
+            12,
+            13
+          ],
+          "texture": "#gd_leather"
+        },
+        "down": {
+          "uv": [
+            4,
+            3,
+            12,
+            13
+          ],
+          "texture": "#gd_leather"
+        }
+      }
+    },
+    {
+      "name": "folhas",
+      "from": [
+        4.5,
+        0.35,
+        3.3
+      ],
+      "to": [
+        11.7,
+        2.05,
+        12.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.3,
+            13.95,
+            11.5,
+            15.65
+          ],
+          "texture": "#gd_pages"
+        },
+        "east": {
+          "uv": [
+            3.3,
+            13.95,
+            12.7,
+            15.65
+          ],
+          "texture": "#gd_pages"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            13.95,
+            11.7,
+            15.65
+          ],
+          "texture": "#gd_pages"
+        },
+        "west": {
+          "uv": [
+            3.3,
+            13.95,
+            12.7,
+            15.65
+          ],
+          "texture": "#gd_pages"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            3.3,
+            11.7,
+            12.7
+          ],
+          "texture": "#gd_pages"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            3.3,
+            11.7,
+            12.7
+          ],
+          "texture": "#gd_pages"
+        }
+      }
+    },
+    {
+      "name": "capa_cima",
+      "from": [
+        4,
+        2.05,
+        3
+      ],
+      "to": [
+        12,
+        2.4,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            13.6,
+            12,
+            13.95
+          ],
+          "texture": "#gd_leather"
+        },
+        "east": {
+          "uv": [
+            3,
+            13.6,
+            13,
+            13.95
+          ],
+          "texture": "#gd_leather"
+        },
+        "south": {
+          "uv": [
+            4,
+            13.6,
+            12,
+            13.95
+          ],
+          "texture": "#gd_leather"
+        },
+        "west": {
+          "uv": [
+            3,
+            13.6,
+            13,
+            13.95
+          ],
+          "texture": "#gd_leather"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gd_cover"
+        },
+        "down": {
+          "uv": [
+            4,
+            3,
+            12,
+            13
+          ],
+          "texture": "#gd_leather"
+        }
+      }
+    },
+    {
+      "name": "lombada",
+      "from": [
+        3.8,
+        0,
+        3
+      ],
+      "to": [
+        4.4,
+        2.4,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.6,
+            13.6,
+            12.2,
+            16.0
+          ],
+          "texture": "#gd_leather"
+        },
+        "east": {
+          "uv": [
+            3,
+            13.6,
+            13,
+            16.0
+          ],
+          "texture": "#gd_leather"
+        },
+        "south": {
+          "uv": [
+            3.8,
+            13.6,
+            4.4,
+            16.0
+          ],
+          "texture": "#gd_leather"
+        },
+        "west": {
+          "uv": [
+            3,
+            13.6,
+            13,
+            16.0
+          ],
+          "texture": "#gd_leather"
+        },
+        "up": {
+          "uv": [
+            3.8,
+            3,
+            4.4,
+            13
+          ],
+          "texture": "#gd_leather"
+        },
+        "down": {
+          "uv": [
+            3.8,
+            3,
+            4.4,
+            13
+          ],
+          "texture": "#gd_leather"
+        }
+      }
+    },
+    {
+      "name": "nervura1",
+      "from": [
+        3.7,
+        0.2,
+        4.6
+      ],
+      "to": [
+        4.3,
+        2.5,
+        5.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.7,
+            13.5,
+            12.3,
+            15.8
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "east": {
+          "uv": [
+            10.9,
+            13.5,
+            11.4,
+            15.8
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "south": {
+          "uv": [
+            3.7,
+            13.5,
+            4.3,
+            15.8
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "west": {
+          "uv": [
+            4.6,
+            13.5,
+            5.1,
+            15.8
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "up": {
+          "uv": [
+            3.7,
+            4.6,
+            4.3,
+            5.1
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "down": {
+          "uv": [
+            3.7,
+            10.9,
+            4.3,
+            11.4
+          ],
+          "texture": "#gd_ribbon"
+        }
+      }
+    },
+    {
+      "name": "nervura2",
+      "from": [
+        3.7,
+        0.2,
+        10.9
+      ],
+      "to": [
+        4.3,
+        2.5,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.7,
+            13.5,
+            12.3,
+            15.8
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "east": {
+          "uv": [
+            4.6,
+            13.5,
+            5.1,
+            15.8
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "south": {
+          "uv": [
+            3.7,
+            13.5,
+            4.3,
+            15.8
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "west": {
+          "uv": [
+            10.9,
+            13.5,
+            11.4,
+            15.8
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "up": {
+          "uv": [
+            3.7,
+            10.9,
+            4.3,
+            11.4
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "down": {
+          "uv": [
+            3.7,
+            4.6,
+            4.3,
+            5.1
+          ],
+          "texture": "#gd_ribbon"
+        }
+      }
+    },
+    {
+      "name": "cruz",
+      "from": [
+        6.1,
+        2.4,
+        6
+      ],
+      "to": [
+        10.1,
+        2.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.9,
+            13.5,
+            9.9,
+            13.6
+          ],
+          "texture": "#gd_cross"
+        },
+        "east": {
+          "uv": [
+            6,
+            13.5,
+            10,
+            13.6
+          ],
+          "texture": "#gd_cross"
+        },
+        "south": {
+          "uv": [
+            6.1,
+            13.5,
+            10.1,
+            13.6
+          ],
+          "texture": "#gd_cross"
+        },
+        "west": {
+          "uv": [
+            6,
+            13.5,
+            10,
+            13.6
+          ],
+          "texture": "#gd_cross"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gd_cross"
+        },
+        "down": {
+          "uv": [
+            6.1,
+            6,
+            10.1,
+            10
+          ],
+          "texture": "#gd_cross"
+        }
+      }
+    },
+    {
+      "name": "fita",
+      "from": [
+        9.6,
+        1.2,
+        12.6
+      ],
+      "to": [
+        10.4,
+        1.3,
+        14.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.6,
+            14.7,
+            6.4,
+            14.8
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "east": {
+          "uv": [
+            1.8,
+            14.7,
+            3.4,
+            14.8
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "south": {
+          "uv": [
+            9.6,
+            14.7,
+            10.4,
+            14.8
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "west": {
+          "uv": [
+            12.6,
+            14.7,
+            14.2,
+            14.8
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "up": {
+          "uv": [
+            9.6,
+            12.6,
+            10.4,
+            14.2
+          ],
+          "texture": "#gd_ribbon"
+        },
+        "down": {
+          "uv": [
+            9.6,
+            1.8,
+            10.4,
+            3.4
+          ],
+          "texture": "#gd_ribbon"
+        }
+      }
+    }
+  ]
+}

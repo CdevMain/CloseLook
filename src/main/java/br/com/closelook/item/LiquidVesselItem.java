@@ -1,5 +1,7 @@
 package br.com.closelook.item;
 
+import br.com.closelook.lab.Chemistry;
+import br.com.closelook.lab.LabWork;
 import br.com.closelook.world.Drink;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -36,11 +38,44 @@ public class LiquidVesselItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack vessel = player.getItemInHand(hand);
         ItemStack other = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
-        if (vial && Drink.filled(vessel) && other.getItem() instanceof DrinkwareItem && Drink.filled(other)) {
+        if (pours(vessel) && other.getItem() instanceof DrinkwareItem && Drink.filled(other)) {
             if (!level.isClientSide) seasonFrom(player, vessel, other);
             return InteractionResultHolder.sidedSuccess(vessel, level.isClientSide);
         }
-        if (Drink.filled(vessel) || !Drink.pourable(other)) return InteractionResultHolder.pass(vessel);
+        if (Drink.filled(vessel)) {
+            boolean chemical = Chemistry.isChemical(Drink.contents(vessel));
+            // Dois tubos com produto: despeja este no outro e eles reagem.
+            if (chemical && other.getItem() instanceof LiquidVesselItem && other.getCount() == 1 && Chemistry.isChemical(Drink.contents(other))) {
+                if (!level.isClientSide && LabWork.pour(player, vessel, other, player.getEyePosition().add(player.getLookAngle().scale(0.6)).add(0, -0.3, 0))
+                        && !player.getAbilities().instabuild) Drink.empty(vessel);
+                return InteractionResultHolder.sidedSuccess(vessel, level.isClientSide);
+            }
+            if (LabWork.presses(vessel, other)) {
+                if (!level.isClientSide) LabWork.press(player, vessel, other);
+                return InteractionResultHolder.sidedSuccess(vessel, level.isClientSide);
+            }
+            if (pours(vessel) && TablewareItem.isFood(other)) {
+                if (!level.isClientSide) LabWork.dose(player, vessel, other);
+                return InteractionResultHolder.sidedSuccess(vessel, level.isClientSide);
+            }
+            return InteractionResultHolder.pass(vessel);
+        }
+        // Seringa cheia (sangue, remédio) na outra mão: passa para o recipiente.
+        if (other.getItem() instanceof br.com.closelook.lab.SyringeItem && Drink.filled(other)) {
+            if (!level.isClientSide) {
+                ItemStack one = vessel.split(1);
+                Drink.fill(one, Drink.contents(other));
+                if (vial) Drink.setFiller(one, player.getName().getString());
+                Drink.empty(other);
+                if (vessel.isEmpty()) player.setItemInHand(hand, one);
+                else if (!player.getInventory().add(one)) player.drop(one, false);
+                level.playSound(null, player.blockPosition(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.6f, 1.6f);
+            }
+            return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide);
+        }
+        // No tubo também vai comida, amassada: dá para ferver e tirar os compostos dela.
+        boolean mash = !vial && !Drink.pourable(other) && TablewareItem.isFood(other);
+        if (!mash && !Drink.pourable(other)) return InteractionResultHolder.pass(vessel);
         if (!level.isClientSide) {
             ItemStack one = vessel.split(1);
             Drink.fillFrom(one, other);
@@ -52,9 +87,14 @@ public class LiquidVesselItem extends Item {
             }
             if (vessel.isEmpty()) player.setItemInHand(hand, one);
             else if (!player.getInventory().add(one)) player.drop(one, false);
-            level.playSound(null, player.blockPosition(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.8f, 1.3f);
+            level.playSound(null, player.blockPosition(), mash ? SoundEvents.SLIME_SQUISH_SMALL : SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.8f, 1.3f);
         }
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide);
+    }
+
+    /** Este recipiente põe o que tem em bebidas e comidas: o frasco, sempre; o tubo, só com produto do laboratório. */
+    public static boolean pours(ItemStack s) {
+        return s.getItem() instanceof LiquidVesselItem v && Drink.filled(s) && (v.vial || Chemistry.isChemical(Drink.contents(s)));
     }
 
     /** Despeja o frasco na bebida do copo (tempero). Mostra o motivo quando não dá. */

@@ -232,6 +232,41 @@ def sprite(name):
         for i in range(8):
             d.ellipse([3 + i * 1.6, 3 + i * 2, 29 - i * 1.6, 37 - i * 2], outline=(255, 255, 255, 170 - i * 8), width=1)
         return img
+    if name.startswith("blood_"):
+        # uma poça com respingos e, nas frescas, um escorrido; as secas têm a borda escura e falhas
+        rgb, alpha, dry = {"blood_very_fresh": ((140, 8, 12), 255, False), "blood_fresh": ((156, 18, 20), 132, False),
+                           "blood_dry_dark": ((74, 22, 14), 250, True), "blood_dry_light": ((104, 48, 30), 92, True)}[name]
+        mask = Image.new("L", (96 * 4, 72 * 4), 0)
+        d = ImageDraw.Draw(mask)
+        for _ in range(16):
+            a, r = rnd.uniform(0, 6.283), rnd.uniform(0, 15)
+            x, y, q = 44 + 1.5 * r * math.cos(a), 32 + r * math.sin(a), rnd.uniform(6, 13)
+            d.ellipse([(x - q) * 4, (y - q * .8) * 4, (x + q) * 4, (y + q * .8) * 4], fill=255)
+        for _ in range(22):
+            a, r, q = rnd.uniform(0, 6.283), rnd.uniform(24, 40), rnd.uniform(.5, 2.6)
+            x, y = 46 + 1.15 * r * math.cos(a), 33 + .8 * r * math.sin(a)
+            d.ellipse([(x - q) * 4, (y - q) * 4, (x + q) * 4, (y + q) * 4], fill=255)
+        if not dry:
+            for x, y in ((38, 66), (52, 58)):
+                d.rounded_rectangle([(x - 1.3) * 4, 40 * 4, (x + 1.3) * 4, y * 4], 5, fill=255)
+                d.ellipse([(x - 2) * 4, (y - 3) * 4, (x + 2) * 4, (y + 1.5) * 4], fill=255)
+        mask = mask.resize((96, 72), Image.LANCZOS)
+        inner = mask.filter(ImageFilter.GaussianBlur(2.2))
+        img = Image.new("RGBA", (96, 72), (0, 0, 0, 0))
+        px, m, n = img.load(), mask.load(), inner.load()
+        for y in range(72):
+            for x in range(96):
+                if m[x, y] < 40:
+                    continue
+                edge = 1 - n[x, y] / 255
+                k = 1 - edge * (.55 if dry else .3) + rnd.uniform(-.05, .05) * (2 if dry else 1)
+                if not dry and (x - 36) ** 2 / 60 + (y - 24) ** 2 / 10 < 1:
+                    k += .28
+                al = alpha * (1 if m[x, y] > 200 else m[x, y] / 255)
+                if dry and alpha < 200:
+                    al = min(255, al * rnd.uniform(.8, 1) * (1 + edge * .9))
+                px[x, y] = tuple(max(0, min(255, int(c * k))) for c in rgb) + (int(al),)
+        return img
     if name == "mud":
         return blob(80, 56, (72, 52, 30), 9, 9, 215, 2)
     if name == "tear":
@@ -324,7 +359,7 @@ def sprite(name):
 
 
 SPRITES = ["burn", "coffee", "dirt", "dust", "fingerprint", "mud", "tear", "cut", "fold", "scribble", "strike", "ink",
-           "seal", "stamp", "signature", "censor"]
+           "seal", "stamp", "signature", "censor", "blood_very_fresh", "blood_fresh", "blood_dry_dark", "blood_dry_light"]
 
 ICON_COLORS = {
     "blank": (238, 234, 222), "printed_page": (246, 242, 230), "handwritten_page": (240, 236, 220),

@@ -95,6 +95,19 @@ public final class ModBlocks {
                 .mapColor(MapColor.METAL).strength(3.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion())));
     }
 
+    /** Estantes de livros importados, uma de cada madeira. */
+    public static final java.util.Map<String, RegistryObject<br.com.closelook.block.BookShelfBlock>> BOOK_SHELVES = new java.util.LinkedHashMap<>();
+
+    static {
+        for (String w : WOODS) {
+            boolean nether = w.equals("crimson") || w.equals("warped");
+            BOOK_SHELVES.put(w, BLOCKS.register(w + "_book_shelf", () -> new br.com.closelook.block.BookShelfBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD).strength(1.5f).sound(nether ? SoundType.NETHER_WOOD
+                            : w.equals("bamboo") ? SoundType.BAMBOO_WOOD : w.equals("cherry") ? SoundType.CHERRY_WOOD : SoundType.WOOD)
+                    .noOcclusion())));
+        }
+    }
+
     public static java.util.List<br.com.closelook.block.ArchiveBlock> allArchives() {
         java.util.List<br.com.closelook.block.ArchiveBlock> out = new java.util.ArrayList<>();
         out.add(ARCHIVE.get());

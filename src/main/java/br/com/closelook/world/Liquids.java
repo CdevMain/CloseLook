@@ -32,6 +32,8 @@ public final class Liquids {
     public static String key(boolean coffee, ItemStack drink) {
         if (coffee) return COFFEE;
         if (drink.isEmpty()) return "";
+        String chemical = br.com.closelook.lab.Chemistry.key(drink);
+        if (chemical != null) return chemical;
         var id = ForgeRegistries.ITEMS.getKey(drink.getItem());
         String base = id == null ? "unknown" : id.toString();
         if (drink.getItem() instanceof PotionItem) {
@@ -51,7 +53,7 @@ public final class Liquids {
 
     /** Índices na {@link #PALETTE} que formam o código de cores do líquido. */
     public static int[] colorCode(String key) {
-        byte[] h = digest("liquid:" + key);
+        byte[] h = digest("liquid:" + br.com.closelook.lab.Chemistry.identity(key));
         int[] out = new int[COLORS_PER_LIQUID];
         for (int i = 0; i < out.length; i++) out[i] = (h[i] & 0xFF) % PALETTE.length;
         return out;

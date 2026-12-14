@@ -1,0 +1,289 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "cr_beige_rim": "closelook:block/cr_beige_rim",
+    "cr_inner": "closelook:block/cr_inner",
+    "cr_beige": "closelook:block/cr_beige",
+    "cs_steel": "closelook:block/cs_steel",
+    "particle": "closelook:block/cr_beige"
+  },
+  "elements": [
+    {
+      "name": "tampa",
+      "from": [
+        2.2,
+        6.5,
+        3.7
+      ],
+      "to": [
+        13.8,
+        7.5,
+        12.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.2,
+            8.5,
+            13.8,
+            9.5
+          ],
+          "texture": "#cr_beige_rim"
+        },
+        "east": {
+          "uv": [
+            3.7,
+            8.5,
+            12.3,
+            9.5
+          ],
+          "texture": "#cr_beige_rim"
+        },
+        "south": {
+          "uv": [
+            2.2,
+            8.5,
+            13.8,
+            9.5
+          ],
+          "texture": "#cr_beige_rim"
+        },
+        "west": {
+          "uv": [
+            3.7,
+            8.5,
+            12.3,
+            9.5
+          ],
+          "texture": "#cr_beige_rim"
+        },
+        "up": {
+          "uv": [
+            2.2,
+            3.7,
+            13.8,
+            12.3
+          ],
+          "texture": "#cr_beige_rim"
+        },
+        "down": {
+          "uv": [
+            2.2,
+            3.7,
+            13.8,
+            12.3
+          ],
+          "texture": "#cr_inner"
+        }
+      }
+    },
+    {
+      "name": "tampa_alto",
+      "from": [
+        3.2,
+        7.5,
+        4.7
+      ],
+      "to": [
+        12.8,
+        8,
+        11.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.2,
+            8,
+            12.8,
+            8.5
+          ],
+          "texture": "#cr_beige"
+        },
+        "east": {
+          "uv": [
+            4.7,
+            8,
+            11.3,
+            8.5
+          ],
+          "texture": "#cr_beige"
+        },
+        "south": {
+          "uv": [
+            3.2,
+            8,
+            12.8,
+            8.5
+          ],
+          "texture": "#cr_beige"
+        },
+        "west": {
+          "uv": [
+            4.7,
+            8,
+            11.3,
+            8.5
+          ],
+          "texture": "#cr_beige"
+        },
+        "up": {
+          "uv": [
+            3.2,
+            4.7,
+            12.8,
+            11.3
+          ],
+          "texture": "#cr_beige"
+        },
+        "down": {
+          "uv": [
+            3.2,
+            4.7,
+            12.8,
+            11.3
+          ],
+          "texture": "#cr_beige"
+        }
+      }
+    },
+    {
+      "name": "trinco_1",
+      "from": [
+        4.2,
+        5.6,
+        3.5
+      ],
+      "to": [
+        5.2,
+        7,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.8,
+            9,
+            11.8,
+            10.4
+          ],
+          "texture": "#cs_steel"
+        },
+        "east": {
+          "uv": [
+            12.2,
+            9,
+            12.5,
+            10.4
+          ],
+          "texture": "#cs_steel"
+        },
+        "south": {
+          "uv": [
+            4.2,
+            9,
+            5.2,
+            10.4
+          ],
+          "texture": "#cs_steel"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            9,
+            3.8,
+            10.4
+          ],
+          "texture": "#cs_steel"
+        },
+        "up": {
+          "uv": [
+            4.2,
+            3.5,
+            5.2,
+            3.8
+          ],
+          "texture": "#cs_steel"
+        },
+        "down": {
+          "uv": [
+            4.2,
+            12.2,
+            5.2,
+            12.5
+          ],
+          "texture": "#cs_steel"
+        }
+      }
+    },
+    {
+      "name": "trinco_2",
+      "from": [
+        10.8,
+        5.6,
+        3.5
+      ],
+      "to": [
+        11.8,
+        7,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.2,
+            9,
+            5.2,
+            10.4
+          ],
+          "texture": "#cs_steel"
+        },
+        "east": {
+          "uv": [
+            12.2,
+            9,
+            12.5,
+            10.4
+          ],
+          "texture": "#cs_steel"
+        },
+        "south": {
+          "uv": [
+            10.8,
+            9,
+            11.8,
+            10.4
+          ],
+          "texture": "#cs_steel"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            9,
+            3.8,
+            10.4
+          ],
+          "texture": "#cs_steel"
+        },
+        "up": {
+          "uv": [
+            10.8,
+            3.5,
+            11.8,
+            3.8
+          ],
+          "texture": "#cs_steel"
+        },
+        "down": {
+          "uv": [
+            10.8,
+            12.2,
+            11.8,
+            12.5
+          ],
+          "texture": "#cs_steel"
+        }
+      }
+    }
+  ]
+}

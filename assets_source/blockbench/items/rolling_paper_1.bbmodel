@@ -1,0 +1,464 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "rolling_paper_1",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "seda",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        5.6,
+        7.9,
+        3
+      ],
+      "to": [
+        10.4,
+        8,
+        13
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.6,
+            8,
+            10.4,
+            8.1
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            3,
+            8,
+            13,
+            8.1
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.6,
+            8,
+            10.4,
+            8.1
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3,
+            8,
+            13,
+            8.1
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5.6,
+            3,
+            10.4,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            5.6,
+            3,
+            10.4,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "82ab165a-2d76-5a6c-b078-0033fcc6aed0"
+    },
+    {
+      "name": "fumo",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.5,
+        8,
+        5
+      ],
+      "to": [
+        8.6,
+        8.35,
+        8
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.4,
+            7.65,
+            8.5,
+            8
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            8,
+            7.65,
+            11,
+            8
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            7.5,
+            7.65,
+            8.6,
+            8
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            5,
+            7.65,
+            8,
+            8
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            7.5,
+            5,
+            8.6,
+            8
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            7.5,
+            8,
+            8.6,
+            11
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "b63476d3-b345-5ddf-941f-3c156a74093d"
+    },
+    {
+      "name": "fumo2",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.3,
+        8,
+        8.5
+      ],
+      "to": [
+        8.4,
+        8.3,
+        10.5
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            7.7,
+            8.7,
+            8
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            5.5,
+            7.7,
+            7.5,
+            8
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            7.3,
+            7.7,
+            8.4,
+            8
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            8.5,
+            7.7,
+            10.5,
+            8
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            7.3,
+            8.5,
+            8.4,
+            10.5
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            7.3,
+            5.5,
+            8.4,
+            7.5
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "5f91fc40-171d-58b8-8069-efe612c5e052"
+    }
+  ],
+  "outliner": [
+    "82ab165a-2d76-5a6c-b078-0033fcc6aed0",
+    "b63476d3-b345-5ddf-941f-3c156a74093d",
+    "5f91fc40-171d-58b8-8069-efe612c5e052"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "joint_paper.png",
+      "folder": "item",
+      "namespace": "bobeffects",
+      "id": "joint_paper",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "3353cc93-2436-5062-89ad-8a3bb1ca45a9",
+      "relative_path": "../../../src/main/resources/assets/bobeffects/textures/item/joint_paper.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhklEQVR4nLVS0QqAIAx0IQZh0P9/YM9FEtRLseBgjixJuxe9m8jdNgrzeJgCNLi4tosK4Ck9+iAsk9m3NSow1zo4nwAVR3CZVlPvLCx5IWouI+l3VC0CkBsJoGp7wMB45JjedMvWMGvfD5dV2SjwlE6/RDAKT5HsnVW5vto6Q0atE+FL94ETgjlvY/crYCYAAAAASUVORK5CYII="
+    },
+    {
+      "path": "",
+      "name": "joint_filling.png",
+      "folder": "item",
+      "namespace": "bobeffects",
+      "id": "joint_filling",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "1872b84d-78d8-5e1f-b7d2-26a3d2ecf028",
+      "relative_path": "../../../src/main/resources/assets/bobeffects/textures/item/joint_filling.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoUlEQVR4nGNc0OTx/9adVwxqKmIMIBoG3gnxMAi9+wLn33rwgUFNQQBOwwBjVZzRfwYKABPMdGQAcg02AHIVMgDpYwEJqqEJIjsZ2VBkL4LFFASo5AV0J2JzKjKN7CpGqroAWwASchULNkFkAEoL2NKIGpRmpJoX3hFwKroXYTQLjIMrOSOnEbCBd16hGMpINS8Qciqyq5ABdVxASspDdxUAdNVir3T2vq8AAAAASUVORK5CYII="
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -6
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

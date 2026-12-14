@@ -1,0 +1,149 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "cs_steel": "closelook:block/cs_steel",
+    "cs_brass": "closelook:block/cs_brass",
+    "particle": "closelook:block/cs_canvas"
+  },
+  "elements": [
+    {
+      "name": "cursor",
+      "from": [
+        13,
+        6.2,
+        7.65
+      ],
+      "to": [
+        13.7,
+        6.55,
+        8.35
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.3,
+            9.45,
+            3,
+            9.8
+          ],
+          "texture": "#cs_steel"
+        },
+        "east": {
+          "uv": [
+            7.65,
+            9.45,
+            8.35,
+            9.8
+          ],
+          "texture": "#cs_steel"
+        },
+        "south": {
+          "uv": [
+            13,
+            9.45,
+            13.7,
+            9.8
+          ],
+          "texture": "#cs_steel"
+        },
+        "west": {
+          "uv": [
+            7.65,
+            9.45,
+            8.35,
+            9.8
+          ],
+          "texture": "#cs_steel"
+        },
+        "up": {
+          "uv": [
+            13,
+            7.65,
+            13.7,
+            8.35
+          ],
+          "texture": "#cs_steel"
+        },
+        "down": {
+          "uv": [
+            13,
+            7.65,
+            13.7,
+            8.35
+          ],
+          "texture": "#cs_steel"
+        }
+      }
+    },
+    {
+      "name": "puxador",
+      "from": [
+        13.2,
+        6.3,
+        8.3
+      ],
+      "to": [
+        13.5,
+        6.45,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            9.55,
+            2.8,
+            9.7
+          ],
+          "texture": "#cs_brass"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            9.55,
+            7.7,
+            9.7
+          ],
+          "texture": "#cs_brass"
+        },
+        "south": {
+          "uv": [
+            13.2,
+            9.55,
+            13.5,
+            9.7
+          ],
+          "texture": "#cs_brass"
+        },
+        "west": {
+          "uv": [
+            8.3,
+            9.55,
+            9.5,
+            9.7
+          ],
+          "texture": "#cs_brass"
+        },
+        "up": {
+          "uv": [
+            13.2,
+            8.3,
+            13.5,
+            9.5
+          ],
+          "texture": "#cs_brass"
+        },
+        "down": {
+          "uv": [
+            13.2,
+            6.5,
+            13.5,
+            7.7
+          ],
+          "texture": "#cs_brass"
+        }
+      }
+    }
+  ]
+}

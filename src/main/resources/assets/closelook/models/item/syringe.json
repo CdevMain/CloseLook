@@ -1,0 +1,59 @@
+{
+  "parent": "forge:item/default",
+  "loader": "forge:separate_transforms",
+  "base": {
+    "parent": "closelook:item/syringe_hand_0"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "closelook:item/syringe_flat"
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "closelook:push": 0.25
+      },
+      "model": "closelook:item/syringe_1"
+    },
+    {
+      "predicate": {
+        "closelook:push": 0.5
+      },
+      "model": "closelook:item/syringe_2"
+    },
+    {
+      "predicate": {
+        "closelook:push": 0.75
+      },
+      "model": "closelook:item/syringe_3"
+    },
+    {
+      "predicate": {
+        "closelook:liquid": 1
+      },
+      "model": "closelook:item/syringe_4"
+    },
+    {
+      "predicate": {
+        "closelook:liquid": 1,
+        "closelook:push": 0.25
+      },
+      "model": "closelook:item/syringe_3"
+    },
+    {
+      "predicate": {
+        "closelook:liquid": 1,
+        "closelook:push": 0.5
+      },
+      "model": "closelook:item/syringe_2"
+    },
+    {
+      "predicate": {
+        "closelook:liquid": 1,
+        "closelook:push": 0.75
+      },
+      "model": "closelook:item/syringe_1"
+    }
+  ]
+}

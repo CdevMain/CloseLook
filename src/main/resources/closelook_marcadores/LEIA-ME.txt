@@ -1,0 +1,1 @@
+PNGs desta pasta vão no jar e aparecem na grade de marcas do editor.

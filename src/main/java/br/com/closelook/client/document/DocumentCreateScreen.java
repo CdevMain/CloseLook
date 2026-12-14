@@ -106,7 +106,9 @@ public class DocumentCreateScreen extends Screen implements BoardChild {
         g.fill(0, 0, width, height, CloseLookUi.BACKDROP);
         CloseLookUi.folder(g, px, py, pw, ph);
         g.drawString(font, getTitle(), px + 10, py + 8, CloseLookUi.PAPER, false);
-        int y = py + 30 + ((DocumentType.values().length) / 2) * 22 + 4;
+        // logo acima do campo: conta só os tipos que têm botão
+        int kinds = (int) java.util.Arrays.stream(DocumentType.values()).filter(DocumentType::creatable).count();
+        int y = py + 30 + (kinds + 1) / 2 * 22 + 4;
         g.drawString(font, Component.translatable("closelook.field.title"), px + 10, y, CloseLookUi.LABEL, false);
         if (type == DocumentType.PHOTO && image == null)
             g.drawString(font, Component.translatable("closelook.screen.create_document.photo_hint"), px + 10, y + 58, CloseLookUi.MUTED, false);

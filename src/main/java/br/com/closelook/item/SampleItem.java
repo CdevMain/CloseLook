@@ -21,12 +21,23 @@ import java.util.List;
  */
 public class SampleItem extends Item {
     public static final String TAG = "closelook_sample";
-    public enum Source {CUP, VIAL, TUBE, PRINT, FOOD}
+    public enum Source {
+        CUP, VIAL, TUBE, PRINT, FOOD, JUG, BOTTLE, DISH, POOL, SYRINGE, BLOOD;
+
+        /** Veio de comida (e não de um líquido): quadrados no laudo, migalhas no saquinho. */
+        public boolean solid() {
+            return this == FOOD || this == DISH;
+        }
+    }
 
     public record Liquid(String key, String name) {
     }
 
     public record Data(String code, Source source, List<Liquid> liquids, String dnaName) {
+        /** É sangue: o que interessa nele é o DNA. */
+        public boolean blood() {
+            return source == Source.BLOOD || liquids.stream().anyMatch(l -> l.key().startsWith("closelook:blood"));
+        }
     }
 
     public SampleItem(Properties props) {
@@ -71,12 +82,27 @@ public class SampleItem extends Item {
         return new Data(t.getString("code"), src, liq, t.getString("dna"));
     }
 
+    /** Marca quando foi colhida, para saber se já passou do tempo. */
+    public static void stamp(ItemStack stack, long gameTime) {
+        stack.getOrCreateTagElement(TAG).putLong("time", gameTime);
+    }
+
+    /** Velha demais para analisar (o prazo é da configuração do servidor; 0 = nunca estraga). */
+    public static boolean spoiled(ItemStack stack, long gameTime) {
+        CompoundTag t = stack.getTagElement(TAG);
+        if (t == null || !t.contains("time") || !br.com.closelook.config.CloseLookConfig.SERVER_SPEC.isLoaded()) return false;
+        long days = br.com.closelook.config.CloseLookConfig.SERVER.sampleShelfDays.get();
+        return days > 0 && gameTime - t.getLong("time") > days * 24000;
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         Data d = read(stack);
         if (d == null) return;
         tooltip.add(Component.literal(d.code()).withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.translatable("closelook.sample.source." + d.source().name().toLowerCase()).withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("item.closelook.sample.hint").withStyle(ChatFormatting.DARK_GRAY));
+        if (level != null && spoiled(stack, level.getGameTime()))
+            tooltip.add(Component.translatable("closelook.sample.spoiled").withStyle(ChatFormatting.DARK_RED));
+        else tooltip.add(Component.translatable("item.closelook.sample.hint").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

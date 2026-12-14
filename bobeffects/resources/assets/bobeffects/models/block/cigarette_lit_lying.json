@@ -1,0 +1,289 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "joint_paper": "bobeffects:item/joint_paper",
+    "joint_tip": "bobeffects:item/joint_tip",
+    "joint_ash": "bobeffects:item/joint_ash",
+    "joint_ember": "bobeffects:item/joint_ember",
+    "particle": "bobeffects:item/joint_paper"
+  },
+  "elements": [
+    {
+      "name": "papel",
+      "from": [
+        7.6,
+        0.0,
+        6.799999999999999
+      ],
+      "to": [
+        8.4,
+        0.8,
+        10.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": "#joint_paper"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            15.2,
+            9.8,
+            16.0
+          ],
+          "texture": "#joint_paper"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": "#joint_paper"
+        },
+        "west": {
+          "uv": [
+            6.2,
+            15.2,
+            9.6,
+            16.0
+          ],
+          "texture": "#joint_paper"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            6.2,
+            8.4,
+            9.6
+          ],
+          "texture": "#joint_paper"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            6.4,
+            8.4,
+            9.8
+          ],
+          "texture": "#joint_paper"
+        }
+      }
+    },
+    {
+      "name": "piteira",
+      "from": [
+        7.64,
+        0.040000000000000036,
+        10.2
+      ],
+      "to": [
+        8.36,
+        0.76,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.64,
+            15.24,
+            8.36,
+            15.96
+          ],
+          "texture": "#joint_tip"
+        },
+        "east": {
+          "uv": [
+            5.4,
+            15.24,
+            6.4,
+            15.96
+          ],
+          "texture": "#joint_tip"
+        },
+        "south": {
+          "uv": [
+            7.64,
+            15.24,
+            8.36,
+            15.96
+          ],
+          "texture": "#joint_tip"
+        },
+        "west": {
+          "uv": [
+            9.6,
+            15.24,
+            10.6,
+            15.96
+          ],
+          "texture": "#joint_tip"
+        },
+        "up": {
+          "uv": [
+            7.64,
+            9.6,
+            8.36,
+            10.6
+          ],
+          "texture": "#joint_tip"
+        },
+        "down": {
+          "uv": [
+            7.64,
+            5.4,
+            8.36,
+            6.4
+          ],
+          "texture": "#joint_tip"
+        }
+      }
+    },
+    {
+      "name": "cinza",
+      "from": [
+        7.63,
+        0.030000000000000027,
+        6.299999999999999
+      ],
+      "to": [
+        8.37,
+        0.77,
+        6.799999999999999
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.63,
+            15.23,
+            8.37,
+            15.97
+          ],
+          "texture": "#joint_ash"
+        },
+        "east": {
+          "uv": [
+            9.8,
+            15.23,
+            10.3,
+            15.97
+          ],
+          "texture": "#joint_ash"
+        },
+        "south": {
+          "uv": [
+            7.63,
+            15.23,
+            8.37,
+            15.97
+          ],
+          "texture": "#joint_ash"
+        },
+        "west": {
+          "uv": [
+            5.7,
+            15.23,
+            6.2,
+            15.97
+          ],
+          "texture": "#joint_ash"
+        },
+        "up": {
+          "uv": [
+            7.63,
+            5.7,
+            8.37,
+            6.2
+          ],
+          "texture": "#joint_ash"
+        },
+        "down": {
+          "uv": [
+            7.63,
+            9.8,
+            8.37,
+            10.3
+          ],
+          "texture": "#joint_ash"
+        }
+      }
+    },
+    {
+      "name": "brasa",
+      "from": [
+        7.67,
+        0.07,
+        5.999999999999999
+      ],
+      "to": [
+        8.33,
+        0.73,
+        6.299999999999999
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.67,
+            15.27,
+            8.33,
+            15.93
+          ],
+          "texture": "#joint_ember"
+        },
+        "east": {
+          "uv": [
+            10.3,
+            15.27,
+            10.6,
+            15.93
+          ],
+          "texture": "#joint_ember"
+        },
+        "south": {
+          "uv": [
+            7.67,
+            15.27,
+            8.33,
+            15.93
+          ],
+          "texture": "#joint_ember"
+        },
+        "west": {
+          "uv": [
+            5.4,
+            15.27,
+            5.7,
+            15.93
+          ],
+          "texture": "#joint_ember"
+        },
+        "up": {
+          "uv": [
+            7.67,
+            5.4,
+            8.33,
+            5.7
+          ],
+          "texture": "#joint_ember"
+        },
+        "down": {
+          "uv": [
+            7.67,
+            10.3,
+            8.33,
+            10.6
+          ],
+          "texture": "#joint_ember"
+        }
+      }
+    }
+  ]
+}

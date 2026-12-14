@@ -1,0 +1,339 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "joint_paper": "bobeffects:item/joint_paper",
+    "joint_filling": "bobeffects:item/joint_filling",
+    "particle": "bobeffects:item/joint_paper"
+  },
+  "elements": [
+    {
+      "name": "seda",
+      "from": [
+        5.6,
+        7.9,
+        3
+      ],
+      "to": [
+        10.4,
+        8,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.6,
+            8,
+            10.4,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "east": {
+          "uv": [
+            3,
+            8,
+            13,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "south": {
+          "uv": [
+            5.6,
+            8,
+            10.4,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "west": {
+          "uv": [
+            3,
+            8,
+            13,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "up": {
+          "uv": [
+            5.6,
+            3,
+            10.4,
+            13
+          ],
+          "texture": "#joint_paper"
+        },
+        "down": {
+          "uv": [
+            5.6,
+            3,
+            10.4,
+            13
+          ],
+          "texture": "#joint_paper"
+        }
+      }
+    },
+    {
+      "name": "fumo",
+      "from": [
+        7.5,
+        8,
+        5
+      ],
+      "to": [
+        8.6,
+        8.35,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.4,
+            7.65,
+            8.5,
+            8
+          ],
+          "texture": "#joint_filling"
+        },
+        "east": {
+          "uv": [
+            8,
+            7.65,
+            11,
+            8
+          ],
+          "texture": "#joint_filling"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            7.65,
+            8.6,
+            8
+          ],
+          "texture": "#joint_filling"
+        },
+        "west": {
+          "uv": [
+            5,
+            7.65,
+            8,
+            8
+          ],
+          "texture": "#joint_filling"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            5,
+            8.6,
+            8
+          ],
+          "texture": "#joint_filling"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            8,
+            8.6,
+            11
+          ],
+          "texture": "#joint_filling"
+        }
+      }
+    },
+    {
+      "name": "fumo2",
+      "from": [
+        7.3,
+        8,
+        8.5
+      ],
+      "to": [
+        8.4,
+        8.3,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            7.7,
+            8.7,
+            8
+          ],
+          "texture": "#joint_filling"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            7.7,
+            7.5,
+            8
+          ],
+          "texture": "#joint_filling"
+        },
+        "south": {
+          "uv": [
+            7.3,
+            7.7,
+            8.4,
+            8
+          ],
+          "texture": "#joint_filling"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            7.7,
+            10.5,
+            8
+          ],
+          "texture": "#joint_filling"
+        },
+        "up": {
+          "uv": [
+            7.3,
+            8.5,
+            8.4,
+            10.5
+          ],
+          "texture": "#joint_filling"
+        },
+        "down": {
+          "uv": [
+            7.3,
+            5.5,
+            8.4,
+            7.5
+          ],
+          "texture": "#joint_filling"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -6
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

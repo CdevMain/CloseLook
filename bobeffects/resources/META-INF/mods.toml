@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "bobeffects"
+version = "${mod_version}"
+displayName = "Bob Effects"
+authors = "${mod_authors}"
+description = '''Efeitos de tela: febre, tontura, dor, quase desmaio, calafrios, bebedeira e miopia (que os óculos corrigem).'''
+
+[[dependencies.bobeffects]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.bobeffects]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.bobeffects]]
+modId = "closelook"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"

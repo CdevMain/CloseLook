@@ -37,6 +37,9 @@ public final class DrinkColor {
 
     public static int of(ItemStack drink) {
         if (drink.getItem() instanceof br.com.closelook.item.LiquorItem l) return l.liquor.color;
+        // os feitos antes de cada antídoto ter a sua cor também mudam
+        if (br.com.closelook.lab.Chemistry.kind(drink) == br.com.closelook.lab.Chemistry.Kind.ANTIDOTE)
+            return br.com.closelook.lab.Chemistry.antidoteColor(br.com.closelook.lab.Chemistry.cures(drink));
         String key = drink.getItem() + "|" + (drink.getTag() == null ? "" : drink.getTag().hashCode());
         Integer cached = CACHE.get(key);
         if (cached != null) return cached;

@@ -55,7 +55,13 @@ import java.util.stream.Stream;
  * toda ação é revalidada. Nada é enviado a quem não é administrador — em especial a Visão da Verdade.
  */
 public final class AdminService {
-    public enum Tab {DASHBOARD, LORE, DOCUMENTS, PLAYERS, INVESTIGATIONS, TRUTH, EVIDENCE, AUDIT, TOOLS}
+    public enum Tab {DASHBOARD, LORE, DOCUMENTS, PLAYERS, INVESTIGATIONS, TRUTH, EVIDENCE, BOOKS, DRINKS, AUDIT, TOOLS, GUIDE;
+
+        /** A aba das bebidas só existe com um mod de efeitos instalado. */
+        public boolean shown() {
+            return this != DRINKS || br.com.closelook.api.DrinkRules.active() != null;
+        }
+    }
 
     public static final int MAX_ROWS = 200;
     private static final String FILE_PREFIX = "file:";
@@ -246,6 +252,12 @@ public final class AdminService {
             case EVIDENCE -> {
                 if (op.equals("restore")) restoreEvidence(p, target);
                 return null;
+            }
+            case BOOKS -> {
+                return books(p, op, target, value);
+            }
+            case DRINKS -> {
+                return drinks(p, op, target, value);
             }
             case LORE -> {
                 if (op.equals("mark")) {
@@ -547,10 +559,231 @@ public final class AdminService {
             case INVESTIGATIONS -> investigations(s, d, q, selected);
             case TRUTH -> truth(s, d, q, selected);
             case EVIDENCE -> evidence(player.server, d, q, selected);
+            case BOOKS -> books(player.server, d, q, selected);
             case AUDIT -> audit(s, d, q, selected);
+            case DRINKS -> drinks(player.server, d, q, selected);
+            case GUIDE -> guide(d, q, selected);
             case TOOLS -> tools(player.server, s, d, query == null ? "" : query, selected);
         }
         return d.build(tab, query == null ? "" : query, selected == null ? "" : selected);
+    }
+
+    // ------------------------------------------------------------------ guia
+
+    private static void guide(Data d, String q, String selected) {
+        List<AdminGuide.Topic> all = AdminGuide.topics();
+        AdminGuide.Topic one = null;
+        for (AdminGuide.Topic t : all) {
+            if (AdminGuide.matches(t, q)) d.row(t.id(), t.title(), t.sub());
+            if (t.id().equals(selected)) one = t;
+        }
+        if (one == null) one = all.get(0);
+        d.line(one.title());
+        d.line(Component.empty());
+        d.line(one.text());
+        var items = one.found();
+        if (items.isEmpty()) return;
+        d.line(Component.empty());
+        d.line("closelook.guide.items");
+        for (var i : items)
+            d.line(Component.literal("• ").append(i.getDescription()).append(Component.literal("  " + net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(i))
+                    .withStyle(net.minecraft.ChatFormatting.GRAY)));
+    }
+
+    // ------------------------------------------------------------------ bebidas (com o mod de efeitos)
+
+    private static Component drinkName(String id) {
+        var key = net.minecraft.resources.ResourceLocation.tryParse(id);
+        var item = key == null ? null : net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(key);
+        return item == null || item == net.minecraft.world.item.Items.AIR ? Component.literal(id) : item.getDescription();
+    }
+
+    private static void drinks(MinecraftServer server, Data d, String q, String selected) {
+        var rules = br.com.closelook.api.DrinkRules.active();
+        if (rules == null) return;
+        for (String id : rules.drinks(server)) {
+            if (!AdminGuide.matchesItem(id, q)) continue;
+            var r = rules.rule(server, id);
+            d.row(id, drinkName(id), r.chance() == 0 ? Component.translatable("closelook.admin.drinks.none")
+                    : Component.translatable("closelook.admin.drinks.row", r.chance(), Component.translatable("closelook.admin.drinks.strength." + r.strength())));
+        }
+        if (selected == null || selected.isEmpty()) {
+            d.line("closelook.admin.drinks.hint");
+            d.button("hand", "closelook.admin.drinks.hand");
+            d.button("diseases", "closelook.admin.drinks.diseases");
+            return;
+        }
+        var r = rules.rule(server, selected);
+        d.line(drinkName(selected));
+        d.line(Component.literal(selected).withStyle(net.minecraft.ChatFormatting.GRAY));
+        d.line(Component.empty());
+        d.line("closelook.admin.drinks.chance_is", r.chance());
+        d.line("closelook.admin.drinks.strength_is", Component.translatable("closelook.admin.drinks.strength." + r.strength()));
+        d.line("closelook.admin.drinks.extra_is", rules.extraName(r.extra()));
+        d.line(Component.empty());
+        d.line("closelook.admin.drinks.help");
+        d.text("chance", "closelook.admin.drinks.chance", Integer.toString(r.chance()));
+        d.button("less", "closelook.admin.drinks.less");
+        d.button("more", "closelook.admin.drinks.more");
+        d.button("strength", "closelook.admin.drinks.strength");
+        d.button("extra", "closelook.admin.drinks.extra");
+        d.button("default", "closelook.admin.drinks.default");
+        d.button("hand", "closelook.admin.drinks.hand");
+        d.button("diseases", "closelook.admin.drinks.diseases");
+    }
+
+    @Nullable
+    private static String drinks(ServerPlayer p, String op, String target, String value) {
+        var rules = br.com.closelook.api.DrinkRules.active();
+        if (rules == null) return null;
+        if (op.equals("diseases")) {
+            rules.openDiseases(p);
+            return null;
+        }
+        if (op.equals("hand")) {
+            ItemStack held = p.getMainHandItem();
+            // Um copo cheio vale pela bebida que está nele.
+            if (br.com.closelook.world.Drink.filled(held)) held = br.com.closelook.world.Drink.contents(held);
+            if (held.isEmpty() || held.getItem() instanceof net.minecraft.world.item.PotionItem) {
+                message(p, "closelook.admin.drinks.bad_hand");
+                return null;
+            }
+            String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(held.getItem()));
+            if (!rules.drinks(p.server).contains(id)) {
+                rules.set(p.server, id, new br.com.closelook.api.DrinkRules.Rule(50, 1, ""));
+                audit(p, "drink_rule", id, "50% 1");
+            }
+            return id;
+        }
+        if (!rules.drinks(p.server).contains(target)) return "";
+        var r = rules.rule(p.server, target);
+        int chance = r.chance(), strength = r.strength();
+        String extra = r.extra();
+        switch (op) {
+            case "chance" -> {
+                try {
+                    chance = Integer.parseInt(value.replace("%", "").trim());
+                } catch (NumberFormatException e) {
+                    chance = -1;
+                }
+                if (chance < 0 || chance > 100) {
+                    message(p, "closelook.admin.drinks.bad_chance");
+                    return null;
+                }
+            }
+            case "less" -> chance = Math.max(0, chance - 10);
+            case "more" -> chance = Math.min(100, chance + 10);
+            case "strength" -> strength = strength % 3 + 1;
+            case "extra" -> {
+                List<String> all = rules.extras();
+                extra = all.get((all.indexOf(extra) + 1) % all.size());
+            }
+            case "default" -> {
+                rules.set(p.server, target, null);
+                audit(p, "drink_rule", target, "default");
+                return rules.drinks(p.server).contains(target) ? null : "";
+            }
+            default -> {
+                return null;
+            }
+        }
+        rules.set(p.server, target, new br.com.closelook.api.DrinkRules.Rule(chance, strength, extra));
+        audit(p, "drink_rule", target, chance + "% " + strength + (extra.isEmpty() ? "" : " " + extra));
+        return null;
+    }
+
+    // ------------------------------------------------------------------ catálogo de livros importados
+
+    private static void books(MinecraftServer server, Data d, String q, String selected) {
+        var storage = br.com.closelook.book.BookStorage.get(server);
+        List<br.com.closelook.book.BookStorage.Info> all = new ArrayList<>(storage.catalog());
+        all.sort(Comparator.comparingLong(br.com.closelook.book.BookStorage.Info::uploadedAt).reversed());
+        for (var b : all)
+            if (match(q, b.title(), b.author(), b.uploaderName(), b.uploaderAccount(), b.key()))
+                d.row(b.key(), Component.literal(b.title()), uploader(b));
+        var one = selected == null ? null : storage.info(selected);
+        if (one != null) {
+            d.line(Component.literal(one.title()));
+            if (!one.author().isEmpty()) d.line(Component.literal(one.author()));
+            d.line(Component.empty());
+            d.line("closelook.admin.books.display", one.uploader() == null ? "—" : one.uploaderName());
+            d.line("closelook.admin.books.account", one.uploader() == null ? "—" : one.uploaderAccount());
+            if (one.uploader() != null) d.line("closelook.admin.field.id", one.uploader().toString());
+            if (one.uploadedAt() > 0) d.line("closelook.admin.books.at", date(one.uploadedAt()));
+            d.line("closelook.admin.books.size", one.pages(), one.images().size());
+            d.button("give", "closelook.admin.books.give");
+            d.confirm("delete", "closelook.admin.books.delete", Component.translatable("closelook.admin.books.delete_q", one.title()));
+            d.button("settings", "closelook.admin.books.settings");
+            return;
+        }
+        d.line("closelook.admin.books.count", all.size());
+        d.line("closelook.admin.books.limit_is", BookService.limit());
+        d.line("closelook.admin.books.hint");
+        d.toggle("allow", "closelook.admin.books.allow", CloseLookConfig.SERVER.allowBookImport.get());
+        d.text("limit", "closelook.admin.books.limit", Integer.toString(BookService.limit()));
+    }
+
+    private static Component uploader(br.com.closelook.book.BookStorage.Info b) {
+        return b.uploader() == null ? Component.translatable("closelook.admin.books.unknown")
+                : Component.literal(b.uploaderName().equals(b.uploaderAccount()) ? b.uploaderAccount() : b.uploaderName() + " (" + b.uploaderAccount() + ")");
+    }
+
+    @Nullable
+    private static String books(ServerPlayer p, String op, String target, String value) {
+        var storage = br.com.closelook.book.BookStorage.get(p.server);
+        switch (op) {
+            case "settings" -> {
+                return "";
+            }
+            case "allow" -> {
+                boolean on = !CloseLookConfig.SERVER.allowBookImport.get();
+                CloseLookConfig.SERVER.allowBookImport.set(on);
+                CloseLookConfig.SERVER.allowBookImport.save();
+                audit(p, "book_import", Boolean.toString(on), "");
+            }
+            case "limit" -> {
+                int n;
+                try {
+                    n = Integer.parseInt(value.trim());
+                } catch (NumberFormatException e) {
+                    n = -1;
+                }
+                if (n < 0 || n > 10000) {
+                    message(p, "closelook.admin.books.bad_limit");
+                    return null;
+                }
+                CloseLookConfig.SERVER.booksPerPlayer.set(n);
+                CloseLookConfig.SERVER.booksPerPlayer.save();
+                audit(p, "book_limit", Integer.toString(n), "");
+            }
+            case "give" -> {
+                var c = storage.content(target);
+                if (c == null) return "";
+                ItemStack out = BookService.bound(storage, c);
+                if (!p.getInventory().add(out)) p.drop(out, false);
+                message(p, "closelook.admin.books.given");
+            }
+            case "delete" -> {
+                var info = storage.info(target);
+                if (info == null) return "";
+                try {
+                    if (!BookService.delete(p.server, target)) {
+                        message(p, "closelook.admin.books.busy");
+                        return null;
+                    }
+                } catch (IOException e) {
+                    CloseLook.LOGGER.error("Close Look: falha ao apagar o livro {}", target, e);
+                    message(p, "closelook.admin.failed");
+                    return null;
+                }
+                audit(p, "book_deleted", info.title(), info.uploaderAccount() + " " + target);
+                message(p, "closelook.admin.books.deleted");
+                return "";
+            }
+            default -> {
+            }
+        }
+        return null;
     }
 
     // ------------------------------------------------------------------ provas (carimbos e gravações)
@@ -591,6 +824,7 @@ public final class AdminService {
             if (rec == null) d.line("closelook.admin.evidence.missing_file");
             else {
                 d.line("closelook.admin.evidence.voices", rec.speakers().size(), rec.frameCount());
+                d.line("closelook.admin.evidence.sounds", rec.soundCount());
                 d.confirm("restore", "closelook.admin.evidence.restore", Component.translatable("closelook.admin.evidence.restore_tape_q"));
             }
         } else d.line("closelook.admin.evidence.hint");

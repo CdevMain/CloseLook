@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "closelook:block/microscope"
+    },
+    "facing=east": {
+      "model": "closelook:block/microscope",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "closelook:block/microscope",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "closelook:block/microscope",
+      "y": 270
+    }
+  }
+}

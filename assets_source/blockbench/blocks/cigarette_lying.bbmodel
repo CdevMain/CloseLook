@@ -1,0 +1,367 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "cigarette_lying",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "papel",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.6,
+        0.0,
+        6.199999999999999
+      ],
+      "to": [
+        8.4,
+        0.8,
+        10.2
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6.4,
+            15.2,
+            10.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7.6,
+            15.2,
+            8.4,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.6,
+            15.2,
+            9.6,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7.6,
+            5.6,
+            8.4,
+            9.6
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7.6,
+            6.4,
+            8.4,
+            10.4
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8ab2ad84-70ae-5d02-ae92-b3d0220ca325"
+    },
+    {
+      "name": "piteira",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.64,
+        0.040000000000000036,
+        10.2
+      ],
+      "to": [
+        8.36,
+        0.76,
+        11.2
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.64,
+            15.24,
+            8.36,
+            15.96
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            5.4,
+            15.24,
+            6.4,
+            15.96
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            7.64,
+            15.24,
+            8.36,
+            15.96
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            9.6,
+            15.24,
+            10.6,
+            15.96
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            7.64,
+            9.6,
+            8.36,
+            10.6
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            7.64,
+            5.4,
+            8.36,
+            6.4
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "fe48e281-c4ca-5ef6-b6b6-d3bf5c2d44d2"
+    },
+    {
+      "name": "fumo",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        7.7,
+        0.10000000000000003,
+        5.999999999999999
+      ],
+      "to": [
+        8.3,
+        0.7,
+        6.199999999999999
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.7,
+            15.3,
+            8.3,
+            15.9
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            10.4,
+            15.3,
+            10.6,
+            15.9
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            7.7,
+            15.3,
+            8.3,
+            15.9
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            5.4,
+            15.3,
+            5.6,
+            15.9
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            7.7,
+            5.4,
+            8.3,
+            5.6
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            7.7,
+            10.4,
+            8.3,
+            10.6
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "90be1c81-e305-5ace-9d7f-b7024602dff9"
+    }
+  ],
+  "outliner": [
+    "8ab2ad84-70ae-5d02-ae92-b3d0220ca325",
+    "fe48e281-c4ca-5ef6-b6b6-d3bf5c2d44d2",
+    "90be1c81-e305-5ace-9d7f-b7024602dff9"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "joint_paper.png",
+      "folder": "item",
+      "namespace": "bobeffects",
+      "id": "joint_paper",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "3353cc93-2436-5062-89ad-8a3bb1ca45a9",
+      "relative_path": "../../../src/main/resources/assets/bobeffects/textures/item/joint_paper.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhklEQVR4nLVS0QqAIAx0IQZh0P9/YM9FEtRLseBgjixJuxe9m8jdNgrzeJgCNLi4tosK4Ck9+iAsk9m3NSow1zo4nwAVR3CZVlPvLCx5IWouI+l3VC0CkBsJoGp7wMB45JjedMvWMGvfD5dV2SjwlE6/RDAKT5HsnVW5vto6Q0atE+FL94ETgjlvY/crYCYAAAAASUVORK5CYII="
+    },
+    {
+      "path": "",
+      "name": "joint_tip.png",
+      "folder": "item",
+      "namespace": "bobeffects",
+      "id": "joint_tip",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "c630cd2e-9c42-565f-aacf-5a984c8d20fd",
+      "relative_path": "../../../src/main/resources/assets/bobeffects/textures/item/joint_tip.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAi0lEQVR4nK1TQQ6AIAyThbMxHHyuj/IhPsQDIX5AswNmFGYA6YGlJSFrx8yxb/f0A8TH7NZE1HhJt8H7RETOuPyZ6ZHT4lxygVzTI6faVktgnbBVWVFHsE7oSfOq6VZ6akk/VjPkH2jjq7FksSUZWCl9tEq96b8PhM70I8aE2Do+iWyZGF/Lw1XuxQO/eWtjodIyQAAAAABJRU5ErkJggg=="
+    },
+    {
+      "path": "",
+      "name": "joint_filling.png",
+      "folder": "item",
+      "namespace": "bobeffects",
+      "id": "joint_filling",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "1872b84d-78d8-5e1f-b7d2-26a3d2ecf028",
+      "relative_path": "../../../src/main/resources/assets/bobeffects/textures/item/joint_filling.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoUlEQVR4nGNc0OTx/9adVwxqKmIMIBoG3gnxMAi9+wLn33rwgUFNQQBOwwBjVZzRfwYKABPMdGQAcg02AHIVMgDpYwEJqqEJIjsZ2VBkL4LFFASo5AV0J2JzKjKN7CpGqroAWwASchULNkFkAEoL2NKIGpRmpJoX3hFwKroXYTQLjIMrOSOnEbCBd16hGMpINS8Qciqyq5ABdVxASspDdxUAdNVir3T2vq8AAAAASUVORK5CYII="
+    }
+  ]
+}

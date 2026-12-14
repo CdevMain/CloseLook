@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "closelook:red_wine",
+    "closelook:white_wine",
+    "closelook:whisky",
+    "closelook:vodka",
+    "closelook:rum",
+    "closelook:gin",
+    "closelook:cachaca",
+    "closelook:tequila",
+    "closelook:beer"
+  ]
+}

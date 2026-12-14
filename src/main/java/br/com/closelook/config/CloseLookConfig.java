@@ -31,8 +31,10 @@ public final class CloseLookConfig {
 
     public static final class Server {
         public final ForgeConfigSpec.IntValue investigationsPerPlayer;
+        public final ForgeConfigSpec.IntValue sampleShelfDays;
         public final ForgeConfigSpec.BooleanValue allowSharing;
         public final ForgeConfigSpec.BooleanValue allowInvites;
+        public final ForgeConfigSpec.BooleanValue playerIcons;
         public final ForgeConfigSpec.IntValue adminPermissionLevel;
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> adminPlayers;
         public final ForgeConfigSpec.BooleanValue loreTracking;
@@ -43,6 +45,9 @@ public final class CloseLookConfig {
         public final ForgeConfigSpec.IntValue saveIntervalSeconds;
         public final ForgeConfigSpec.BooleanValue automaticBackups;
         public final ForgeConfigSpec.IntValue backupsPerPlayer;
+
+        public final ForgeConfigSpec.BooleanValue allowBookImport;
+        public final ForgeConfigSpec.IntValue booksPerPlayer;
 
         Server(ForgeConfigSpec.Builder b) {
             b.push("investigations");
@@ -70,6 +75,13 @@ public final class CloseLookConfig {
                     .defineListAllowEmpty("adminPlayers", List.of(), o -> o instanceof String);
             b.pop();
 
+            b.push("books");
+            allowBookImport = b.comment("Permite que os jogadores importem livros do Project Gutenberg pelo link (o servidor baixa de www.gutenberg.org).")
+                    .define("allowBookImport", true);
+            booksPerPlayer = b.comment("Quantos livros cada jogador pode enviar ao servidor. Administradores não têm limite; pegar um exemplar de um livro que já está no servidor não conta.")
+                    .defineInRange("booksPerPlayer", 5, 0, 10000);
+            b.pop();
+
             b.push("lore");
             loreTracking = b.comment("Ativa o rastreamento de objetos e documentos de lore.")
                     .define("loreTracking", true);
@@ -85,6 +97,13 @@ public final class CloseLookConfig {
             backupsPerPlayer = b.comment("Quantidade de backups diários mantidos por jogador (a especificação exige 2).")
                     .defineInRange("backupsPerPlayer", 2, 2, 2);
             b.pop();
+
+            b.push("lab");
+            playerIcons = b.comment("Jogadores comuns podem desenhar no papelzinho de ícones (administradores sempre podem). Também em /closelook icons.")
+                    .define("playerIcons", true);
+            sampleShelfDays = b.comment("Dias do Minecraft até uma amostra colhida estragar e não servir mais para análise (0 = nunca).")
+                    .defineInRange("sampleShelfDays", 20, 0, 10000);
+            b.pop();
         }
     }
 
@@ -96,6 +115,7 @@ public final class CloseLookConfig {
         public final ForgeConfigSpec.BooleanValue typewriterSound;
         public final ForgeConfigSpec.BooleanValue animations;
         public final ForgeConfigSpec.BooleanValue visualEffects;
+        public final ForgeConfigSpec.BooleanValue staticMeshes;
         public final ForgeConfigSpec.DoubleValue defaultZoom;
         public final ForgeConfigSpec.EnumValue<DocumentDisplayMode> documentDisplayMode;
 
@@ -104,6 +124,8 @@ public final class CloseLookConfig {
             uiScale = b.comment("Escala das interfaces do Close Look.").defineInRange("uiScale", 1.0, 0.5, 2.0);
             animations = b.comment("Animações discretas nas interfaces.").define("animations", true);
             visualEffects = b.comment("Efeitos visuais (confirmações, destaques).").define("visualEffects", true);
+            staticMeshes = b.comment("Guardar os objetos parados prontos na placa de vídeo (muito mais quadros por segundo em salas cheias).",
+                    "Desligue se outro mod de vídeo os mostrar errado.").define("staticMeshes", true);
             defaultZoom = b.comment("Zoom inicial do quadro investigativo.").defineInRange("defaultZoom", 1.0, 0.25, 3.0);
             documentDisplayMode = b.comment("Modo padrão de exibição de documentos no quadro.")
                     .defineEnum("documentDisplayMode", DocumentDisplayMode.COMPACT);
@@ -155,6 +177,10 @@ public final class CloseLookConfig {
 
     public static boolean visualEffects() {
         return read(() -> CLIENT.visualEffects);
+    }
+
+    public static boolean staticMeshes() {
+        return read(() -> CLIENT.staticMeshes);
     }
 
     public static float soundVolume() {

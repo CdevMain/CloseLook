@@ -26,6 +26,9 @@ public final class ClientEvents {
         br.com.closelook.client.admin.AdminScreen.forget();
         br.com.closelook.client.world.PileScreen.forget();
         br.com.closelook.client.document.ClientDocuments.clear();
+        br.com.closelook.client.world.StaticMeshes.clear();
         br.com.closelook.client.document.ClientImages.clear();
+        br.com.closelook.client.book.BookPageRender.clear();
+        br.com.closelook.client.audio.TapeSoundPlayer.clear();
     }
 }

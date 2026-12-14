@@ -48,8 +48,23 @@ public final class PaperRender {
     }
 
     public static ResourceLocation texture(DocumentType t, int variant) {
-        return CloseLook.id("textures/entity/paper/" + t.name().toLowerCase() + "_" + (variant & 1) + ".png");
+        return TEXTURES[t.ordinal() * 2 + (variant & 1)];
     }
+
+    private static final ResourceLocation[] TEXTURES = new ResourceLocation[DocumentType.values().length * 2];
+
+    static {
+        for (DocumentType t : DocumentType.values())
+            for (int i = 0; i < 2; i++) TEXTURES[t.ordinal() * 2 + i] = CloseLook.id("textures/entity/paper/" + t.name().toLowerCase() + "_" + i + ".png");
+    }
+
+    /** Títulos já quebrados em linhas (quebrar o texto a cada quadro custava mais que desenhá-lo). */
+    private static final java.util.Map<String, List<FormattedCharSequence>> LINES = new java.util.LinkedHashMap<>(64, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(java.util.Map.Entry<String, List<FormattedCharSequence>> e) {
+            return size() > 256;
+        }
+    };
 
     private static void quad(PoseStack pose, VertexConsumer vc, float x0, float y0, float x1, float y1, float z, int light,
                              float u0, float v0, float u1, float v1) {
@@ -83,7 +98,7 @@ public final class PaperRender {
         float w = s[0] * scale / 2, h = s[1] * scale / 2;
         int seed = sheet.getInt("seed");
         // Variações de textura (seed) mantêm a pilha com aparência de papéis diferentes
-        VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(texture(t, seed >>> 3)));
+        VertexConsumer vc = WorldBatch.buffer(WorldBatch.OPAQUE, buffers, RenderType.entityCutoutNoCull(texture(t, seed >>> 3)));
         quad(pose, vc, -w, -h, w, h, 0, light, 0, 0, 1, 1);
 
         String image = sheet.getString("image");
@@ -97,7 +112,7 @@ public final class PaperRender {
                     float[] c = sheet.contains("crop") ? readCrop(sheet) : null;
                     if (c == null) c = centeredCrop(aspect, iw / ih);
                     float cy = h - h * 2 * (2f / 21f) - ih / 2;
-                    VertexConsumer img = buffers.getBuffer(RenderType.entityCutoutNoCull(e.texture));
+                    VertexConsumer img = WorldBatch.buffer(WorldBatch.OPAQUE, buffers, RenderType.entityCutoutNoCull(e.texture));
                     quad(pose, img, -iw / 2, cy - ih / 2, iw / 2, cy + ih / 2, -0.002f, light, c[0], c[1], c[2], c[3]);
                     return;
                 }
@@ -108,7 +123,7 @@ public final class PaperRender {
                     fw = ih * aspect;
                 }
                 float cy = h - h * 2 * (2f / 21f) - ih / 2;
-                VertexConsumer img = buffers.getBuffer(RenderType.entityCutoutNoCull(e.texture));
+                VertexConsumer img = WorldBatch.buffer(WorldBatch.OPAQUE, buffers, RenderType.entityCutoutNoCull(e.texture));
                 quad(pose, img, -fw / 2, cy - fh / 2, fw / 2, cy + fh / 2, -0.002f, light, 0, 0, 1, 1);
             }
         }
@@ -131,7 +146,7 @@ public final class PaperRender {
             pose.pushPose();
             pose.translate(cx, cy, -0.001f * i);
             pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees((((seed >>> (i * 4)) & 0xF) / 15f - 0.5f) * 8f));
-            VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(texture(DocumentType.SMALL_NOTE, (seed >>> 3) + i)));
+            VertexConsumer vc = WorldBatch.buffer(WorldBatch.OPAQUE, buffers, RenderType.entityCutoutNoCull(texture(DocumentType.SMALL_NOTE, (seed >>> 3) + i)));
             quad(pose, vc, -w, -h, w, h, 0, light, 0, 0, 1, 1);
             pose.popPose();
         }
@@ -152,7 +167,7 @@ public final class PaperRender {
         DocumentType t = type(sheet);
         float[] s = size(t);
         float w = s[0] * scale / 2, h = s[1] * scale / 2, d = thickness;
-        VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(texture(t, sheet.getInt("seed") >>> 3)));
+        VertexConsumer vc = WorldBatch.buffer(WorldBatch.OPAQUE, buffers, RenderType.entityCutoutNoCull(texture(t, sheet.getInt("seed") >>> 3)));
         Matrix4f m = pose.last().pose();
         Matrix3f n = pose.last().normal();
         // contracapa
@@ -185,7 +200,7 @@ public final class PaperRender {
             L_OPEN_BROKEN = CloseLook.id("textures/gui/letter_open_seal_broken.png");
 
     private static void tinted(PoseStack pose, MultiBufferSource buffers, ResourceLocation tex, float w, float h, float z, int light, int rgb) {
-        VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(tex));
+        VertexConsumer vc = WorldBatch.buffer(WorldBatch.OPAQUE, buffers, RenderType.entityCutoutNoCull(tex));
         Matrix4f m = pose.last().pose();
         Matrix3f n = pose.last().normal();
         int r = (rgb >> 16) & 255, g = (rgb >> 8) & 255, b = rgb & 255;
@@ -224,7 +239,7 @@ public final class PaperRender {
         int r = (int) (((c >> 16) & 255) * 0.82f), g = (int) (((c >> 8) & 255) * 0.82f), b = (int) ((c & 255) * 0.82f);
         float[] s = br.com.closelook.world.WallLayout.size(sheet.getString("type"), 0);
         float w = s[0] * scale / 2, h = s[1] * scale / 2;
-        VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(L_CLOSED));
+        VertexConsumer vc = WorldBatch.buffer(WorldBatch.OPAQUE, buffers, RenderType.entityCutoutNoCull(L_CLOSED));
         Matrix4f m = pose.last().pose();
         Matrix3f n = pose.last().normal();
         float u = 0.3f, v = 0.85f; // um ponto do papel do envelope
@@ -260,6 +275,7 @@ public final class PaperRender {
 
     private static void drawTitle(PoseStack pose, MultiBufferSource buffers, int light, String title, float w, float h, float top) {
         if (title.isEmpty()) return;
+        buffers = WorldBatch.layer(WorldBatch.TEXT, buffers);
         Font font = Minecraft.getInstance().font;
         if (top > 0) {
             drawBandTitle(pose, buffers, light, font, title, w, h);
@@ -268,7 +284,7 @@ public final class PaperRender {
         float textScale = 0.0045f;
         float margin = 0.04f;
         int maxPx = (int) ((w * 2 - margin * 2) / textScale);
-        List<FormattedCharSequence> lines = font.split(Component.literal(title), Math.max(10, maxPx));
+        List<FormattedCharSequence> lines = LINES.computeIfAbsent(maxPx + "|" + title, k -> font.split(Component.literal(title), Math.max(10, maxPx)));
         pose.pushPose();
         // A fonte desenha virada para +Z; o papel olha para -Z.
         pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
@@ -291,16 +307,20 @@ public final class PaperRender {
         // faixa azul: linhas 1 a 4 da textura de 32 (ícone até a coluna 4 de 24)
         pose.translate(-w + left, h - h * 2 * (1.25f / 32f), 0.003f);
         pose.scale(textScale, -textScale, textScale);
-        font.drawInBatch(Component.literal(CloseLookText.fit(font, name, maxPx)).getVisualOrderText(), 0, 0, 0xFFEAF6F4, false,
+        font.drawInBatch(CloseLookText.line(font, name, maxPx), 0, 0, 0xFFEAF6F4, false,
                 pose.last().pose(), buffers, Font.DisplayMode.POLYGON_OFFSET, 0, light);
         if (!code.isEmpty())
-            font.drawInBatch(Component.literal(CloseLookText.fit(font, code, maxPx)).getVisualOrderText(), 0, 10, 0xFFBFE3DF, false,
+            font.drawInBatch(CloseLookText.line(font, code, maxPx), 0, 10, 0xFFBFE3DF, false,
                     pose.last().pose(), buffers, Font.DisplayMode.POLYGON_OFFSET, 0, light);
         pose.popPose();
     }
 
     /** Corta o texto com reticências para caber. */
     private static final class CloseLookText {
+        static FormattedCharSequence line(Font font, String s, int maxPx) {
+            return LINES.computeIfAbsent(maxPx + "~" + s, k -> List.of(Component.literal(fit(font, s, maxPx)).getVisualOrderText())).get(0);
+        }
+
         static String fit(Font font, String s, int maxPx) {
             return br.com.closelook.client.screen.CloseLookUi.ellipsize(font, s, Math.max(10, maxPx));
         }

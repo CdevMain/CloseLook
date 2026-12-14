@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "closelook:block/centrifuge_base"
+    },
+    "facing=east": {
+      "model": "closelook:block/centrifuge_base",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "closelook:block/centrifuge_base",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "closelook:block/centrifuge_base",
+      "y": 270
+    }
+  }
+}

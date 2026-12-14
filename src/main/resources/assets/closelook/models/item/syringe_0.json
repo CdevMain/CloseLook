@@ -1,0 +1,12 @@
+{
+  "parent": "forge:item/default",
+  "loader": "forge:separate_transforms",
+  "base": {
+    "parent": "closelook:item/syringe_hand_0"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "closelook:item/syringe_flat"
+    }
+  }
+}

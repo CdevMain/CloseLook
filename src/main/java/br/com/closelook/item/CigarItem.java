@@ -45,6 +45,30 @@ public class CigarItem extends Item {
         return s.getItem() instanceof CigarItem c && !c.butt && puffs(s) > 0;
     }
 
+    // O que muda num parente do charuto (o cigarro do Bob Effects): tragadas, bituca, modelo deitado, texto e efeito.
+
+    protected int total() {
+        return PUFFS;
+    }
+
+    protected ItemStack finished() {
+        return new ItemStack(br.com.closelook.registry.ModItems.CIGAR_BUTT.get());
+    }
+
+    /** Modelo deitado (na mesa, no cinzeiro). */
+    public net.minecraft.resources.ResourceLocation lying(ItemStack s) {
+        return br.com.closelook.CloseLook.id(butt ? "block/cigar_butt_lying" : "block/cigar_lying");
+    }
+
+    /** Chave da mensagem de quando acaba. */
+    protected String finishedText() {
+        return "closelook.cigar.finished";
+    }
+
+    /** Chamado no servidor a cada tragada. */
+    protected void puffed(Player p) {
+    }
+
     /** Aceso não empilha com os novos. */
     @Override
     public int getMaxStackSize(ItemStack stack) {
@@ -80,14 +104,15 @@ public class CigarItem extends Item {
                         1, 0.015, 0.01, 0.015, 0.0);
             }
             level.playSound(null, p.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.15f, 1.8f);
+            puffed(p);
         }
         p.getCooldowns().addCooldown(this, 20);
         ItemStack one = stack.getCount() > 1 ? stack.split(1) : stack;
         int n = puffs(one) + 1;
         ItemStack result;
-        if (n >= PUFFS) {
-            result = new ItemStack(br.com.closelook.registry.ModItems.CIGAR_BUTT.get());
-            if (!level.isClientSide) p.displayClientMessage(Component.translatable("closelook.cigar.finished"), true);
+        if (n >= total()) {
+            result = finished();
+            if (!level.isClientSide) p.displayClientMessage(Component.translatable(finishedText()), true);
         } else {
             one.getOrCreateTag().putInt(TAG, n);
             result = one;
@@ -138,7 +163,7 @@ public class CigarItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         if (!butt && puffs(stack) > 0)
-            tooltip.add(Component.translatable("closelook.cigar.left", PUFFS - puffs(stack)).withStyle(ChatFormatting.GOLD));
-        tooltip.add(Component.translatable(butt ? "item.closelook.cigar_butt.hint" : "item.closelook.cigar.hint").withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.add(Component.translatable("closelook.cigar.left", total() - puffs(stack)).withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.translatable(getDescriptionId() + ".hint").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

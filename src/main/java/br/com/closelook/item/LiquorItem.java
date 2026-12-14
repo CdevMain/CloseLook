@@ -23,11 +23,11 @@ import java.util.List;
 
 /**
  * Garrafa de bebida alcoólica (vinho, whisky, vodka...): serve doses nos copos (na mão ou na mesa), dá para beber
- * no gargalo e fica de pé na mesa (agachado + clique). Ainda sem efeito ao beber (ver {@link #drink}).
+ * no gargalo e fica de pé na mesa (agachado + clique). O efeito de beber vem do mod de efeitos (ver {@link #drink}).
  */
 public class LiquorItem extends Item {
     /**
-     * Cor da bebida, doses da garrafa, força de cada dose (para os efeitos futuros), e o formato da garrafa (meia largura e altura do corpo,
+     * Cor da bebida, doses da garrafa, força de cada dose, e o formato da garrafa (meia largura e altura do corpo,
      * em 1/16 de bloco — os mesmos números do gerador de modelos {@code liquor_assets.py}).
      */
     public enum Liquor {
@@ -97,11 +97,9 @@ public class LiquorItem extends Item {
         return full;
     }
 
-    /**
-     * Uma dose bebida. Por enquanto as bebidas alcoólicas não têm efeito nenhum: os efeitos vão ser ligados depois a
-     * um mod de efeitos — este é o ponto onde ligar.
-     */
+    /** Uma dose bebida: o que ela faz é com o mod de efeitos, se houver. */
     public static void drink(Player p, Liquor l) {
+        br.com.closelook.api.DrinkRules.notifyDrank(p, new ItemStack(br.com.closelook.registry.ModItems.LIQUOR.get(l).get()));
     }
 
     @Override

@@ -7,7 +7,6 @@ import br.com.closelook.item.TablewareItem;
 import br.com.closelook.item.TablewareItem.Kind;
 import br.com.closelook.world.Drink;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -33,13 +32,6 @@ public final class TablewareActions {
     /** @return true se tratou o clique (o objeto continua na mesa). */
     public static boolean interact(PlacedCassetteEntity e, Player p, InteractionHand hand, ItemStack held, ItemStack here) {
         Kind k = TablewareItem.kind(here);
-        // Coletor de amostras no prato/pote/talher: coleta sem pegar.
-        if (k != null && (k.holdsFood() || k == Kind.CUTLERY) && held.getItem() instanceof br.com.closelook.item.SampleCollectorItem
-                && p instanceof ServerPlayer sp) {
-            br.com.closelook.core.LabService.collect(sp, held, here);
-            e.setStack(here);
-            return true;
-        }
         // Garrafa na mesa: copo vazio na mão recebe uma dose; sentado, mão vazia, bebe no gargalo.
         if (here.getItem() instanceof br.com.closelook.item.LiquorItem l) {
             int n = br.com.closelook.item.LiquorItem.doses(here);
@@ -102,7 +94,25 @@ public final class TablewareActions {
         if (k == null) return cigarOnTable(e, p, held, here);
         switch (k) {
             case PLATE, BOWL -> {
-                if (held.getItem() instanceof LiquidVesselItem v && v.vial && Drink.filled(held) && Drink.filled(here)) {
+                // Lugar arrumado: talheres e guardanapo vão para o prato (dentro dele, ou ao lado se já houver comida).
+                String part = k != Kind.PLATE ? null : TablewareItem.is(held, Kind.CUTLERY) ? TablewareItem.SET_CUTLERY
+                        : TablewareItem.is(held, Kind.NAPKIN) ? TablewareItem.SET_NAPKIN : null;
+                if (part != null && TablewareItem.setPart(here, part).isEmpty()) {
+                    TablewareItem.setPart(here, part, held);
+                    if (!p.getAbilities().instabuild) held.shrink(1);
+                    e.setStack(here);
+                    e.playSound(part.equals(TablewareItem.SET_NAPKIN) ? SoundEvents.WOOL_PLACE : SoundEvents.CHAIN_PLACE, 0.4f, 1.7f);
+                    return true;
+                }
+                // Mão vazia desmonta: talheres, guardanapo e, por fim, o prato (agachado, leva tudo junto).
+                if (held.isEmpty() && !p.isShiftKeyDown() && TablewareItem.hasSet(here) && !Drink.filled(here)) {
+                    ItemStack out = TablewareItem.takePart(here);
+                    e.setStack(here);
+                    p.setItemInHand(hand, out);
+                    e.playSound(SoundEvents.ITEM_PICKUP, 0.4f, 1.4f);
+                    return true;
+                }
+                if (LiquidVesselItem.pours(held) && Drink.filled(here)) {
                     if (LiquidVesselItem.seasonFrom(p, held, here)) e.setStack(here);
                     return true;
                 }
@@ -156,7 +166,7 @@ public final class TablewareActions {
                     return true;
                 }
                 if (!open) return false;
-                if (held.getItem() instanceof CigarItem c && !c.butt && CigarItem.puffs(held) == 0 && n < TablewareItem.BOX_CIGARS) {
+                if (held.is(br.com.closelook.registry.ModItems.CIGAR.get()) && CigarItem.puffs(held) == 0 && n < TablewareItem.BOX_CIGARS) {
                     int put = Math.min(held.getCount(), TablewareItem.BOX_CIGARS - n);
                     TablewareItem.setCount(here, TablewareItem.CIGARS, n + put);
                     if (!p.getAbilities().instabuild) held.shrink(put);
@@ -175,7 +185,7 @@ public final class TablewareActions {
             case ASHTRAY -> {
                 int n = TablewareItem.count(here, TablewareItem.BUTTS);
                 if (held.getItem() instanceof CigarItem c && c.butt && n < TablewareItem.ASHTRAY_BUTTS) {
-                    TablewareItem.setCount(here, TablewareItem.BUTTS, n + 1);
+                    TablewareItem.addButt(here, held);
                     if (!p.getAbilities().instabuild) held.shrink(1);
                     e.setStack(here);
                     e.playSound(SoundEvents.FIRE_EXTINGUISH, 0.2f, 1.6f);

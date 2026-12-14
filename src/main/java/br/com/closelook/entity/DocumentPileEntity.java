@@ -72,10 +72,31 @@ public class DocumentPileEntity extends Entity implements PaperHolder {
 
     /** Papéis como o cliente os vê (de baixo para cima). */
     public List<CompoundTag> display() {
-        ListTag l = entityData.get(DATA_SHEETS).getList("s", Tag.TAG_COMPOUND);
-        List<CompoundTag> out = new ArrayList<>();
-        for (int i = 0; i < l.size(); i++) out.add(l.getCompound(i));
-        return out;
+        CompoundTag t = entityData.get(DATA_SHEETS);
+        if (t != shownOf) {
+            ListTag l = t.getList("s", Tag.TAG_COMPOUND);
+            List<CompoundTag> out = new ArrayList<>();
+            for (int i = 0; i < l.size(); i++) out.add(l.getCompound(i));
+            shown = java.util.Collections.unmodifiableList(out);
+            shownOf = t;
+            places = null;
+        }
+        return shown;
+    }
+
+    private CompoundTag shownOf;
+    private List<CompoundTag> shown;
+    private float[][] places;
+
+    /** Lugar de cada folha na pilha (ver {@link br.com.closelook.world.PileLayout#place}), calculado uma vez por mudança. */
+    public float[] place(int i) {
+        List<CompoundTag> d = display();
+        if (places == null) {
+            float[] bases = br.com.closelook.world.PileLayout.bases(d);
+            places = new float[d.size()][];
+            for (int k = 0; k < places.length; k++) places[k] = br.com.closelook.world.PileLayout.place(d, bases, k);
+        }
+        return places[i];
     }
 
     public boolean isFull() {
@@ -159,8 +180,8 @@ public class DocumentPileEntity extends Entity implements PaperHolder {
 
     @Override
     public void tick() {
-        super.tick();
-        if (level().isClientSide || tickCount % 20 != 0) return;
+        // não é criatura: sem fogo, água e portal a cada tick; e cada pilha confere o apoio no seu próprio instante
+        if (level().isClientSide || (tickCount + getId()) % 20 != 0) return;
         if (sheets.isEmpty()) {
             discard();
             return;

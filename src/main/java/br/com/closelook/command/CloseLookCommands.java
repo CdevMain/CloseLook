@@ -54,6 +54,18 @@ public final class CloseLookCommands {
                             c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.translatable("closelook.command.dna.ok", name), false);
                             return 1;
                         })))
+                // Quem pode desenhar no papelzinho de ícones: todos, ou um jogador.
+                .then(Commands.literal("icons").requires(AdminPermissions::isAdmin)
+                        .then(icons("on", true)).then(icons("off", false)))
+                // Cópias de segurança das caixas e maletas.
+                .then(Commands.literal("case").requires(AdminPermissions::isAdmin)
+                        .then(Commands.literal("list").executes(c -> listCases(c, ""))
+                                .then(Commands.argument("text", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
+                                        .executes(c -> listCases(c, com.mojang.brigadier.arguments.StringArgumentType.getString(c, "text")))))
+                        .then(Commands.literal("restore").then(Commands.argument("id", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                .executes(c -> restoreCase(c, 1))
+                                .then(Commands.argument("copy", IntegerArgumentType.integer(1, br.com.closelook.carry.CaseVault.KEEP))
+                                        .executes(c -> restoreCase(c, IntegerArgumentType.getInteger(c, "copy")))))))
                 .then(Commands.literal("limit")
                         .requires(AdminPermissions::isAdmin)
                         .then(Commands.argument("player", GameProfileArgument.gameProfile())
@@ -61,6 +73,45 @@ public final class CloseLookCommands {
                                 .then(Commands.literal("reset").executes(c -> setLimit(c, -1)))
                                 .then(Commands.argument("value", IntegerArgumentType.integer(0, 1000))
                                         .executes(c -> setLimit(c, IntegerArgumentType.getInteger(c, "value")))))));
+    }
+
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> icons(String name, boolean on) {
+        return Commands.literal(name).executes(c -> {
+            br.com.closelook.config.CloseLookConfig.SERVER.playerIcons.set(on);
+            c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.translatable(on ? "closelook.icon.all_on" : "closelook.icon.all_off"), true);
+            return 1;
+        }).then(Commands.argument("player", net.minecraft.commands.arguments.EntityArgument.player()).executes(c -> {
+            var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "player");
+            p.removeTag(on ? br.com.closelook.item.PaperIconItem.DENIED : br.com.closelook.item.PaperIconItem.ALLOWED);
+            p.addTag(on ? br.com.closelook.item.PaperIconItem.ALLOWED : br.com.closelook.item.PaperIconItem.DENIED);
+            c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.translatable(on ? "closelook.icon.one_on" : "closelook.icon.one_off", p.getDisplayName()), true);
+            return 1;
+        }));
+    }
+
+    private static int listCases(CommandContext<CommandSourceStack> c, String text) {
+        var found = br.com.closelook.carry.CaseVault.get(c.getSource().getServer()).list(text);
+        c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.translatable("closelook.case.list", found.size()), false);
+        for (var e : found.subList(0, Math.min(10, found.size()))) {
+            String id = e.id().toString().substring(0, 8);
+            c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.translatable("closelook.case.list.row", id, e.name(), e.who(),
+                    new java.text.SimpleDateFormat("dd/MM HH:mm").format(new java.util.Date(e.time())), e.stacks(), e.copies())
+                    .withStyle(s -> s.withColor(net.minecraft.ChatFormatting.GRAY).withClickEvent(new net.minecraft.network.chat.ClickEvent(
+                            net.minecraft.network.chat.ClickEvent.Action.SUGGEST_COMMAND, "/closelook case restore " + id))), false);
+        }
+        return found.size();
+    }
+
+    private static int restoreCase(CommandContext<CommandSourceStack> c, int n) throws CommandSyntaxException {
+        var p = c.getSource().getPlayerOrException();
+        var s = br.com.closelook.carry.CaseVault.get(c.getSource().getServer()).copy(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "id"), n);
+        if (s == null || s.isEmpty()) {
+            c.getSource().sendFailure(net.minecraft.network.chat.Component.translatable("closelook.case.restore.fail"));
+            return 0;
+        }
+        c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.translatable("closelook.case.restore.ok", s.getHoverName()), true);
+        if (!p.getInventory().add(s)) p.drop(s, false);
+        return 1;
     }
 
     private static int openInvites(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

@@ -1,0 +1,357 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "lb_steel": "closelook:block/lb_steel",
+    "lb_black": "closelook:block/lb_black",
+    "lb_rubber": "closelook:block/lb_rubber",
+    "particle": "closelook:block/lb_steel"
+  },
+  "elements": [
+    {
+      "name": "puncao",
+      "from": [
+        7,
+        6.6,
+        7
+      ],
+      "to": [
+        9,
+        11.2,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            4.8,
+            9,
+            9.4
+          ],
+          "texture": "#lb_steel"
+        },
+        "east": {
+          "uv": [
+            7,
+            4.8,
+            9,
+            9.4
+          ],
+          "texture": "#lb_steel"
+        },
+        "south": {
+          "uv": [
+            7,
+            4.8,
+            9,
+            9.4
+          ],
+          "texture": "#lb_steel"
+        },
+        "west": {
+          "uv": [
+            7,
+            4.8,
+            9,
+            9.4
+          ],
+          "texture": "#lb_steel"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#lb_steel"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#lb_steel"
+        }
+      }
+    },
+    {
+      "name": "ponta",
+      "from": [
+        6.6,
+        5.9,
+        6.6
+      ],
+      "to": [
+        9.4,
+        6.6,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.6,
+            9.4,
+            9.4,
+            10.1
+          ],
+          "texture": "#lb_black"
+        },
+        "east": {
+          "uv": [
+            6.6,
+            9.4,
+            9.4,
+            10.1
+          ],
+          "texture": "#lb_black"
+        },
+        "south": {
+          "uv": [
+            6.6,
+            9.4,
+            9.4,
+            10.1
+          ],
+          "texture": "#lb_black"
+        },
+        "west": {
+          "uv": [
+            6.6,
+            9.4,
+            9.4,
+            10.1
+          ],
+          "texture": "#lb_black"
+        },
+        "up": {
+          "uv": [
+            6.6,
+            6.6,
+            9.4,
+            9.4
+          ],
+          "texture": "#lb_black"
+        },
+        "down": {
+          "uv": [
+            6.6,
+            6.6,
+            9.4,
+            9.4
+          ],
+          "texture": "#lb_black"
+        }
+      }
+    },
+    {
+      "name": "eixo",
+      "from": [
+        10,
+        11.6,
+        7.6
+      ],
+      "to": [
+        11.2,
+        12.4,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.8,
+            3.6,
+            6,
+            4.4
+          ],
+          "texture": "#lb_steel"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            3.6,
+            8.4,
+            4.4
+          ],
+          "texture": "#lb_steel"
+        },
+        "south": {
+          "uv": [
+            10,
+            3.6,
+            11.2,
+            4.4
+          ],
+          "texture": "#lb_steel"
+        },
+        "west": {
+          "uv": [
+            7.6,
+            3.6,
+            8.4,
+            4.4
+          ],
+          "texture": "#lb_steel"
+        },
+        "up": {
+          "uv": [
+            10,
+            7.6,
+            11.2,
+            8.4
+          ],
+          "texture": "#lb_steel"
+        },
+        "down": {
+          "uv": [
+            10,
+            7.6,
+            11.2,
+            8.4
+          ],
+          "texture": "#lb_steel"
+        }
+      }
+    },
+    {
+      "name": "alavanca",
+      "from": [
+        11.2,
+        11.7,
+        3.4
+      ],
+      "to": [
+        11.8,
+        12.3,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.2,
+            3.7,
+            4.8,
+            4.3
+          ],
+          "texture": "#lb_steel"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            3.7,
+            12.6,
+            4.3
+          ],
+          "texture": "#lb_steel"
+        },
+        "south": {
+          "uv": [
+            11.2,
+            3.7,
+            11.8,
+            4.3
+          ],
+          "texture": "#lb_steel"
+        },
+        "west": {
+          "uv": [
+            3.4,
+            3.7,
+            8.4,
+            4.3
+          ],
+          "texture": "#lb_steel"
+        },
+        "up": {
+          "uv": [
+            11.2,
+            3.4,
+            11.8,
+            8.4
+          ],
+          "texture": "#lb_steel"
+        },
+        "down": {
+          "uv": [
+            11.2,
+            7.6,
+            11.8,
+            12.6
+          ],
+          "texture": "#lb_steel"
+        }
+      }
+    },
+    {
+      "name": "bola",
+      "from": [
+        10.9,
+        11.4,
+        2.4
+      ],
+      "to": [
+        12.1,
+        12.6,
+        3.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.9,
+            3.4,
+            5.1,
+            4.6
+          ],
+          "texture": "#lb_rubber"
+        },
+        "east": {
+          "uv": [
+            12.4,
+            3.4,
+            13.6,
+            4.6
+          ],
+          "texture": "#lb_rubber"
+        },
+        "south": {
+          "uv": [
+            10.9,
+            3.4,
+            12.1,
+            4.6
+          ],
+          "texture": "#lb_rubber"
+        },
+        "west": {
+          "uv": [
+            2.4,
+            3.4,
+            3.6,
+            4.6
+          ],
+          "texture": "#lb_rubber"
+        },
+        "up": {
+          "uv": [
+            10.9,
+            2.4,
+            12.1,
+            3.6
+          ],
+          "texture": "#lb_rubber"
+        },
+        "down": {
+          "uv": [
+            10.9,
+            12.4,
+            12.1,
+            13.6
+          ],
+          "texture": "#lb_rubber"
+        }
+      }
+    }
+  ]
+}

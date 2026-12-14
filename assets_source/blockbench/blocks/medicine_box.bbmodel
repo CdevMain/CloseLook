@@ -1,0 +1,343 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "medicine_box",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "caixa",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        5,
+        0,
+        7
+      ],
+      "to": [
+        11,
+        3.6,
+        9
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            12.4,
+            11,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            12.4,
+            9,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5,
+            12.4,
+            11,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            12.4,
+            9,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b5bfe0b5-fab8-5d0e-8c2a-bc1701187188"
+    },
+    {
+      "name": "faixa",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        4.97,
+        0,
+        6.97
+      ],
+      "to": [
+        11.03,
+        0.7,
+        9.03
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.97,
+            15.3,
+            11.03,
+            16.0
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            6.97,
+            15.3,
+            9.03,
+            16.0
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            4.97,
+            15.3,
+            11.03,
+            16.0
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            6.97,
+            15.3,
+            9.03,
+            16.0
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            4.97,
+            6.97,
+            11.03,
+            9.03
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "1fb1a94a-1668-5bd1-988d-b3ae3ea90c00"
+    },
+    {
+      "name": "faixa_alta",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        4.97,
+        2.9,
+        6.97
+      ],
+      "to": [
+        11.03,
+        3.62,
+        9.03
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.97,
+            12.38,
+            11.03,
+            13.1
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            6.97,
+            12.38,
+            9.03,
+            13.1
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            4.97,
+            12.38,
+            11.03,
+            13.1
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            6.97,
+            12.38,
+            9.03,
+            13.1
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            4.97,
+            6.97,
+            11.03,
+            9.03
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            4.97,
+            6.97,
+            11.03,
+            9.03
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "201b05ca-dcb2-563e-b357-32c85e383980"
+    }
+  ],
+  "outliner": [
+    "b5bfe0b5-fab8-5d0e-8c2a-bc1701187188",
+    "1fb1a94a-1668-5bd1-988d-b3ae3ea90c00",
+    "201b05ca-dcb2-563e-b357-32c85e383980"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "md_card.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "md_card",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "d70205f1-29c7-5b84-8681-7780ea4fd116",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/md_card.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABGElEQVR4nF2TwRLDIAhElZj//9QecozGztO+lqkziQaWBRZTr+s1j+Moz/OUiChjjDLnLC58tdZlx88Zv5jgcN/3IuAhoLW2dnzY2Pnuva+gnCxw8sH6J2ORkYVdHGQEn+dZmgDBZJcMADuZOZvdYOwBQBIyCLBEwWqDn28qIlnwkiQL5WM1aqCAVhpq4E5QFhBb7+MrsK3iJ2HDAPMeV/mWalUQbBIxdff+SdZUVZBBztkdO1XYmlNq9mlwnkoepRplwRfBTKJk1fNSC4UDI3n8LstWWqEs3WBHTKWbaIvdFGWMXZYEBtq3U9BGwqWXAFX1GjsFe8/tYLPNyKIpTJ6CP5flS+C42862ul5GfxRLtRVvoxfM8xspakAKNFj1ZAAAAABJRU5ErkJggg=="
+    },
+    {
+      "path": "",
+      "name": "md_card_tint.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "md_card_tint",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "6fc5dcfe-04dd-5082-8a22-04740bd3ff15",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/md_card_tint.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABIElEQVR4nFWTCw6EMAhE14p6/0N6CP+bx/oatgmhtswwQB3WdX1aa5/neT7DMKTxfZ5nntU1jmO/v64rz5pBXuABs+Z5zrNpmjqZYHza+LJiLMDsAez73j0kALkH42qyKtlSWBHxR8667zuJjuPI2CaoytRDCrlEeLJzrqKocghQjQFYZmopthPhUdM8JAhZ7GmejRRYJwEQS7KhjM49YLJAaqClbtvWJwFZqzUT6AVAM9YYFeGJCeVkPW/D2AM0q99VlXeRnYxIq03Do6gCfRf2KQnmt2HW6cMykMaqqnZfsmYmQZTBJUGAa3Mx7liM+e3Fr6O+Nuv1HzC7TXVKkGecWSVRsn1gbJaWNUf0N5E/lcx21l9bW5al1+2YVcuIv880R+QG3cbQAAAAAElFTkSuQmCC"
+    }
+  ]
+}

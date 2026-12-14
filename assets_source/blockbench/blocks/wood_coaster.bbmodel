@@ -1,0 +1,545 @@
+{
+  "meta": {
+    "format_version": "4.5",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wood_coaster",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "corpo",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        5.2,
+        0,
+        5.2
+      ],
+      "to": [
+        10.8,
+        0.42,
+        10.8
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2,
+            15.58,
+            10.8,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            5.2,
+            15.58,
+            10.8,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5.2,
+            15.58,
+            10.8,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.2,
+            15.58,
+            10.8,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            10.8
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            10.8
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "18057d86-f722-5b13-981d-7669ec92e40a"
+    },
+    {
+      "name": "beirada_n",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        5.2,
+        0.42,
+        5.2
+      ],
+      "to": [
+        10.8,
+        0.62,
+        5.65
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            10.35,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            5.2,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            5.2,
+            15.38,
+            5.65,
+            15.58
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            5.65
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            5.2,
+            10.35,
+            10.8,
+            10.8
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "c6318e8a-3cb0-5d4d-a16b-6de3b12e7a45"
+    },
+    {
+      "name": "beirada_s",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        5.2,
+        0.42,
+        10.350000000000001
+      ],
+      "to": [
+        10.8,
+        0.62,
+        10.8
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            5.2,
+            15.38,
+            5.65,
+            15.58
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            5.2,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            10.35,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            5.2,
+            10.35,
+            10.8,
+            10.8
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            5.65
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "7cb1124c-7c8c-53f5-89db-e767c86e400f"
+    },
+    {
+      "name": "beirada_o",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        5.2,
+        0.42,
+        5.65
+      ],
+      "to": [
+        5.65,
+        0.62,
+        10.350000000000001
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.35,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            5.65,
+            15.38,
+            10.35,
+            15.58
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            5.2,
+            15.38,
+            5.65,
+            15.58
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            5.65,
+            15.38,
+            10.35,
+            15.58
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            5.2,
+            5.65,
+            5.65,
+            10.35
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            5.2,
+            5.65,
+            5.65,
+            10.35
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "459c2620-0a46-5762-8a37-d9619d01a1ab"
+    },
+    {
+      "name": "beirada_l",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        10.350000000000001,
+        0.42,
+        5.65
+      ],
+      "to": [
+        10.8,
+        0.62,
+        10.350000000000001
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2,
+            15.38,
+            5.65,
+            15.58
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            5.65,
+            15.38,
+            10.35,
+            15.58
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            10.35,
+            15.38,
+            10.8,
+            15.58
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            5.65,
+            15.38,
+            10.35,
+            15.58
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            10.35,
+            5.65,
+            10.8,
+            10.35
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            10.35,
+            5.65,
+            10.8,
+            10.35
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "f44043e5-0a89-5829-8be6-8c2249f058e9"
+    }
+  ],
+  "outliner": [
+    "18057d86-f722-5b13-981d-7669ec92e40a",
+    "c6318e8a-3cb0-5d4d-a16b-6de3b12e7a45",
+    "7cb1124c-7c8c-53f5-89db-e767c86e400f",
+    "459c2620-0a46-5762-8a37-d9619d01a1ab",
+    "f44043e5-0a89-5829-8be6-8c2249f058e9"
+  ],
+  "textures": [
+    {
+      "path": "",
+      "name": "dk_wood.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "dk_wood",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "019a9040-d2d1-5158-baa5-726f6e1db192",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/dk_wood.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACBElEQVR4nKVTS28TMRD+7PW+k+y2IW1Q6YGeKrjwN/gv/FauHJAQQqDSkCa72be9ttFMBSfKpSNZK3tnxvM9LD68f+vxjFA32xXgPco8xu40YLYe2zLFqC3aySBWASIl0U8zkiiAc4AKBAIpMGgLeb6IUfcGzWAQBhJ5rKBnhzgM8Oo8h/eeE6lYG4cyj7BIQ9S9xmgsZDcaXL/IIQR4Ckr4cej4Booij7hpICWiMMDnuxpVp3m/WSVQn75X/8T28cv+SdzU4C8Ht1clQiWRRQrHboLzHpOxmGaHl2WGdjScSLcd2glZrHBfDVgvYxjrIWdiBcBDOzIu6zzyOMTNxRLGOhBHBOfbvmXMFMSHCiQ3U6f+kTzCT+RRSCnQTTPujj0uihSrLOJmlPfn2w6GG6pdPYDWU3Fsp//74M31GczskMYBY9yWGXNA2gshcOo1T1NkEUtK8tKiae+rHpJG0rMlL3HS/jSi7jSPaa1jA0kh0AyaMf+qR76g7ibOkVRE+B+akV3nnGclflYD9s2INFJcvClSPs8SxROTSrQXz34L716vcWgmdtxsHctI+IgDYp/8SFyQY3s9s8Tkl0Wi2DuSMG/PMtAYhJE0T6OA+fi6a9g0g55xGgwXE6mXxeNjoxpFpiB2CRf9JDIvy5S9sF4mWKYh6FlIEYNMtykSbnq1zlni3865KrKgSybSAAAAAElFTkSuQmCC"
+    },
+    {
+      "path": "",
+      "name": "dk_cork.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "dk_cork",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "482f2b77-4e9f-54e1-a5cd-9887ddcff24d",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/dk_cork.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACcElEQVR4nD2TaY7TQBCFn9vtfUniLBMlQQgGkDgN5+E63Ar+zAzMkiGr963bRlUj0VLUSVxdr+t7z8aP79/GzSJCXrWIAwcYgUvRQJoCTaewXUQ4pBWKusN6FuLxkOHzLkFatjCFAbGaBaClhxGWKXAtGviuhdCz4NoSd/srksjlxo5tYreK8fCa/q+TthT0jBVsaaJTA1TVYRxHbOYR9DDg+VSAhJ4OOd6tYhgGsJwGeNinEHTg5VTAsSSGccRuGbH6zSyAEAYWE5/Vy7pDrzTXVo1CWrRoe02jGhDUEiOmoQvDMPg2ljS5wTmrWbVsOiSxh7ZX/Jx2IQD5Nv/AwO5eLszjdpvg8W8Gz5Ho1YD9+W2Eu5crPqyn+LiZsijBFnTAtkzczEIeIfId/PpzgiQ2IxD6NvKq45vsljHOeY3HQ87QA9eGJLvoyyRw0GuNaeCianuMw4jV3AdgYOBii+2MfYdBZ1WLJPIIouYf5ATZRk1Mw+AigqW0Zs/J/65/q83KFr5j8f9SqYGJ0yIlUwiel8apux6XQmEx8fB8zBls5NnsBo1F7ITrSLbw5+8jjmnFYVJ6YDX6rJOQrfuym/NBCg9d3TQN5iWqpufQEIvtImbryBFSCDwbWo88N4Xp0zbBJW8Y+jz2OY3ymNZsBxGmg77rIfRsnpGY3O+vrEpCWUW2araTxiQRcbuZgTgcrhU7Ubc97vcpq1BYaKcszCc+j0Y35LBVHSdWPB1zbJcRp6xqFUNcJwHnnQpnkceAaVFSz1nDIOnNXU59CFL0bIlLXvPr2SmF10uJptNsbVo23Ij2U1rj6/s5A6T6rOzwD+Epez8ea2cwAAAAAElFTkSuQmCC"
+    },
+    {
+      "path": "",
+      "name": "dk_wood_dark.png",
+      "folder": "block",
+      "namespace": "closelook",
+      "id": "dk_wood_dark",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": false,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "uuid": "e29f2436-3922-553f-a463-9e8cb684886a",
+      "relative_path": "../../../src/main/resources/assets/closelook/textures/block/dk_wood_dark.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB0klEQVR4nD2TiXHjMAxFP0BSspMmUsWWsv33kNjWwSPzQMWa8dgWwX8BsP//vkZJpu3sSm4yk8aQ9rPpc81qYyi762xdPCap9qEludwl32vTz1blJtXW1ftQ7V1upsdRpaEAPWrTGCNIhkYAci+DmJIHS+0tCrJcliV3Ux9D39upe0lxCXWApmxyT8oleUibUi2K+lAoWPI8W3PS62i6lXQpmCCQOy/w1HqPgyWlOEAuTzITNqlrfbx/x5mb/KoLaaGgd30sOd4dtb9zuC85LoTCPpSThz2HHbnt+g5mUxTclzT9BnuPcNeShG3+h9U1e3SAYuQBtJ3trYr3XEKNya6wsTwCyDko2cP/vWSZWSiBFYnPo0YxASIfklvxqOO/w3TWHsivixmpAAPwuZawBcFtSWpt6Lm3GDQGMDMkMIIc/gkzeQDQe+ysZSpUnyAAz6k0OTL4kEXk57MbWAAUe0wcrHiGGbXb0QI00x4AHvtk4tnr3AvGF69/eTBsBPrcqz7W2Wpnwgpbobk0DA7Jx7Jg7cplybOlWMrJIlyIsauDNM30OmrIQipFJI8CsqF15MWQoSaGiHmhdaRuRgZXoaTHVmOdKSRQALFGDUuWnHU2/QIscE+DBXJp8gAAAABJRU5ErkJggg=="
+    }
+  ]
+}

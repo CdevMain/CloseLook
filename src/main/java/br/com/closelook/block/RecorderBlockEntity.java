@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import javax.annotation.Nullable;
 
 /**
- * Gravador colocado. Grava a voz de quem está perto (via Simple Voice Chat) sempre a partir do fim do áudio já
+ * Gravador colocado. Grava a voz de quem está perto (via Simple Voice Chat) e os sons em volta, sempre a partir do fim do áudio já
  * existente (nunca grava por cima), toca a fita na posição do bloco, para no fim da fita com o som de fim de fita.
  * Tocar com a cabeça no fim repete os últimos 5 segundos; para voltar ao começo é preciso rebobinar.
  */
@@ -38,6 +38,8 @@ public class RecorderBlockEntity extends BlockEntity {
     private Recording recording;
     @Nullable
     private VoiceBridge.Playback playback;
+    @Nullable
+    private TapeSounds ambient;
     private long playStartNanos;
     private int playFrom, playTo;
     private int ticks;
@@ -214,6 +216,7 @@ public class RecorderBlockEntity extends BlockEntity {
         if (rec != null) playback = VoiceBridge.play(server, worldPosition, rec, playFrom, playTo, () -> {
         });
         else say(p, "closelook.recorder.missing_audio");
+        ambient = rec == null ? null : new TapeSounds(server, worldPosition, rec, playFrom);
         setMode(RecorderMode.PLAYING);
         click(1.0f);
         return true;
@@ -311,6 +314,8 @@ public class RecorderBlockEntity extends BlockEntity {
         int n = 0;
         while ((c = session.queue.poll()) != null && n++ < 2000)
             recording.append(c.timeMs(), c.speaker(), c.gain(), c.opus(), session.startMs);
+        Recording.Sound s;
+        while ((s = session.sounds.poll()) != null) recording.appendSound(s.timeMs(), s.id(), s.volume(), s.pitch(), session.startMs);
     }
 
     private void finishRecording(boolean reachedEnd) {
@@ -341,6 +346,8 @@ public class RecorderBlockEntity extends BlockEntity {
         int head = reachedEnd ? playTo : headMs();
         if (playback != null) playback.stop();
         playback = null;
+        if (ambient != null) ambient.stop();
+        ambient = null;
         if (!tape.isEmpty()) Cassette.setHead(tape, head);
         setMode(RecorderMode.IDLE);
         setChanged();
@@ -375,6 +382,7 @@ public class RecorderBlockEntity extends BlockEntity {
                 be.setMode(RecorderMode.IDLE);
                 return;
             }
+            if (be.ambient != null) be.ambient.tick(be.headMs());
             if (be.headMs() >= be.playTo) be.finishPlaying(true);
         }
     }
@@ -395,6 +403,8 @@ public class RecorderBlockEntity extends BlockEntity {
             }
         }
         if (playback != null) playback.stop();
+        if (ambient != null) ambient.stop();
+        ambient = null;
         session = null;
         recording = null;
         playback = null;

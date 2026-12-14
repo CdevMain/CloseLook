@@ -16,6 +16,14 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(17)
 }
 
+// Bob Effects: segundo mod, independente, com o próprio jar (pasta bobeffects/).
+sourceSets {
+    bobeffects {
+        java { srcDirs = ['bobeffects/java'] }
+        resources { srcDirs = ['bobeffects/resources'] }
+    }
+}
+
 minecraft {
     // The mappings can be changed at any time and must be in the following format.
     // Channel:   Version:
@@ -79,16 +87,19 @@ minecraft {
                 "${mod_id}" {
                     source sourceSets.main
                 }
+                bobeffects {
+                    source sourceSets.bobeffects
+                }
             }
         }
 
         client {
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
-            property 'forge.enabledGameTestNamespaces', mod_id
+            property 'forge.enabledGameTestNamespaces', mod_id + ',bobeffects'
         }
 
         server {
-            property 'forge.enabledGameTestNamespaces', mod_id
+            property 'forge.enabledGameTestNamespaces', mod_id + ',bobeffects'
             args '--nogui'
         }
 
@@ -96,7 +107,7 @@ minecraft {
         // By default, the server will crash when no gametests are provided.
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
-            property 'forge.enabledGameTestNamespaces', mod_id
+            property 'forge.enabledGameTestNamespaces', mod_id + ',bobeffects'
         }
 
         data {
@@ -124,6 +135,9 @@ repositories {
     // API do Simple Voice Chat
     maven { url 'https://maven.maxhenkel.de/repository/public' }
 }
+
+// Enxerga o Close Look só para compilar a ponte das bebidas; sem ele instalado, ela nem é carregada.
+sourceSets.bobeffects.compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
 
 dependencies {
     // Specify the version of Minecraft to use.
@@ -157,7 +171,7 @@ dependencies {
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.
 // When "copyIdeResources" is enabled, this will also run before the game launches in IDE environments.
 // See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
-tasks.named('processResources', ProcessResources).configure {
+tasks.withType(ProcessResources).configureEach {
     var replaceProperties = [minecraft_version   : minecraft_version, minecraft_version_range: minecraft_version_range,
                              forge_version       : forge_version, forge_version_range: forge_version_range,
                              loader_version_range: loader_version_range,
@@ -190,3 +204,24 @@ tasks.named('jar', Jar).configure {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
+
+tasks.register('bobeffectsJar', Jar) {
+    archiveBaseName = 'bobeffects'
+    from sourceSets.bobeffects.output
+    manifest {
+        attributes(["Implementation-Title"  : "bobeffects",
+                    "Implementation-Version": mod_version,
+                    "Implementation-Vendor" : mod_authors])
+    }
+    finalizedBy 'reobfBobeffectsJar'
+}
+
+reobf {
+    bobeffectsJar {
+        libraries.from(sourceSets.bobeffects.compileClasspath)
+    }
+}
+
+// "gradlew build" gera os dois mods em build/libs
+tasks.named('assemble').configure { dependsOn 'bobeffectsJar' }
+tasks.matching { it.name.startsWith('prepareRun') || it.name.startsWith('run') }.configureEach { dependsOn 'bobeffectsClasses' }

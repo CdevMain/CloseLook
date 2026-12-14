@@ -1,0 +1,495 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "joint_paper": "bobeffects:item/joint_paper",
+    "joint_filling": "bobeffects:item/joint_filling",
+    "particle": "bobeffects:item/joint_paper"
+  },
+  "elements": [
+    {
+      "name": "fundo",
+      "from": [
+        7.0,
+        7.9,
+        3
+      ],
+      "to": [
+        9.0,
+        8,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.0,
+            8,
+            9.0,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "east": {
+          "uv": [
+            3,
+            8,
+            13,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            8,
+            9.0,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "west": {
+          "uv": [
+            3,
+            8,
+            13,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "up": {
+          "uv": [
+            7.0,
+            3,
+            9.0,
+            13
+          ],
+          "texture": "#joint_paper"
+        },
+        "down": {
+          "uv": [
+            7.0,
+            3,
+            9.0,
+            13
+          ],
+          "texture": "#joint_paper"
+        }
+      }
+    },
+    {
+      "name": "aba_l",
+      "from": [
+        9.0,
+        7.9,
+        3
+      ],
+      "to": [
+        10.4,
+        8,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.6,
+            8,
+            7.0,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "east": {
+          "uv": [
+            3,
+            8,
+            13,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "south": {
+          "uv": [
+            9.0,
+            8,
+            10.4,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "west": {
+          "uv": [
+            3,
+            8,
+            13,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "up": {
+          "uv": [
+            9.0,
+            3,
+            10.4,
+            13
+          ],
+          "texture": "#joint_paper"
+        },
+        "down": {
+          "uv": [
+            9.0,
+            3,
+            10.4,
+            13
+          ],
+          "texture": "#joint_paper"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.0,
+          7.9,
+          8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "aba_o",
+      "from": [
+        5.6,
+        7.9,
+        3
+      ],
+      "to": [
+        7.0,
+        8,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.0,
+            8,
+            10.4,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "east": {
+          "uv": [
+            3,
+            8,
+            13,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "south": {
+          "uv": [
+            5.6,
+            8,
+            7.0,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "west": {
+          "uv": [
+            3,
+            8,
+            13,
+            8.1
+          ],
+          "texture": "#joint_paper"
+        },
+        "up": {
+          "uv": [
+            5.6,
+            3,
+            7.0,
+            13
+          ],
+          "texture": "#joint_paper"
+        },
+        "down": {
+          "uv": [
+            5.6,
+            3,
+            7.0,
+            13
+          ],
+          "texture": "#joint_paper"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.0,
+          7.9,
+          8
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "fumo",
+      "from": [
+        7.3,
+        8,
+        3.8
+      ],
+      "to": [
+        8.7,
+        8.6,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.3,
+            7.4,
+            8.7,
+            8
+          ],
+          "texture": "#joint_filling"
+        },
+        "east": {
+          "uv": [
+            3.8,
+            7.4,
+            12.2,
+            8
+          ],
+          "texture": "#joint_filling"
+        },
+        "south": {
+          "uv": [
+            7.3,
+            7.4,
+            8.7,
+            8
+          ],
+          "texture": "#joint_filling"
+        },
+        "west": {
+          "uv": [
+            3.8,
+            7.4,
+            12.2,
+            8
+          ],
+          "texture": "#joint_filling"
+        },
+        "up": {
+          "uv": [
+            7.3,
+            3.8,
+            8.7,
+            12.2
+          ],
+          "texture": "#joint_filling"
+        },
+        "down": {
+          "uv": [
+            7.3,
+            3.8,
+            8.7,
+            12.2
+          ],
+          "texture": "#joint_filling"
+        }
+      }
+    },
+    {
+      "name": "fumo2",
+      "from": [
+        7.6,
+        8.6,
+        5
+      ],
+      "to": [
+        8.4,
+        8.85,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.6,
+            7.15,
+            8.4,
+            7.4
+          ],
+          "texture": "#joint_filling"
+        },
+        "east": {
+          "uv": [
+            5.4,
+            7.15,
+            11,
+            7.4
+          ],
+          "texture": "#joint_filling"
+        },
+        "south": {
+          "uv": [
+            7.6,
+            7.15,
+            8.4,
+            7.4
+          ],
+          "texture": "#joint_filling"
+        },
+        "west": {
+          "uv": [
+            5,
+            7.15,
+            10.6,
+            7.4
+          ],
+          "texture": "#joint_filling"
+        },
+        "up": {
+          "uv": [
+            7.6,
+            5,
+            8.4,
+            10.6
+          ],
+          "texture": "#joint_filling"
+        },
+        "down": {
+          "uv": [
+            7.6,
+            5.4,
+            8.4,
+            11
+          ],
+          "texture": "#joint_filling"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -6
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

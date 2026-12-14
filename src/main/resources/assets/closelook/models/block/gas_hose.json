@@ -1,0 +1,218 @@
+{
+  "credit": "Close Look - fonte editavel em assets_source/blockbench",
+  "parent": "block/block",
+  "textures": {
+    "gs_hose": "closelook:block/gs_hose",
+    "gs_metal": "closelook:block/gs_metal",
+    "particle": "closelook:block/gs_hose"
+  },
+  "elements": [
+    {
+      "name": "saida",
+      "from": [
+        3.4,
+        5.05,
+        7.8
+      ],
+      "to": [
+        4.5,
+        5.45,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.5,
+            10.55,
+            12.6,
+            10.95
+          ],
+          "texture": "#gs_hose"
+        },
+        "east": {
+          "uv": [
+            7.8,
+            10.55,
+            8.2,
+            10.95
+          ],
+          "texture": "#gs_hose"
+        },
+        "south": {
+          "uv": [
+            3.4,
+            10.55,
+            4.5,
+            10.95
+          ],
+          "texture": "#gs_hose"
+        },
+        "west": {
+          "uv": [
+            7.8,
+            10.55,
+            8.2,
+            10.95
+          ],
+          "texture": "#gs_hose"
+        },
+        "up": {
+          "uv": [
+            3.4,
+            7.8,
+            4.5,
+            8.2
+          ],
+          "texture": "#gs_hose"
+        },
+        "down": {
+          "uv": [
+            3.4,
+            7.8,
+            4.5,
+            8.2
+          ],
+          "texture": "#gs_hose"
+        }
+      }
+    },
+    {
+      "name": "desce",
+      "from": [
+        4.5,
+        1.05,
+        7.8
+      ],
+      "to": [
+        4.9,
+        5.45,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.1,
+            10.55,
+            11.5,
+            14.95
+          ],
+          "texture": "#gs_hose"
+        },
+        "east": {
+          "uv": [
+            7.8,
+            10.55,
+            8.2,
+            14.95
+          ],
+          "texture": "#gs_hose"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            10.55,
+            4.9,
+            14.95
+          ],
+          "texture": "#gs_hose"
+        },
+        "west": {
+          "uv": [
+            7.8,
+            10.55,
+            8.2,
+            14.95
+          ],
+          "texture": "#gs_hose"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            7.8,
+            4.9,
+            8.2
+          ],
+          "texture": "#gs_hose"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            7.8,
+            4.9,
+            8.2
+          ],
+          "texture": "#gs_hose"
+        }
+      }
+    },
+    {
+      "name": "bico",
+      "from": [
+        4.3,
+        0.95,
+        7.7
+      ],
+      "to": [
+        5.0,
+        1.55,
+        8.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.0,
+            14.45,
+            11.7,
+            15.05
+          ],
+          "texture": "#gs_metal"
+        },
+        "east": {
+          "uv": [
+            7.7,
+            14.45,
+            8.3,
+            15.05
+          ],
+          "texture": "#gs_metal"
+        },
+        "south": {
+          "uv": [
+            4.3,
+            14.45,
+            5.0,
+            15.05
+          ],
+          "texture": "#gs_metal"
+        },
+        "west": {
+          "uv": [
+            7.7,
+            14.45,
+            8.3,
+            15.05
+          ],
+          "texture": "#gs_metal"
+        },
+        "up": {
+          "uv": [
+            4.3,
+            7.7,
+            5.0,
+            8.3
+          ],
+          "texture": "#gs_metal"
+        },
+        "down": {
+          "uv": [
+            4.3,
+            7.7,
+            5.0,
+            8.3
+          ],
+          "texture": "#gs_metal"
+        }
+      }
+    }
+  ]
+}

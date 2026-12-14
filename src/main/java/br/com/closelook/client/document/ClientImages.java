@@ -29,12 +29,13 @@ public final class ClientImages {
         public State state = State.LOADING;
         public ResourceLocation texture;
         public int width, height;
-        final ByteArrayOutputStream data = new ByteArrayOutputStream();
+        ByteArrayOutputStream data = new ByteArrayOutputStream(0);
         int received;
         long requestedAt;
         int attempts;
         long lastUsed;
         long failedAt;
+        boolean decoding;
     }
 
     public record UploadResult(boolean ok, String hash, int width, int height, String errorKey) {
@@ -50,6 +51,7 @@ public final class ClientImages {
     private static final long FAILED_RETRY_MS = 30_000;
     /** Limite de texturas na memória de vídeo; as que ficaram sem uso há mais tempo saem primeiro. */
     private static final int MAX_CACHED = 128;
+    private static final long MAX_BYTES = 160L * 1024 * 1024;
     private static final long IDLE_MS = 60_000;
     private static long lastSweep;
 
@@ -58,6 +60,12 @@ public final class ClientImages {
 
     /** Estado da imagem; na primeira consulta pede ao servidor informando o documento por onde é vista. */
     public static Entry get(String hash, DocContext ctx) {
+        Entry e = find(hash, ctx);
+        br.com.closelook.client.world.StaticMeshes.image(hash, ctx, e);
+        return e;
+    }
+
+    private static Entry find(String hash, DocContext ctx) {
         Entry e = CACHE.get(hash);
         long now = net.minecraft.Util.getMillis();
         sweep(now);
@@ -70,7 +78,7 @@ public final class ClientImages {
                 e.state = State.LOADING;
                 e.attempts = 0;
             }
-            if (e.state != State.LOADING || now - e.requestedAt < RETRY_MS) return e;
+            if (e.decoding || e.state != State.LOADING || now - e.requestedAt < RETRY_MS) return e;
             // Jogo pausado (single player): o servidor está parado e não responde; não conta como tentativa.
             if (Minecraft.getInstance().isPaused()) {
                 e.requestedAt = now;
@@ -95,7 +103,8 @@ public final class ClientImages {
     }
 
     public static void receive(String hash, int part, int parts, byte[] data) {
-        Entry e = CACHE.computeIfAbsent(hash, h -> new Entry());
+        Entry e = CACHE.get(hash);
+        if (e == null) return; // ninguém espera mais por ela
         if (parts == 0) {
             if (e.state == State.LOADING) CloseLook.LOGGER.info("Close Look: o servidor recusou a imagem {}", hash);
             e.state = State.FAILED;
@@ -103,8 +112,8 @@ public final class ClientImages {
             return;
         }
         if (part == parts - 1 || part == 0)
-            CloseLook.LOGGER.info("Close Look: imagem {} parte {}/{} chegou (estado {}, recebidas {})", hash, part + 1, parts, e.state, e.received);
-        if (e.state != State.LOADING) return;
+            CloseLook.LOGGER.debug("Close Look: imagem {} parte {}/{} chegou (estado {}, recebidas {})", hash, part + 1, parts, e.state, e.received);
+        if (e.state != State.LOADING || e.decoding) return;
         if (part == 0) {
             e.received = 0;
             e.data.reset();
@@ -115,8 +124,30 @@ public final class ClientImages {
         // Chegou um pedaço: o tempo para pedir de novo conta a partir daqui (imagens grandes chegam aos poucos).
         e.requestedAt = net.minecraft.Util.getMillis();
         if (e.received < parts) return;
+        byte[] png = e.data.toByteArray();
+        e.data = new ByteArrayOutputStream(0);
+        e.decoding = true;
+        Minecraft mc = Minecraft.getInstance();
+        // Abrir uma imagem grande leva vários milissegundos: fora da thread do jogo, para não dar tranco.
+        java.util.concurrent.CompletableFuture.supplyAsync(() -> {
+            try {
+                // Pelo stream: a versão que recebe byte[] usa a pilha de 64 KB e quebrava com imagem maior que isso.
+                return NativeImage.read(new java.io.ByteArrayInputStream(png));
+            } catch (IOException ex) {
+                throw new java.util.concurrent.CompletionException(ex);
+            }
+        }, net.minecraft.Util.backgroundExecutor()).whenCompleteAsync((img, error) -> ready(hash, e, img, error), mc);
+    }
+
+    private static void ready(String hash, Entry e, NativeImage img, Throwable error) {
+        e.decoding = false;
+        if (CACHE.get(hash) != e) {
+            // saiu do mundo, ou a imagem foi descartada enquanto abria
+            if (img != null) img.close();
+            return;
+        }
         try {
-            NativeImage img = NativeImage.read(e.data.toByteArray());
+            if (img == null) throw new IOException(error);
             e.width = img.getWidth();
             e.height = img.getHeight();
             e.texture = Minecraft.getInstance().getTextureManager()
@@ -126,8 +157,6 @@ public final class ClientImages {
             CloseLook.LOGGER.warn("Close Look: imagem {} inválida", hash, ex);
             e.state = State.FAILED;
             e.failedAt = net.minecraft.Util.getMillis();
-        } finally {
-            e.data.reset();
         }
     }
 
@@ -154,12 +183,16 @@ public final class ClientImages {
 
     /** Libera texturas sem uso quando o cache passa do limite (a imagem volta a ser pedida se aparecer de novo). */
     private static void sweep(long now) {
-        if (CACHE.size() <= MAX_CACHED || now - lastSweep < 5000) return;
+        if (now - lastSweep < 5000) return;
         lastSweep = now;
+        long bytes = 0;
+        for (Entry e : CACHE.values()) bytes += e.width * 4L * e.height;
+        if (CACHE.size() <= MAX_CACHED && bytes <= MAX_BYTES) return;
         var it = CACHE.entrySet().iterator();
-        while (it.hasNext() && CACHE.size() > MAX_CACHED / 2) {
+        while (it.hasNext() && (CACHE.size() > MAX_CACHED / 2 || bytes > MAX_BYTES / 2)) {
             Entry e = it.next().getValue();
-            if (e.state != State.LOADING && now - e.lastUsed > IDLE_MS) {
+            if (!e.decoding && now - e.lastUsed > IDLE_MS) {
+                bytes -= e.width * 4L * e.height;
                 release(e);
                 it.remove();
             }

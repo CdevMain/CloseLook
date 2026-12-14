@@ -14,6 +14,9 @@ import java.util.UUID;
  * (world/closelook/documents/&lt;uuid&gt;.dat) pelo {@link DocumentStorage}.
  */
 public final class Document {
+    /** Quantas amostras cabem presas a um papel. */
+    public static final int MAX_ATTACHMENTS = 3;
+
     private final UUID id;
     private final DocumentType type;
     private String title;
@@ -28,6 +31,7 @@ public final class Document {
     private boolean alteredSinceCopy;
     private DocumentSource source;
     private boolean official, editLocked, archived;
+    private final List<CompoundTag> attachments = new ArrayList<>();
 
     public Document(UUID id, DocumentType type, String title, UUID owner, String ownerName, long createdAt) {
         this.id = id;
@@ -66,6 +70,9 @@ public final class Document {
     /** Arquivado pela DM: só leitura até ser recuperado. */
     public boolean isArchived() { return archived; }
     public void setArchived(boolean v) { this.archived = v; }
+    /** Amostra ou lâmina presa ao papel (o item inteiro), ou null. */
+    /** Amostras, lâminas e tiras presas ao papel, na ordem em que foram presas. */
+    public List<CompoundTag> attachments() { return attachments; }
     /** Livros importados são registro fiel do original: só leitura. */
     public boolean isReadOnlyImport() { return source != null && source.kind() == DocumentSource.Kind.BOOK; }
 
@@ -120,6 +127,11 @@ public final class Document {
         t.putBoolean("official", official);
         t.putBoolean("editLocked", editLocked);
         t.putBoolean("archived", archived);
+        if (!attachments.isEmpty()) {
+            ListTag l = new ListTag();
+            l.addAll(attachments);
+            t.put("attachments", l);
+        }
         return t;
     }
 
@@ -137,6 +149,9 @@ public final class Document {
         d.official = t.getBoolean("official");
         d.editLocked = t.getBoolean("editLocked");
         d.archived = t.getBoolean("archived");
+        if (t.contains("attachment", Tag.TAG_COMPOUND)) d.attachments.add(t.getCompound("attachment"));
+        ListTag att = t.getList("attachments", Tag.TAG_COMPOUND);
+        for (int i = 0; i < att.size() && i < MAX_ATTACHMENTS; i++) d.attachments.add(att.getCompound(i));
         return d;
     }
 }

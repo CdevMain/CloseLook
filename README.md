@@ -9,7 +9,7 @@ Use o JDK 17 (`JAVA_HOME` apontando para ele):
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-17"
-.\gradlew build                # compila e gera build/libs/closelook-<versão>.jar
+.\gradlew build                # compila e gera build/libs/closelook-<versão>.jar e bobeffects-<versão>.jar
 .\gradlew runGameTestServer    # testes automatizados em servidor real (sai com erro se algum falhar)
 .\gradlew runClient            # cliente de desenvolvimento
 .\gradlew runServer            # servidor dedicado de desenvolvimento
@@ -125,6 +125,9 @@ Quebrar uma mesa ou um quadro não apaga a investigação.
 * Armazenamento: cada documento em `world/closelook/documents/<uuid>.dat` (NBT comprimido, gravação atômica),
   carregado sob demanda; o quadro guarda só a referência.
 
+### Pasta de marcadores
+Qualquer PNG em `config/closelook/marcadores` (do servidor, ou do jogo em um jogador) aparece junto das marcas do editor de documentos. No mundo de um jogador, o quadradinho **+** abre a pasta. Até 200 imagens; as maiores que 512 px são reduzidas. Para vir dentro do jar: `src/main/resources/closelook_marcadores/`.
+
 ## Fichas de personagens
 
 * **Ficha de personagem** (2 papéis + bolsa de tinta = 2 fichas em branco). Ao usar, escolhe-se o tipo (suspeito,
@@ -239,6 +242,8 @@ Servidor (`world/serverconfig/closelook-server.toml`, sincronizado com os client
 | `adminPermissionLevel` / `adminPlayers` | 2 / vazio | quem é administrador do Close Look |
 | `loreTracking` | true | desligado, nenhum evento de lore é registrado |
 | `loreOutlines` | true | desligado, nenhum contorno é desenhado |
+| `books.allowBookImport` | true | desligado, só administradores importam livros |
+| `books.booksPerPlayer` | 5 | livros que cada jogador pode enviar (administradores: sem limite) |
 | `saveIntervalSeconds` | 60 | gravação periódica dos dados alterados |
 | `automaticBackups` | true | desligado, o início do servidor não gera backups (os existentes ficam) |
 | `backupsPerPlayer` | 2 | fixo em 2, como pede a especificação |
@@ -246,7 +251,8 @@ Servidor (`world/serverconfig/closelook-server.toml`, sincronizado com os client
 Cliente (`config/closelook-client.toml`; não muda nenhuma regra do servidor): `uiScale` (escala das telas do
 Close Look, aplicada só enquanto elas estão abertas), `soundVolume` (sons de confirmação), `animations`
 (entrada discreta das telas), `visualEffects` (contornos de lore e efeitos de resposta correta), `defaultZoom`
-(zoom inicial do quadro) e `documentDisplayMode` (modo de exibição dos documentos no quadro).
+(zoom inicial do quadro), `staticMeshes` (objetos parados desenhados de uma vez só, muito mais rápido; desligue se outro
+mod de vídeo os mostrar errado) e `documentDisplayMode` (modo de exibição dos documentos no quadro).
 
 ## Compatibilidade com modpacks
 
@@ -333,15 +339,19 @@ separadas da lógica central. Nenhuma classe de outro mod é referenciada direta
 * **Lupa**: com ela no inventário, a tela de documentos ganha **Lupa** (o cursor vira uma lente que amplia o que
   está embaixo) e **Comparar** (escolhe outro documento do inventário e divide a tela, uma página de cada lado).
 * **Gravador portátil**: não abre mais investigações. Na mão, o clique direito abre a telinha da fita; agachado
-  (Shift + clique) coloca no chão — só colocado ele grava e toca. No modelo, os botões do topo funcionam olhando
+  (Shift + clique) coloca no chão. No encaixe de Curios ou no inventário ele também grava e toca: J começa e para,
+  K abre a tela, e o som acompanha quem o leva. No modelo, os botões do topo funcionam olhando
   para eles: rebobinar, tocar, parar e o vermelho de gravar; a luz pisca enquanto grava. Clicar no corpo abre a
   tela (fita, etiqueta escrita, contador e botões). Grava sempre no fim do áudio que já existe (nunca por cima) e
   para sozinho no fim da fita com o som de fim de fita. Tocar com a fita no fim repete os últimos 5 segundos; para
   voltar ao começo, rebobine — no gravador colocado leva alguns segundos (6 s de fita por tick: 5 min em 2,5 s,
   20 min em 10 s), com o chiado do rebobinar; qualquer outro botão interrompe. Redstone: nível 3 rebobina, 2 toca, 15 começa a gravar, 14 para a gravação.
 * **Voz**: com o Simple Voice Chat (opcional), o gravador capta a voz de quem está perto, com o volume conforme a
-  distância até ele, e toca a fita como som posicional no lugar do gravador. Sem o Voice Chat a fita corre, mas
-  não capta nada. Áudio em `<mundo>/data/closelook/recordings/<id>.clrc`, gravado ao parar e a cada salvamento.
+  distância até ele, e toca a fita como som posicional no lugar do gravador. Sem o Voice Chat a fita
+  grava só os sons em volta. Áudio em `<mundo>/data/closelook/recordings/<id>.clrc`, gravado ao parar e a cada salvamento.
+* **Sons em volta**: a fita também guarda o que o servidor toca por perto, no volume da distância: blocos colocados e
+  quebrados, passos, portas, bichos, explosões, trovões, toca-discos e outras fitas tocando. Não entram os sons que só
+  existem no cliente de cada um (chuva, ambiente das cavernas) nem uma música que já estava na metade.
 * **Fitas cassete**: normal (5 min, rolo branco), estendida (10 min) e grande (20 min). Embaixo do nome, o tooltip
   diz se a fita é **original** ou **cópia** e se **precisa rebobinar**. Agachado + clique com a fita na face de cima
   de uma superfície a deita ali (clique pega de volta); um bloco inteiro colocado por cima a derruba como item.
@@ -379,7 +389,7 @@ separadas da lógica central. Nenhuma classe de outro mod é referenciada direta
   * **Coletor de amostras**: clique num copo usado, frasco ou tubo de ensaio (na outra mão ou na mesa): sai uma
     **amostra** com código (ex.: AM-7K3QZ), sem revelar nada.
   * **Analisador de laboratório** (só administração: sem receita; só a administração coloca e quebra; qualquer jogador
-    usa): clique com a amostra e espere cerca de 3 minutos (a telinha da frente mostra a porcentagem e "OK" no fim); clique de novo para retirar o **laudo** (genético quando há DNA; **laudo químico**, sem nenhuma menção a DNA, quando é só líquido), um papel timbrado
+    usa): clique com a amostra e espere 15 minutos, para qualquer tipo de leitura (a telinha da frente mostra a porcentagem e "OK" no fim); clique de novo para retirar o **laudo** (genético quando há DNA; **laudo químico**, sem nenhuma menção a DNA, quando é só líquido), um papel timbrado
     de laboratório (faixa verde-azulada com frasco e "LAB", ícone próprio) só de leitura (o texto só a administração edita) que abre como documento e vai para o chão, a parede,
     o quadro e fichários como qualquer papel.
   * **Laudo**: código de cores de cada líquido (todo líquido, poção ou bebida de outro mod tem o seu, sempre o mesmo) e
@@ -475,6 +485,109 @@ separadas da lógica central. Nenhuma classe de outro mod é referenciada direta
   quebrar desvincula.
 * **Seletor de fotos**: a tela de importar imagem mostra miniaturas dos PNG de `closelook_images`.
 
+## Livros importados, mesa de trabalho e microscópio
+
+* **Livro em branco**: clique com ele, cole o link de um livro do Project Gutenberg e o servidor baixa texto, capa e
+  imagens, cada uma no seu lugar. O livro em 3D usa a capa verdadeira e o corpo na cor dela. O dono do servidor pode
+  desligar a importação na configuração.
+* **Limite e catálogo**: cada jogador envia até `booksPerPlayer` livros; pegar um exemplar de um livro que o servidor já
+  tem não baixa de novo nem conta. Na aba **Livros** do painel da DM ficam todos os livros, com nome de exibição e conta
+  de quem enviou; dali se pega um exemplar, exclui o livro, liga ou desliga os envios e muda o limite.
+* **Cópia**: livro importado + livro em branco na mesa de trabalho. A cópia tem a mesma capa, os mesmos riscos e as
+  mesmas folhas arrancadas; os marcadores de página ficam no original.
+* **Na leitura**: caneta e marca-texto riscam o trecho selecionado, o marcador de página fica para fora do livro, a
+  lupa amplia e a folha pode ser arrancada (com a tesoura, corte reto). Arrancar também vale para documentos de várias páginas.
+* **Estante** (uma de cada madeira): guarda livros importados, fichários, livros do Minecraft e de outros mods (os que faltarem entram pela etiqueta
+  de item `closelook:shelf_books`). O livro na mira sai um pouco da fila, com contorno,
+  nome e autor na tela; clique para pegar, ou com um livro na mão para guardar.
+* **Mesa**: porta-lápis, almofada de carimbo (um carimbo comum e um de assinatura), lupa, porta-copos com encaixe e
+  jogo de pratos e talheres. O que está na mesa por perto vale como se estivesse com você.
+* **Lâminas e microscópio**: ponha uma amostra na lâmina e a lâmina no microscópio para ver a química (bolinhas na
+  mesma cor do laudo), o DNA (mesmas letras) e o vírus montado a partir dela. Outro líquido pingado na lâmina reage com
+  o tempo; leite desfaz poções. O botão da câmera transforma o que se vê numa **fotografia** do mod.
+* **Tira de teste** (papel + beterraba + corante azul, rende 4): clique num copo, frasco, garrafa, prato, amostra ou lâmina, na
+  outra mão ou na mesa. Três quadradinhos acusam **veneno** (vermelho), **álcool** (azul) e **remédio** (verde), sem dizer o nome da
+  substância. Uso único; a tira usada fica na mesa ou presa a um laudo. Itens de outros mods entram pelas etiquetas
+  `closelook:test_strip/poison`, `alcohol` e `medicine`.
+* **Centrífuga**: separa os líquidos misturados de uma amostra e os compostos de um extrato.
+* **Laudo com amostra**: a amostra pode ficar presa ao lado do laudo ou de uma carta.
+
+## Química
+
+Cada efeito do jogo, do Minecraft ou de qualquer mod, é um composto com um código de cores próprio e sempre igual.
+
+1. **Tubo de ensaio**: enche com bebida, poção ou comida. O **suporte** guarda os tubos em pé.
+2. **Bico de gás**: ferve o tubo; em 10 s sobra o extrato, aos 20 s avisa e aos 28 s queima.
+3. **Centrífuga**: separa um extrato de vários efeitos em um tubo para cada.
+4. **Conta-gotas**: mistura tubos. Cores opostas se atacam (dá para testar antes na lâmina).
+5. **Uso**: o extrato entra numa comida ou bebida, que mantém o que já tinha; vira **comprimido** (com açúcar) ou
+   **injeção** (seringa). Leite fervido é a base neutra: com um extrato, faz o **antídoto** dele.
+
+No microscópio, o botão de comparar põe a lâmina ao lado de algo conhecido: fileiras iguais ganham o mesmo número.
+Analisador, microscópio e centrífuga não têm receita: só pelo criativo. A **lixeira de resíduos** recebe o que foi gasto.
+
+### Farmácia
+Guia completo, com a tabela de cores de todos os efeitos: [docs/quimica.md](docs/quimica.md) ou `docs/quimica.html`.
+
+* **Agitador**: mais um tubo igual sobe uma força (até III); água perde uma força e dobra o tempo (até 10 min); outro produto mistura pela regra das cores. 6 s, um tubo vazio recolhe.
+* **Prensa de comprimidos**: tubo + açúcar (+ corante) e clique de mão vazia: 4 comprimidos em 3 s.
+* **Frasco laranja** (32), **caixinha** tingível (24) e **vidro de xarope** (8 doses, 4 por tubo). Agachar e clicar no ar abre o rótulo: paciente, remédio, dose, vezes por dia, quem receitou e aviso. Passar das doses do dia dá enjoo. Na mesa, o rótulo e a quantidade aparecem no objeto.
+* O coletor e a tira de teste leem o que há dentro, e não o que o rótulo diz.
+* **Guia Médico**: livro + tubo de ensaio. Textos em `closelook.med.*`; as páginas são montadas em `MedicalGuideScreen`.
+* Modelos e texturas saem de `assets_source/tools/pharmacy_assets.py`.
+
+## Caixas, maletas, prateleira e dinheiro
+- **Nome**: caixas, bolsa e maletas têm um campo de nome na tela; ele aparece no item e ao mirar.
+- **Bolsa**: abre em duas metades a partir do zíper do meio.
+- **Caixas** (cinza, azul, vermelha, laranja, bege): levadas com as duas mãos; cheias, prendem a pessoa até serem postas no chão ou na prateleira. Bolsa, maleta de couro (tingível, com senha) e maleta segura branca.
+- **Prateleira de metal**: dois andares, três colunas, dois por coluna (12 lugares). Sem o de baixo, o de cima desce.
+- **Dinheiro**: usa as notas, moedas e carteiras do Jack's Economy quando ele está instalado. Montes no chão, maços, notas rasgadas, sujas ou com sangue, dinheiro em envelopes, fichas de cassino e máquina de troca (funil em cima, saída embaixo, redstone segura).
+- **Papelzinho de ícones**: desenho de 16×16 para documentos e para a maleta segura. `/closelook icons on|off [jogador]`.
+- **Sangue em papéis**: quatro estados, com o nome do dono; o seco precisa da solução amolecedora antes da coleta.
+
+## Modo de interação
+
+A tecla **H** (muda em Controles) liga e desliga. Desligado, que é o padrão a cada entrada no mundo, a mira atravessa os
+objetos postos no chão e na mesa: sem contorno e sem clique. Ler vale sempre (papéis na parede e no chão, molduras de
+parede e livros). Blocos funcionam nos dois modos. Regra em `world/InteractionMode.java`.
+
+## Bob Effects
+
+Segundo mod, na pasta `bobeffects/`, com jar próprio. Funciona sozinho; com o Close Look, ganha o painel das bebidas.
+
+* **Sintomas** (efeitos `bobeffects:<nome>` e etiquetas de jogador de mesmo nome, com `_2` e `_3` para mais força):
+  `myopia`, `fever`, `dizziness`, `pain`, `faintness`, `chills`, `drunk`, `panic`, `calm`, `euphoria` e `hallucination`. Mudam o mundo e as telas de leitura
+  (`readingScreens` em `config/bobeffects-client.toml`); inventário e barra de itens continuam nítidos.
+* **Óculos**: clique direito põe no rosto e corrige a miopia. Mais de 7 corações de dano de uma vez derruba
+  (`glassesFallDamage` em `serverconfig/bobeffects-server.toml`); com linha na bancada nunca cai.
+* **Bebedeira**: na aba **Bebidas** do painel se escolhe, para cada bebida, a chance, a força e o que vem junto. A
+  etiqueta `alcohol_resistance` deixa a pessoa imune.
+* **Erva-da-névoa**: nasce nas florestas, planta-se na grama e cresce em quatro estágios. Folha seca vira fumo; com a
+  **seda** numa mão e o fumo na outra, segurar o botão enrola o cigarro. Com o Close Look ele é parente do charuto
+  (`JointItem` estende `CigarItem`): deita na mesa, descansa no cinzeiro e deixa bituca.
+* **Química** (com o Close Look): folha fervida dá um calmante; o extrato fervido de novo vira o da balinha e, mais uma
+  vez, o do cristal. Outro mod acrescenta os seus em `br.com.closelook.api.LabExtras`.
+* **Dependência** (`Habits`): costume de 0 a 100 por substância; 50 vicia. `/bobeffects habit <jogador>` mostra e muda;
+  a etiqueta `addiction_resistance` deixa imune; `addiction`, `addictionSpeed` e `recoveryPerMinute` ficam em
+  `serverconfig/bobeffects-server.toml`. A seringa vazia colhe sangue, e o laboratório acha a causa e faz a cura.
+* O desenho dos efeitos é um shader só: `bobeffects/resources/assets/bobeffects/shaders/program/vision.fsh`.
+
+### Doenças
+`/bobeffects disease` (ou painel, aba Bebidas, Criar doenças) abre o criador: nome, ícone, até 6 efeitos de qualquer mod, progressiva ou não, passageira, fixa ou incurável, som abafado ou de robô, e qualquer consumível como cura. São 16 por mundo. `/bobeffects disease give|cure <alvos> <número>`.
+Cada efeito da doença tem a sua condição (`When`): sempre, chovendo, tomando chuva, raios, na água, manhã, tarde, dia, noite, sol, escuro, frio ou calor. O mesmo efeito pode entrar duas vezes com condições diferentes.
+A cura vale pelo produto, e não pela forma: comprimido, xarope, injeção ou frasco do mesmo antídoto curam igual.
+Cada doença é um efeito de verdade, então no Close Look o sangue do doente leva ao antídoto pela centrífuga. Com o Sound Physics Remastered instalado, o som não é alterado.
+
+## Editar modelos e texturas e recompilar
+
+1. **Textura**: edite o PNG em `src/main/resources/assets/closelook/textures` (ou
+   `bobeffects/resources/assets/bobeffects/textures`), mantendo no máximo 512 px por lado.
+2. **Modelo**: abra o `.bbmodel` de `assets_source/blockbench` no Blockbench e exporte (Export → Java Block/Item) por
+   cima do JSON de mesmo nome em `models/block` ou `models/item`.
+3. **Compile**: `.\gradlew build`. Os dois jars saem em `build/libs`.
+
+Os programas de `assets_source/tools` redesenham tudo do zero: não rode o gerador de algo que você editou à mão.
+
 ## Modelos e texturas
 
 * Fontes editáveis do Blockbench: `assets_source/blockbench/{blocks,items}/*.bbmodel` (texturas embutidas e
@@ -488,10 +601,15 @@ separadas da lógica central. Nenhuma classe de outro mod é referenciada direta
   os quadros 1x2/2x4 e as fontes `.bbmodel` dos itens planos (placa 16×16; o JSON de runtime continua
   `item/generated`). Rode-o depois de `generate_archive_assets.py`. O gravador, as fitas, a copiadora, o controle,
   o carimbo de assinatura e a lupa vêm de `recorder_assets.py`; molduras, lâmpada, cadeiras e lápis vêm de
-  `furniture_assets.py`. Ambos são chamados por ele.
+  `furniture_assets.py`. Ambos são chamados por ele. Livros, estantes, objetos de mesa, pratos e os aparelhos novos do
+  laboratório vêm de `desk_lab_assets.py`; tubos, bico de gás, conta-gotas, seringa, comprimido e lixeira, de
+  `chemistry_assets.py`; a mãozinha do modo de interação, de `interface_assets.py`; os óculos e os ícones do Bob Effects, de
+  `bobeffects_assets.py`.
 
 ## Administração
 
+* Aba **Guia** do painel: todas as etiquetas, comandos, opções e itens explicados por assunto, com busca. Os textos são
+  `closelook.guide.*` nos arquivos de idioma; um teste acusa qualquer item novo que fique sem explicação.
 * Aba **Provas** do painel: todo carimbo, assinatura e gravação fica registrado com o ID; **Restaurar cópia exata**
   entrega o carimbo com a mesma identidade ou uma fita com cópia do áudio.
 * Dados do mod são gravados de forma atômica com a versão anterior em `.bak`; um arquivo corrompido é recuperado
